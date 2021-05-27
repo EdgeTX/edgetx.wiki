@@ -76,6 +76,7 @@ mv firmware.bin fw_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_release.bin
 ```
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest
+The following page lists which zip file you need: https://github.com/EdgeTX/edgetx-sdcard
 
 The first flashing step is to put EdgeTX bootloader in the radio. Please note, that current OpenTX bootloader cannot yet flash EdgeTX firmware, so an update is required. EdgeTX bootloader on the other hand, can also flash OpenTX firmware.
 
