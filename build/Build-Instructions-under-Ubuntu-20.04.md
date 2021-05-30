@@ -1,5 +1,9 @@
 The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
 
+- [Setting up the build environment for EdgeTX](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#setting-up-the-build-environment-for-edgetx)
+- [Building EdgeTX firmware for the radio](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#building-edgetx-firmware-for-the-radio)
+- [Building Companion, Simulator and radio simulator libraries](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#building-companion-simulator-and-radio-simulator-libraries)
+
 ## Setting up the build environment for EdgeTX
 
 * Download [Ubuntu 20.04](https://ubuntu.com/download/desktop) and install it (using Minimal installation type is sufficient. Allow _Download updates while installing Ubuntu_. 3rd party software is not required, unless you need this for graphics or WiFi adapter on your PC).
@@ -60,6 +64,8 @@ cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI
 ```
 If you want to include the debug symbols, use `-DCMAKE_BUILD_TYPE=Debug` instead.
 
+To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/2.4/tools](https://github.com/EdgeTX/edgetx/tree/2.4/tools)
+
 The CMake generates the _makefile_ that is required in the next step to build the firmware. For this, issue:
 ```
 make -j`nproc` firmware
@@ -75,13 +81,28 @@ mv bootloader.bin bl_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_release.bin
 mv firmware.bin fw_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_release.bin
 ```
 
-You will need to prepare a clean microSD card and fill it with the content according to your radio type from https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest
-The following page lists which zip file you need: https://github.com/EdgeTX/edgetx-sdcard
+You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
 
-The first flashing step is to put EdgeTX bootloader in the radio. Please note, that current OpenTX bootloader cannot yet flash EdgeTX firmware, so an update is required. EdgeTX bootloader on the other hand, can also flash OpenTX firmware.
+The following page lists which zip file you need: [https://github.com/EdgeTX/edgetx-sdcard](https://github.com/EdgeTX/edgetx-sdcard)
 
-You can use [OpenTX Companion](https://www.open-tx.org/downloads.html), [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html), or, in case your radio is equipped with a microSD card and already running OpenTX, flash the bootloader via running OpenTX.
+You can use [OpenTX Companion](https://www.open-tx.org/downloads.html) or [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html) to flash the binary to your radio. For further instructions, see:
+[https://github.com/EdgeTX/edgetx.github.io/wiki/How-to-install-EdgeTX--(pre-release)-for-the-first-time](https://github.com/EdgeTX/edgetx.github.io/wiki/How-to-install-EdgeTX--(pre-release)-for-the-first-time)
 
-For flashing with OpenTX Companion or STM32CubeProgrammer, power off the radio and attach it to the PC (attached this way, it connects via DFU-mode).
+## Building Companion, Simulator and radio simulator libraries
 
-For flashing via microSD card, copy the bootloader and firmware binaries to your radio's microSD card FIRMWARE directory. Power-up your radio as usual and navigate to SYSTEM -> SD-card > FIRMWARE and press Enter on the bootloader binary. A menu should pop-up, where you can select _Flash bootloader_. Select it and wait for the process to finish. Power off the radio. Hold trims T1 and T4 towards the middle and power on the radio. You should be presented with a new flashy EdgeTX bootloader. Select _Write Firmware_ and select the EdgeTX firmware file you copied earlier to your microSD card (do not select the bootloader binary!). Long press Enter/roller to start flashing the main radio firmware. When the process is finished, the progress bar turns green. Click once Enter and choose _Exit_. If all went smoothly, your radio should now boot into your own built EdgeTX.
+To build Companion binary, issue in the same terminal as opened previously:
+```
+make -j`nproc` companion24
+```
+To launch Companion, issue: `./companion24`
+
+To build EdgeTX simulator binary and simulator target for TX16S, issue:
+```
+make -j`nproc` libsimulator && make -j`nproc` simulator24
+```
+
+In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
+
+Before you run the simulator, copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `~/edgetx/simu_sdcard/horus`
+
+To launch the Simulator, issue: `./simulator24`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
