@@ -60,9 +60,9 @@ You can use, e.g. _gedit_ under Ubuntu to view the file.
 
 As an example, we will build next for RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include Lua scripting support (LUA=YES), include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release). The CMake command for this is (issue the following without line breaks and be sure to include at the end the two dots and a slash exactly as here listed):
 ```
-cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Release ../
+cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Debug ../
 ```
-If you want to include the debug symbols, use `-DCMAKE_BUILD_TYPE=Debug` instead.
+If you do not want to include the debug symbols, use `-DCMAKE_BUILD_TYPE=Release` instead.
 
 To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/2.4/tools](https://github.com/EdgeTX/edgetx/tree/2.4/tools)
 
@@ -75,10 +75,10 @@ If successful, you should find two binaries, that you can flash into your radio,
 
 It's a good idea to rename the binaries, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
 ```
-mv bootloader.bin bl_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_release.bin
+mv bootloader.bin bl_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug.bin
 ```
 ```
-mv firmware.bin fw_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_release.bin
+mv firmware.bin fw_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug.bin
 ```
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)

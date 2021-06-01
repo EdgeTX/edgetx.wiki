@@ -188,7 +188,7 @@ REM Path where the Qt compiler tools can be found
 SET QTPATH=C:\Qt\5.15.2
 
 REM Firmware build options
-SET CMAKEOPTIONS=-DDISABLE_COMPANION=YES -DPCB=X10 -DPCBREV=TX16S -DINTERNAL_MODULE_MULTI=YES -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Release
+SET CMAKEOPTIONS=-DDISABLE_COMPANION=YES -DPCB=X10 -DPCBREV=TX16S -DINTERNAL_MODULE_MULTI=YES -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Debug
 
 REM Clean or create folder
 if exist %BUILDPATH%\ (
@@ -222,11 +222,11 @@ The example above builds firmware for RadioMaster TX16S (adjust options `PCB` an
 * opted to save memory and build without helicopter mixes (HELI=NO),
 * include Lua scripting support (LUA=YES),
 * include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and
-* selected the type as a release build without debug symbols included (CMAKE_BUILD_TYPE=Release)
+* selected to include debug symbols (CMAKE_BUILD_TYPE=Debug)
 
 Open Command Prompt, navigate to `C:\edgetx` and start the batch-file. After some minutes, and assuming everything succeeded, you should have a `firmware.bin` under `C:\edgetx\build-edgetx24` that you can flash to your radio.
 
-It's good idea to rename the bootloader and firmware binaries, so that it is easier later to see the target radio and which options were baked into it. You could rename `bootloader.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_release_bl.bin` and the `fimware.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_release_fw.bin`
+It's good idea to rename the bootloader and firmware binaries, so that it is easier later to see the target radio and which options were baked into it. You could rename `bootloader.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_bl.bin` and the `fimware.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_fw.bin`
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
 
