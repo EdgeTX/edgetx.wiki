@@ -47,11 +47,9 @@ This finishes the install.
 * Make sure you start both as ADMINISTRATOR
 * You should now, after a short delay, get an Ubuntu terminal window, but now running within the Xserver window.
 * we can now start using our graphical text editor we installed earlier. type `gedit `and enter.
+* after all this is working, you can start the firewall again, and start tweaking it to allow the WSL to communicate properly with the firewall active.
+* At least you should allow VcXserver windows Xserver as app to have acces to both private and public networks.
 ## Running the SIMU
-We have created a SIMU application for the Taranis X9D+ by compiling it for you. If you wan to test it, just type the following command to fetch it `Github Fetch command to be added`.
+We have created a SIMU application for the Taranis X9D+ by compiling it for you. If you want to test it, just type the following command to fetch it `Github Fetch command to be added`.
 Now, type simu and press enter, and you X9D+ simulator is running in an Ubuntu window on your windows computer.
-# CHAPTERS TO ADD
-* Access from windows to the Ubuntu files (to set up SDcard content, do other things in the WINDOWS way, if your not familiar with Ubuntu)
-* Access from Ubuntu to the Windows files (to map your simulator to your windows SDcard image you might use on your PC, for instance in your OpenTX companion simulator.)
-* Setting up the compile toolchain.
-* Compiling yourself
+## In a another page it is explained how to do certain basic tasks using this setup.
