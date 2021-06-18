@@ -6,7 +6,7 @@ The document here is meant to help you develop or test changes to EdgeTX on your
 
 ## Setting up the build environment for EdgeTX
 
-* Download [Ubuntu 20.04](https://ubuntu.com/download/desktop) and install it on bare-metal or in a virtual machine (using Minimal installation type is sufficient. Allow _Download updates while installing Ubuntu_. 3rd party software is not required, unless you need this for graphics or WiFi adapter on your PC). The instructions on this page do NOT work when Ubuntu is run in Windows 10 WSL/WSL2!
+* Download [Ubuntu 20.04](https://ubuntu.com/download/desktop) and install it on bare-metal or in a virtual machine (using Minimal installation type is sufficient. Allow _Download updates while installing Ubuntu_. 3rd party software is not required, unless you need this for graphics or WiFi adapter on your PC). The instructions on this page DO work when Ubuntu is run in Windows 10 WSL/WSL2 and set up according to the instructions on this WIKI.
 * When the installer has finished and the obligatory reboot is done, log in. Install updates using Software Updater (click _Activities_ in top left corner, type in _Software Updater_ and press _Enter_). **Restart** the PC and log in again after reboot.
 * To make setting up the build environment as easy as possible, we created a shell script that includes all the necessary commands. In the next steps, we download it, make it executable and run it. Active Internet connection is required for the script to be able to download the required packages for installation. Start, by opening a terminal window (click _Activities_ in the top left corner, type _terminal_ and press _Enter_). Enter the following 3 lines, each line at a time and enter your password (with sudo rights) if asked:
 ```
