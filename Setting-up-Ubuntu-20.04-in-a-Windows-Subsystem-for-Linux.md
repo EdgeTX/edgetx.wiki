@@ -62,14 +62,14 @@ In order to make the instructions that are on another WIKI page for setting up U
 Now you can just follow the standard UBUNTU guide, and off you go!
 ## Some tips for Windows adepts
 * You can start an explorer from ubuntu, that will allow you to access the UBUNTU files SAFELY from windows. Simple type `explorer.exe` in UBUNTU
+In the explorer you open from UBUNTU in windows:
+* The UBUNTU files are under `\\wsl$\Ubuntu-20.04\`
 
 Make sure you know where you are in UBUNTU:
 * the UBUNTU terminal starts in your personal directory in UBUNTU, just one level below `/HOME`. So type `cd/HOME`, and then `dir`, and you can see where your personal files are for your UBUNTU user.
 * The X-windows terminal starts in `/mnt/c/Windows/System32`. To switch quickly to your home directory type `cd /HOME`
 
-In the explorer you open from UBUNTU in windows:
-* The UBUNTU files are under `\\wsl$\Ubuntu-20.04\`
-
-You can thus set up companion on UBUNTU to use your windows directories for the SDcard and the OTX files, working seamless together with windows from an UBUNTU X-window.
+## Conclusion
+You can thus set up companion on UBUNTU to use your windows directories for the SDcard and the OTX files, working seamless together with windows from an UBUNTU X-window. The same goes for the simulator.
 
 In essence, from a functional perspective, Companion24 and the full Simulator24 will be exact the same as if they where compiled and run under windows directly.
