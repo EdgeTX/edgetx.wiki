@@ -52,4 +52,9 @@ This finishes the install.
 ## Running the SIMU
 We have created a SIMU application for the Taranis X9D+ by compiling it for you. If you want to test it, just type the following command to fetch it `Github Fetch command to be added`.
 Now, type simu and press enter, and you X9D+ simulator is running in an Ubuntu window on your windows computer.
-## In a another page it is explained how to do certain basic tasks using this setup.
+## Compiling
+In order to make the instructions that are on another WIKI page for setting up UBUNTU to comile, there is only one thing you need to do first.
+you have to enable the support for the i386 libraries by executing the following commands in UBUNTU:
+`sudo dpkg --add-architecture i386`
+`sudo apt-get update`
+Now you can just follow the standard UBUNTU guide, and off you go!
