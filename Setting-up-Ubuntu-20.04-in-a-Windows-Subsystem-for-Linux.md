@@ -50,11 +50,26 @@ This finishes the install.
 * after all this is working, you can start the firewall again, and start tweaking it to allow the WSL to communicate properly with the firewall active.
 * At least you should allow VcXserver windows Xserver as app to have acces to both private and public networks.
 ## Running the SIMU
-We have created a SIMU application for the Taranis X9D+ by compiling it for you. If you want to test it, just type the following command to fetch it `Github Fetch command to be added`.
-Now, type simu and press enter, and you X9D+ simulator is running in an Ubuntu window on your windows computer.
+We have created a SIMU application for the Taranis X9D+ by compiling it for you. If you want to test it, just type the following command to fetch it `wget -q https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/files/simu/simu_x9dplus_ubuntu`.
+then `chmod a+x simu_x9dplus_ubuntu` and run it with `./simu_x9dplus_ubuntu`.
+And your X9D+ simple simulator is running in an Ubuntu window on your windows computer. (the key shortcuts can be found in the windows companion help screen: PG-UP->MENU; PG-DN->PAGE; DEL/ESC/BKSP->EXIT; +->+; -->-; ENTER->ENT).
 ## Compiling
-In order to make the instructions that are on another WIKI page for setting up UBUNTU to comile, there is only one thing you need to do first.
-you have to enable the support for the i386 libraries by executing the following commands in UBUNTU:
-`sudo dpkg --add-architecture i386`
-`sudo apt-get update`
+In order to make the instructions that are on another WIKI page for setting up UBUNTU to compile, there is only one thing you need to do first.
+* You have to enable the support for the i386 libraries by executing the following commands in UBUNTU:
+* `sudo dpkg --add-architecture i386`
+* `sudo apt-get update`
+
 Now you can just follow the standard UBUNTU guide, and off you go!
+## Some tips for Windows adepts
+* You can start an explorer from ubuntu, that will allow you to access the UBUNTU files SAFELY from windows. Simple type `explorer.exe` in UBUNTU
+
+Make sure you know where you are in UBUNTU:
+* the UBUNTU terminal starts in your personal directory in UBUNTU, just one level below `/HOME`. So type `cd/HOME`, and then `dir`, and you can see where your personal files are for your UBUNTU user.
+* The X-windows terminal starts in `/mnt/c/Windows/System32`. To switch quickly to your home directory type `cd /HOME`
+
+In the explorer you open from UBUNTU in windows:
+* The UBUNTU files are under `\\wsl$\Ubuntu-20.04\`
+
+You can thus set up companion on UBUNTU to use your windows directories for the SDcard and the OTX files, working seamless together with windows from an UBUNTU X-window.
+
+In essence, from a functional perspective, Companion24 and the full Simulator24 will be exact the same as if they where compiled and run under windows directly.
