@@ -50,6 +50,6 @@ This finishes the install.
 * after all this is working, you can start the firewall again, and start tweaking it to allow the WSL to communicate properly with the firewall active.
 * At least you should allow VcXserver windows Xserver as app to have acces to both private and public networks.
 ## Running the SIMU
-We have created a SIMU application for the Taranis X9D+ by compiling it for you. If you wan to test it, just type the following command to fetch it `Github Fetch command to be added`.
+We have created a SIMU application for the Taranis X9D+ by compiling it for you. If you want to test it, just type the following command to fetch it `Github Fetch command to be added`.
 Now, type simu and press enter, and you X9D+ simulator is running in an Ubuntu window on your windows computer.
-##In a another page it is explained how to do certain basic tasks using this setup.
+## In a another page it is explained how to do certain basic tasks using this setup.
