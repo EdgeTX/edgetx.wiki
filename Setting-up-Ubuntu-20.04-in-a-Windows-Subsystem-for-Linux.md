@@ -25,8 +25,10 @@ You have now prepared windows to run a linux subsystem. This means we can use th
 This command tells to do an update while being logged in as SuperUser (SUDO stands for SuperUser Do). It will ask for your SU password.
 * Now we will immediately install the terminator we need to connect to the X-window later: `sudo apt-get install terminator` and press enter.
 Accept all confirmation requests and enter your password when needed.
-* As final preparation we will install a graphical editor you may like: `sudo apt install gedit` and press enter
+* As preparation for later we will install a graphical editor you may like: `sudo apt install gedit` and press enter
 You can try to run it, but since we have no graphical output yet, that wont work. We will use it later.
+* You have to enable the support for the i386 libraries to be able to compile, so you need to execute the following commands in UBUNTU:
+*` sudo dpkg --add-architecture i386`
 
 If you are not familiar with Ubuntu or other linux systems, things might be scary. Don't worry, we are not going to do much with it. just type "exit" and press enter to close down Ubuntu properly and close the terminal window. Use the shortcut if windows created it to start it again, or search for "Ubuntu" using the loupe again.
 ### VcXserver installation
