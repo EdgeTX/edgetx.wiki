@@ -6,9 +6,9 @@ The document here is meant to help you develop or test changes to EdgeTX on your
 
 ## Setting up the build environment for EdgeTX
 
-You can setup Ubuntu 20.04 on bare-metal, inside a virtual machine environment, or using WSL2 under Windows 10.
+You can setup Ubuntu 20.04 on bare-metal, inside a virtual machine environment, or using WSL2 under Windows 10. For WSL2 installation, please see a dedicated page about it: [[Setting up Ubuntu 20.04 in a Windows Subsystem for Linux|https://github.com/EdgeTX/edgetx/wiki/Setting-up-Ubuntu-20.04-in-a-Windows-Subsystem-for-Linux]].
 
-* Download [Ubuntu 20.04](https://ubuntu.com/download/desktop) and install it (using Minimal installation type is sufficient. Allow _Download updates while installing Ubuntu_. 3rd party software is not required, unless you need this for graphics or WiFi adapter on your PC). If you are running Ubuntu under Windows 10 WSL2, you need to add support for the i386 libraries using `sudo dpkg --add-architecture i386` first. Please see the dedicated page about [[WSL2|https://github.com/EdgeTX/edgetx/wiki/Setting-up-Ubuntu-20.04-in-a-Windows-Subsystem-for-Linux]] for more about this installation option.
+* Download [Ubuntu 20.04](https://ubuntu.com/download/desktop) and install it (using Minimal installation type is sufficient. Allow _Download updates while installing Ubuntu_. 3rd party software is not required, unless you need this for graphics or WiFi adapter on your PC).
 * When the installer has finished and the obligatory reboot is done, log in. Install updates using Software Updater (click _Activities_ in top left corner, type in _Software Updater_ and press _Enter_). **Restart** the PC and log in again after reboot.
 * To make setting up the build environment as easy as possible, we created a shell script that includes all the necessary commands. In the next steps, we download it, make it executable and run it. Active Internet connection is required for the script to be able to download the required packages for installation. Start, by opening a terminal window (click _Activities_ in the top left corner, type _terminal_ and press _Enter_). Enter the following 3 lines, each line at a time and enter your password (with sudo rights) if asked:
 ```
