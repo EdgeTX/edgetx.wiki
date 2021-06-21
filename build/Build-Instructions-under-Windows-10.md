@@ -170,7 +170,11 @@ This concludes the build setup preparations. You might want to reboot the PC at 
 
 Create first a folder `C:\edgetx` to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy.
 
-Either download or git clone (recursively) [EdgeTX GitHub repository](https://github.com/EdgeTX/edgetx/) to `C:\edgetx\edgetx24`
+git clone (recursively) [EdgeTX GitHub repository](https://github.com/EdgeTX/edgetx/) to `C:\edgetx\edgetx24` (you need to install git first, get it here: [https://git-scm.com/download/win](https://git-scm.com/download/win)):
+
+`git clone --recursive -b 2.4 https://github.com/EdgeTX/edgetx.git C:\edgetx\edgetx24`
+
+(if you prefer a graphical interface to git, have a look at e.g. [TortoiseGit](https://tortoisegit.org/))
 
 We will use RadioMaster TX16S as an example target here, but the steps are applicable to other radios as well, you just need to select another build target in the `CMAKEOPTIONS` by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/2.4/tools](https://github.com/EdgeTX/edgetx/tree/2.4/tools)
 
