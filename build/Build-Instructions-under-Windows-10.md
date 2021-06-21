@@ -178,6 +178,8 @@ If you prefer a graphical interface to git, have a look at e.g. [TortoiseGit](ht
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10/TortoiseGit.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10/TortoiseGit.png" width="500"></a>
 
+Click `OK` to start git cloning the EdgeTX source files, including all required [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
+
 We will use RadioMaster TX16S as an example target here, but the steps are applicable to other radios as well, you just need to select another build target in the `CMAKEOPTIONS` by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/2.4/tools](https://github.com/EdgeTX/edgetx/tree/2.4/tools)
 
 Create a batch file `make_edgetx24_fw.bat` with the following content under `C:\edgetx`
