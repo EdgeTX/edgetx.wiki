@@ -174,7 +174,7 @@ git clone (recursively) [EdgeTX GitHub repository](https://github.com/EdgeTX/edg
 
 `git clone --recursive -b 2.4 https://github.com/EdgeTX/edgetx.git C:\edgetx\edgetx24`
 
-If you prefer a graphical interface to git, have a look at e.g. [TortoiseGit](https://tortoisegit.org/)
+If you prefer a graphical interface to git, have a look at e.g. [TortoiseGit](https://tortoisegit.org/) that integrates itself into Windows Explorer. For cloning EdgeTX repo, you would right click an empty space in Windows Explorer, choose _Git Clone..._ and then enter:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10/TortoiseGit.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10/TortoiseGit.png" width="500"></a>
 
