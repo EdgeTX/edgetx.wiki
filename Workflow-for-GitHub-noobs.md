@@ -1,3 +1,5 @@
+UNDER CONSTRUCTION
+
 # For who is this guide?
 This guide is targeted for Ubuntu Linux users, who want to help testing EdgeTX firmware and or LUA scripts, but who have not yet found their way around Git and GitHub. 
 
