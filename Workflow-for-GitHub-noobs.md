@@ -1,10 +1,10 @@
 # For who is this guide?
-This guide is especially useful for people who want to help testing firmware and or LUA scripts. It is the second in a series (first one is on how to set up an Ubuntu subsystem on windows 10) explaining how to use github to get the newest version to compile.
-I strongly believe that by creating these kind of WIKI pages, we can get more people te help and test, test quicker, and eventually perhaps even get testers to document the new features they are testing. This would lower the workload on coders, so in the end we work with more to get quicker progress.
-# How does github work
-Well, github is a repository where the main code of the software resides. Everyone can download a copy, work on it, and push the new code to the central system. But we are not going into that in this guide. We will only use githib to get the latest code, so we can compile and test stuff that others have created and pushed towards this central repository.
+This guide is targeted for people who want to help testing firmware and or LUA scripts, but who have not yet found their way around Git and GitHub. 
+
+# How does GitHub work
+Well, GitHub is a repository where the main code of the software resides. Everyone can download a copy, work on it, and push the new code to the central system. But we are not going into that in this guide. We will only use GitHub to get the latest code, so we can compile and test stuff that others have created and pushed towards this central repository.
 We leave the code changes to the coders for now.
-If you used the guide to get Ubuntu running on a Windows subsystem, or having another ubuntu environment, and you followed the instructions to get the compile toolchain installed, then you have already installed the GIT software with it, so no actions there.
+If you used the guide to get Ubuntu running on a Windows subsystem, or having another Ubuntu environment, and you followed the instructions to get the compile toolchain installed, then you have already installed the GIT software with it, so no actions there.
 # The workflow
 ## Getting the code
 Well, if you followed the installations and first instructions to the letter, you already did the following things:
