@@ -1,9 +1,9 @@
 # For who is this guide?
-This guide is targeted for people who want to help testing firmware and or LUA scripts, but who have not yet found their way around Git and GitHub. 
+This guide is targeted for Ubuntu Linux users, who want to help testing firmware and or LUA scripts, but who have not yet found their way around Git and GitHub. 
 
 # How does GitHub work
-Well, GitHub is a repository where the main code of the software resides. Everyone can download a copy, work on it, and push the new code to the central system. But we are not going into that in this guide. We will only use GitHub to get the latest code, so we can compile and test stuff that others have created and pushed towards this central repository.
-We leave the code changes to the coders for now.
+EdgeTX project uses GitHub services e.g. for distributed version control and source code management functionalities. As an open-source project, the source code can be downloaded by everyone. Users can modify and augment the code and propose the changes as so called pull requests. But this page is not about the latter. Here, we will concentrate on getting EdgeTX code from GitHub, in order to compile and test it locally.
+
 If you used the guide to get Ubuntu running on a Windows subsystem, or having another Ubuntu environment, and you followed the instructions to get the compile toolchain installed, then you have already installed the GIT software with it, so no actions there.
 # The workflow
 ## Getting the code
