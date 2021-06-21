@@ -1,12 +1,10 @@
-UNDER CONSTRUCTION
-
 # For who is this guide?
-This guide is especially useful for people who want to help testing firmware and or LUA scripts. It is the second in a series (first one is on how to set up an Ubuntu subsystem on windows 10) explainging how to use github to get the newest version to compile.
-I strongly believe that by creating these kind of WIKI pages, we can get more people te help and test, test quicker, and eventually perhaps even get testers to document the new fetaures they are testing. This would lower the workload on coders, so in the end we work with more to get quicker progress.
-# How does github work
-Well, github is a repository where the main code of the software resides. Everyone can download a copy, work on it, and push the new code to the central system. But we are not going into that in this guide. We will only use githib to get the latest code, so we can compile and test stuff that others have created and pushed towards this central repository.
+This guide is targeted for people who want to help testing firmware and or LUA scripts, but who have not yet found their way around Git and GitHub. 
+
+# How does GitHub work
+Well, GitHub is a repository where the main code of the software resides. Everyone can download a copy, work on it, and push the new code to the central system. But we are not going into that in this guide. We will only use GitHub to get the latest code, so we can compile and test stuff that others have created and pushed towards this central repository.
 We leave the code changes to the coders for now.
-If you used the guide to get Ubuntu running on a Windows subsystem, or having another ubuntu environment, and you followed the instructions to get the compile toolchain installed, then you have already installed the GIT software with it, so no actions there.
+If you used the guide to get Ubuntu running on a Windows subsystem, or having another Ubuntu environment, and you followed the instructions to get the compile toolchain installed, then you have already installed the GIT software with it, so no actions there.
 # The workflow
 ## Getting the code
 Well, if you followed the installations and first instructions to the letter, you already did the following things:
@@ -32,22 +30,22 @@ I will list all the steps to compile the code into the firmware for on the radio
 
 ```
 cd ~/edgetx/edgetx-v2.4
-```
+````
 If it doesn't exist yet from a previous build session, create a build output folder:
 
-```
+````
 mkdir build-output
-```
+````
 Move to the build-output folder and start preparation of the CMAKE file (the file that contains the instructions to compile all stuff):
 
-```
+````
 cd build-output
 ```
 Don't forget to add the path for this session:
 
-```
+````
 export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
-```
+````
 (You can add it to your environment permanently. Search google).
 And then create the makefile in the right spot:
 
@@ -59,7 +57,7 @@ Change the above to your preferences of course :). See _~/edgetx-v2.4-cmake-opti
 
 ### Compiling the firmware
 
-```
+````
 make -j`nproc` firmware
 ```
 The firmware created to load on your radio is _firmware.bin_. 
@@ -136,7 +134,7 @@ The simulator is located in the build_output directory as well, so we run it wit
 ````
 Now when companion started, you created at least one profile, with the created radio type.
 Select that profile, and start it up.
-## Doing testwork
+## Doing test-work
 Now you have a running simulator, you can test your own models by opening your .otx file in the simulator. Be aware that the simulator will actually CHANGE that file, so better use copies only. If the simulator works correct, you can try using the firmware on the radio.
 You can just copy the firmware you created to the SDCard of your radio, in the FIRMWARE folder. Then, when starting the radio in BOOTLOADER mode by pushing the horizontal trims to each other while starting the radio, you can select the new firmware, and install it.
 Make sure you have backups if needed, and a correct firmware somewhere to be able to go back when necessary.
