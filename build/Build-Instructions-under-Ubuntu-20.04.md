@@ -55,7 +55,7 @@ cd build-output
 
 To build EdgeTX, we need to minimally specify the radio target, but can further select or de-select a number of build-time options. The following command will create a text-file list of all options for you to look at and saves it in current user home directory:
 ```
-cmake -LH ../ > ~/edgetx-v2.4-cmake-options.txt
+cmake -LAH ../ > ~/edgetx-v2.4-cmake-options.txt
 ```
 
 You can use, e.g. _gedit_ under Ubuntu to view the file.
