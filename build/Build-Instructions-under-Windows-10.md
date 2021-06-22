@@ -155,6 +155,8 @@ In the last dialog of the GNU Arm Embedded Toolchain installer, deselect _Show R
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10/gnu_arm_10-2020-q4.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10/gnu_arm_10-2020-q4.png" width="500"></a>
 
+If you have another version of GNU Arm Embedded Toolchain installed on your system as well, please make sure it's PATH is NOT in the system path nor in your user environment path. If that is the case, please remove the entry, before continuing.
+
 ### Install SDL v1.2.15 Development Library
 Download the v1.2.15 development library for Visual C++ from [http://www.libsdl.org/release/SDL-devel-1.2.15-VC.zip](http://www.libsdl.org/release/SDL-devel-1.2.15-VC.zip)
 
