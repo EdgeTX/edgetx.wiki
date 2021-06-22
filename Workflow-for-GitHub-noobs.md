@@ -172,7 +172,7 @@ I hope others feel the same when using this guide.
 
 Next guide will be on documentation.
 
-#Open Point
+# Open Point
 I am really a noob. That helps to prevent the obvious things from being forgotten to write down for other noobs. Like setting the path on every session before the compile, and other stupid simple things you do without thinking when you do things more often.
 
 In this workflow, we are NOT interested in keeping things up to date, correct, organised, from a coding perspective. 
