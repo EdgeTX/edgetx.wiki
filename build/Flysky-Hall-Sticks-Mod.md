@@ -34,7 +34,7 @@ The plug required for the PCB of TX16S is a 6P SH 1.25mm plug as shown in the fo
 After installation the TX16S is shown in the following figure:
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" width="500"></a>
 
-And the outlook of my TX16S Max, cool isn't it?:
+And the outlook of my TX16S Max, it is cool isn't it:
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Outlook.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Outlook.jpg" width="500"></a>
 
 
