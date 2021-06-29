@@ -6,7 +6,6 @@
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[Qt Creator IDE|Building and debugging with Qt Creator]]  
 \- [[In Circuit Debugging radio firmware|In-Circuit-Debugging-with-Qt-Creator]]
-
 \- [[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]
 
 [[Workflow for GitHub noobs]]  
