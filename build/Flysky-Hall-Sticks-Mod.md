@@ -28,7 +28,7 @@ The TX16S gimbals uses 3.3V for A/D conversion, so the 3.3V power will be output
 The plug required for the gimbal is a 4P ZH 1.5mm plug as shown in the following figure:
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/GimbalPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/GimbalPlug.png" width="500"></a>
 
-The plug required for the PCB of TX156S is a 6P SH 1.25mm plug as shown in the following figure:
+The plug required for the PCB of TX16S is a 6P SH 1.25mm plug as shown in the following figure:
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" width="500"></a>
 
 After installation the TX16S is shown in the following figure:
