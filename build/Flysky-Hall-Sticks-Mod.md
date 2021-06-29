@@ -26,16 +26,16 @@ You can make use of the build scripts for radiomaster and jumper to do the build
 The TX16S gimbals uses 3.3V for A/D conversion, so the 3.3V power will be output in the gimbal plug and the wiring is quite easy.  All you need to do is to make a 4 wires cable to connect the Flysky Hall Stick to a gimbal plug and the firmware mod will works.
 
 The plug required for the gimbal is a 4P ZH 1.5mm plug as shown in the following figure:
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/GimbalPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/GimbalPlug.png" width="500"></a>
+\<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/GimbalPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/GimbalPlug.png" width="500"></a>
 
 The plug required for the PCB of TX16S is a 6P SH 1.25mm plug as shown in the following figure:
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" width="500"></a>
+\<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" width="500"></a>
 
 After installation the TX16S is shown in the following figure:
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" width="500"></a>
+\<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" width="500"></a>
 
 And the outlook of my TX16S Max, it is cool isn't it:
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Outlook.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Outlook.jpg" width="500"></a>
+\<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Outlook.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Outlook.jpg" width="500"></a>
 
 
 **Wiring for T16/T18** 
