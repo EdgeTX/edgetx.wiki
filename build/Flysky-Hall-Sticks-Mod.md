@@ -32,7 +32,7 @@ The plug required for the PCB of TX156S is a 6P SH 1.25mm plug as shown in the f
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-PCBPlug.png" width="500"></a>
 
 After installation the TX16S is shown in the following figure:
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.png" width="500"></a>
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/flysky-mod/TX16S-Install.jpg" width="500"></a>
 
 
 **Wiring for T16/T18** 
