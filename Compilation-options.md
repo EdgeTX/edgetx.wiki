@@ -16,15 +16,6 @@ AFHDS3:BOOL=ON
 // Allow nightly builds download / update
 ALLOW_NIGHTLY_BUILDS:BOOL=OFF
 
-// Use custom message handler for debug output in all Qt apps.
-APP_CUSTOM_DBG_HANDLER:BOOL=ON
-
-// Debug output level: 0=debug+; 1=info+; 2=warn+; 3=critical+; 4=fatal only.
-APP_CUSTOM_DBG_LEVEL:STRING=0
-
-// Show source file names in debug output. 1/0/DEFAULT (default is ON with DEBUG builds).
-APP_CUSTOM_DBG_SHOW_FILE:STRING=DEFAULT
-
 // Enable asterisk icon (test only firmware)
 ASTERISK:BOOL=OFF
 
@@ -34,9 +25,6 @@ AUTOSOURCE:BOOL=ON
 // Automatic switch detection in menus
 AUTOSWITCH:BOOL=ON
 
-// bash shell for firmware size report (eg. c:/cygwin/bin/bash.exe on Windows).
-BASH:FILEPATH=/bin/bash
-
 // Support for bluetooth module
 BLUETOOTH:BOOL=OFF
 
@@ -45,201 +33,6 @@ BOOTLOADER:BOOL=ON
 
 // Command Line Interface
 CLI:BOOL=OFF
-
-// Path to a program.
-CMAKE_AR:FILEPATH=/usr/bin/ar
-
-// The ASM compiler
-CMAKE_ASM_COMPILER:FILEPATH=/usr/bin/cc
-
-// A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler
-CMAKE_ASM_COMPILER_AR:FILEPATH=/usr/bin/gcc-ar
-
-// A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler
-CMAKE_ASM_COMPILER_RANLIB:FILEPATH=/usr/bin/gcc-ranlib
-
-// Flags used by the assembler during all build types.
-CMAKE_ASM_FLAGS:STRING=
-
-// Flags used by the assembler during debug builds.
-CMAKE_ASM_FLAGS_DEBUG:STRING=-g
-
-// Flags used by the assembler during release minsize builds.
-CMAKE_ASM_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG
-
-// Flags used by the assembler during release builds.
-CMAKE_ASM_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
-
-// Flags used by the assembler during Release with Debug Info builds.
-CMAKE_ASM_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
-
-// Choose the type of build, options are: None(CMAKE_CXX_FLAGS or CMAKE_C_FLAGS used) Debug Release RelWithDebInfo MinSizeRel.
-CMAKE_BUILD_TYPE:STRING=Release
-
-// Enable/Disable color output during build.
-CMAKE_COLOR_MAKEFILE:BOOL=ON
-
-// CXX compiler
-CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++
-
-// A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler
-CMAKE_CXX_COMPILER_AR:FILEPATH=/usr/bin/gcc-ar-7
-
-// A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler
-CMAKE_CXX_COMPILER_RANLIB:FILEPATH=/usr/bin/gcc-ranlib-7
-
-// Flags used by the compiler during all build types.
-CMAKE_CXX_FLAGS:STRING=
-
-// Flags used by the compiler during debug builds.
-CMAKE_CXX_FLAGS_DEBUG:STRING=-g
-
-// Flags used by the compiler during release builds for minimum size.
-CMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG
-
-// Flags used by the compiler during release builds.
-CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
-
-// Flags used by the compiler during release builds with debug info.
-CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
-
-// C compiler
-CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc
-
-// A wrapper around 'ar' adding the appropriate '--plugin' option for the GCC compiler
-CMAKE_C_COMPILER_AR:FILEPATH=/usr/bin/gcc-ar-7
-
-// A wrapper around 'ranlib' adding the appropriate '--plugin' option for the GCC compiler
-CMAKE_C_COMPILER_RANLIB:FILEPATH=/usr/bin/gcc-ranlib-7
-
-// Flags used by the compiler during all build types.
-CMAKE_C_FLAGS:STRING=
-
-// Flags used by the compiler during debug builds.
-CMAKE_C_FLAGS_DEBUG:STRING=-g
-
-// Flags used by the compiler during release builds for minimum size.
-CMAKE_C_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG
-
-// Flags used by the compiler during release builds.
-CMAKE_C_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
-
-// Flags used by the compiler during release builds with debug info.
-CMAKE_C_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
-
-// Flags used by the linker.
-CMAKE_EXE_LINKER_FLAGS:STRING=
-
-// Flags used by the linker during debug builds.
-CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING=
-
-// Flags used by the linker during release minsize builds.
-CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING=
-
-// Flags used by the linker during release builds.
-CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING=
-
-// Flags used by the linker during Release with Debug Info builds.
-CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
-
-// Enable/Disable output of compile commands during generation.
-CMAKE_EXPORT_COMPILE_COMMANDS:BOOL=OFF
-
-// Install path prefix, prepended onto install directories.
-CMAKE_INSTALL_PREFIX:PATH=/usr/local
-
-// Path to a program.
-CMAKE_LINKER:FILEPATH=/usr/bin/ld
-
-// Path to a program.
-CMAKE_MAKE_PROGRAM:FILEPATH=/usr/bin/make
-
-// Flags used by the linker during the creation of modules.
-CMAKE_MODULE_LINKER_FLAGS:STRING=
-
-// Flags used by the linker during debug builds.
-CMAKE_MODULE_LINKER_FLAGS_DEBUG:STRING=
-
-// Flags used by the linker during release minsize builds.
-CMAKE_MODULE_LINKER_FLAGS_MINSIZEREL:STRING=
-
-// Flags used by the linker during release builds.
-CMAKE_MODULE_LINKER_FLAGS_RELEASE:STRING=
-
-// Flags used by the linker during Release with Debug Info builds.
-CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO:STRING=
-
-// Path to a program.
-CMAKE_NM:FILEPATH=/usr/bin/nm
-
-// Path to a program.
-CMAKE_OBJCOPY:FILEPATH=/usr/bin/objcopy
-
-// Path to a program.
-CMAKE_OBJDUMP:FILEPATH=/usr/bin/objdump
-
-// Path to a program.
-CMAKE_RANLIB:FILEPATH=/usr/bin/ranlib
-
-// Flags used by the linker during the creation of dll's.
-CMAKE_SHARED_LINKER_FLAGS:STRING=
-
-// Flags used by the linker during debug builds.
-CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING=
-
-// Flags used by the linker during release minsize builds.
-CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING=
-
-// Flags used by the linker during release builds.
-CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING=
-
-// Flags used by the linker during Release with Debug Info builds.
-CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING=
-
-// If set, runtime paths are not added when installing shared libraries, but are added when building.
-CMAKE_SKIP_INSTALL_RPATH:BOOL=NO
-
-// If set, runtime paths are not added when using shared libraries.
-CMAKE_SKIP_RPATH:BOOL=NO
-
-// Flags used by the linker during the creation of static libraries.
-CMAKE_STATIC_LINKER_FLAGS:STRING=
-
-// Flags used by the linker during debug builds.
-CMAKE_STATIC_LINKER_FLAGS_DEBUG:STRING=
-
-// Flags used by the linker during release minsize builds.
-CMAKE_STATIC_LINKER_FLAGS_MINSIZEREL:STRING=
-
-// Flags used by the linker during release builds.
-CMAKE_STATIC_LINKER_FLAGS_RELEASE:STRING=
-
-// Flags used by the linker during Release with Debug Info builds.
-CMAKE_STATIC_LINKER_FLAGS_RELWITHDEBINFO:STRING=
-
-// Path to a program.
-CMAKE_STRIP:FILEPATH=/usr/bin/strip
-
-// If this value is on, makefiles will be generated without the .SILENT directive, and all commands will be echoed to the console during the make.  This is useful for debugging only. With Visual Studio IDE projects all commands are done without /nologo.
-CMAKE_VERBOSE_MAKEFILE:BOOL=FALSE
-
-// Enable to build RPM source packages
-CPACK_SOURCE_RPM:BOOL=OFF
-
-// Enable to build TBZ2 source packages
-CPACK_SOURCE_TBZ2:BOOL=ON
-
-// Enable to build TGZ source packages
-CPACK_SOURCE_TGZ:BOOL=ON
-
-// Enable to build TXZ source packages
-CPACK_SOURCE_TXZ:BOOL=ON
-
-// Enable to build TZ source packages
-CPACK_SOURCE_TZ:BOOL=ON
-
-// Enable to build ZIP source packages
-CPACK_SOURCE_ZIP:BOOL=OFF
 
 // Crossfire TX Module
 CROSSFIRE:BOOL=ON
@@ -292,9 +85,6 @@ DISABLE_COMPANION:BOOL=OFF
 // Enable SD card disk cache
 DISK_CACHE:BOOL=ON
 
-// dpkg program of Debian-based systems
-DPKG_PROGRAM:FILEPATH=/usr/bin/dpkg
-
 // DSM2 TX Module
 DSM2:BOOL=ON
 
@@ -304,34 +94,7 @@ FAI:BOOL=OFF
 // Support of old FAS prototypes (different resistors)
 FAS_PROTOTYPE:BOOL=OFF
 
-// Specific assembler for firmware target.
-FIRMWARE_ASM_COMPILER:STRING=arm-none-eabi-as
-
-// Specific C++ compiler for firmware target.
-FIRMWARE_CXX_COMPILER:STRING=arm-none-eabi-g++
-
-// Additional flags for firmware target c++ compiler (note: all CMAKE_CXX_FLAGS[_*] are ignored for firmware/bootloader).
-FIRMWARE_CXX_FLAGS:STRING=
-
-// Additional flags for firmware target (Debug config) c++ compiler (note: CMAKE_CXX_FLAGS_DEBUG is ignored for firmware/bootloader).
-FIRMWARE_CXX_FLAGS_DEBUG:STRING=-g
-
-// Specific C compiler for firmware target.
-FIRMWARE_C_COMPILER:STRING=arm-none-eabi-gcc
-
-// Additional flags for firmware target c compiler (note: all CMAKE_C_FLAGS[_*] are ignored for firmware/bootloader).
-FIRMWARE_C_FLAGS:STRING=
-
-// Additional flags for firmware target (Debug config) c compiler (note: CMAKE_C_FLAGS_DEBUG is ignored for firmware/bootloader).
-FIRMWARE_C_FLAGS_DEBUG:STRING=-g
-
-// Specific objcopy for firmware target.
-FIRMWARE_OBJCOPY:STRING=arm-none-eabi-objcopy
-
-// Specific size for firmware target.
-FIRMWARE_SIZE:STRING=arm-none-eabi-size
-
-// Configure Firmware target (can be turned of for compiling Companion only)
+// Configure Firmware target (can be turned off for compiling Companion only)
 FIRMWARE_TARGET:BOOL=ON
 
 // Flight Modes
@@ -340,41 +103,14 @@ FLIGHT_MODES:BOOL=ON
 // Enable FlySky Hall Sticks
 FLYSKY_HALL_STICKS:BOOL=OFF
 
-// Path to a file.
-FOX_INCLUDE_DIR:PATH=/usr/include/fox-1.6
-
-// Path to a library.
-FOX_LIBRARY:FILEPATH=/usr/lib/x86_64-linux-gnu/libFOX-1.6.so
-
-// Path to a library.
-FOX_LIBRARY_DEBUG:FILEPATH=FOX_LIBRARY_DEBUG-NOTFOUND
-
 // Used to build FrSky released firmware
 FRSKY_RELEASE:BOOL=OFF
 
 // Reverse sticks for FrSky sticks
 FRSKY_STICKS:BOOL=OFF
 
-// gawk for firmware size report.
-GAWK:FILEPATH=GAWK-NOTFOUND
-
-// Alternative GCC ARM path
-GCC_ARM_PATH:STRING=
-
 // Ghost TX Module
 GHOST:BOOL=ON
-
-// Git command line client
-GIT_EXECUTABLE:FILEPATH=/usr/bin/git
-
-// Path to Google Test header files folder ('gtest/gtest.h').
-GTEST_INCDIR:PATH=GTEST_INCDIR-NOTFOUND
-
-// Base path to Google Test headers and source.
-GTEST_ROOT:STRING=/usr
-
-// Path of Google Test 'src' folder.
-GTEST_SRCDIR:PATH=GTEST_SRCDIR-NOTFOUND
 
 // GUI enabled
 GUI:BOOL=ON
@@ -445,9 +181,6 @@ MULTIMODULE:BOOL=ON
 // Use nano newlib and binalloc
 NANO:BOOL=OFF
 
-// Optimization mode (0/1/2/s
-OPT:STRING=s
-
 // OverrideChannel function available
 OVERRIDE_CHANNEL_FUNCTION:BOOL=ON
 
@@ -481,65 +214,11 @@ PXX1:BOOL=ON
 // PXX2 protocol support
 PXX2:BOOL=OFF
 
-// Path to a program.
-PYTHON_EXECUTABLE:FILEPATH=/usr/bin/python3
-
-// Path to Qt binaries (qmake, lupdate, etc.).
-QT_BIN_DIR:PATH=/opt/qt511/bin
-
-// Path to Qt libraries (.dll|.framework|.so).
-QT_LIB_DIR:PATH=/opt/qt511/lib
-
-// Location of Qt's 'lupdate' program for updating translation files.
-QT_LUPDATE_EXECUTABLE:FILEPATH=/opt/qt511/bin/lupdate
-
-// Location of qmake program.
-QT_QMAKE_EXECUTABLE:FILEPATH=/opt/qt511/bin/qmake
-
-// Path to prebuilt Qt translations (qt_*.qm).
-QT_TRANSLATIONS_DIR:PATH=QT_TRANSLATIONS_DIR-NOTFOUND
-
-// The directory containing a CMake configuration file for Qt5Core.
-Qt5Core_DIR:PATH=/opt/qt511/lib/cmake/Qt5Core
-
-// The directory containing a CMake configuration file for Qt5Gui.
-Qt5Gui_DIR:PATH=/opt/qt511/lib/cmake/Qt5Gui
-
-// The directory containing a CMake configuration file for Qt5LinguistTools.
-Qt5LinguistTools_DIR:PATH=/opt/qt511/lib/cmake/Qt5LinguistTools
-
-// The directory containing a CMake configuration file for Qt5Multimedia.
-Qt5Multimedia_DIR:PATH=/opt/qt511/lib/cmake/Qt5Multimedia
-
-// The directory containing a CMake configuration file for Qt5Network.
-Qt5Network_DIR:PATH=/opt/qt511/lib/cmake/Qt5Network
-
-// The directory containing a CMake configuration file for Qt5PrintSupport.
-Qt5PrintSupport_DIR:PATH=/opt/qt511/lib/cmake/Qt5PrintSupport
-
-// The directory containing a CMake configuration file for Qt5Svg.
-Qt5Svg_DIR:PATH=/opt/qt511/lib/cmake/Qt5Svg
-
-// The directory containing a CMake configuration file for Qt5Widgets.
-Qt5Widgets_DIR:PATH=/opt/qt511/lib/cmake/Qt5Widgets
-
-// The directory containing a CMake configuration file for Qt5Xml.
-Qt5Xml_DIR:PATH=/opt/qt511/lib/cmake/Qt5Xml
-
 // RAS (SWR) enabled
 RAS:BOOL=ON
 
 // SBUS TX Module
 SBUS:BOOL=ON
-
-// Path to a file.
-SDL_INCLUDE_DIR:PATH=SDL_INCLUDE_DIR-NOTFOUND
-
-// Path to a library.
-SDL_LIBSDL:FILEPATH=SDL_LIBSDL-NOTFOUND
-
-// Path to a library.
-SDL_LIBSDLMAIN:FILEPATH=SDL_LIBSDLMAIN-NOTFOUND
 
 // Enable debugger semihosting
 SEMIHOSTING:BOOL=OFF
