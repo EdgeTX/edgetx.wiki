@@ -9,4 +9,6 @@
 
 [[Workflow for GitHub noobs]]  
 
-[[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]
+[[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]  
+
+[[How to unbrick your radio with STM32CubeProgrammer|Unbrick-your-radio]]  
