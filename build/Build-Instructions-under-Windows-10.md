@@ -236,7 +236,7 @@ The example above builds firmware for RadioMaster TX16S (adjust options `PCB` an
 
 Open Command Prompt, navigate to `C:\edgetx` and start the batch-file. After some minutes, and assuming everything succeeded, you should have a `firmware.bin` under `C:\edgetx\build-edgetx_main` that you can flash to your radio.
 
-It's good idea to rename the bootloader and firmware binaries, so that it is easier later to see the target radio and which options were baked into it. You could rename `bootloader.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_bl.bin` and the `firmware.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_fw.bin`
+It's good idea to rename the bootloader and firmware binaries, so that it is easier later to see the target radio and which options were baked into it. You could rename `bootloader.bin` e.g. to `edgetx_main_tx16s_lua-ppmus-mode2-gps_debug_bl.bin` and the `firmware.bin` e.g. to `edgetx_main_tx16s_lua-ppmus-mode2-gps_debug_fw.bin`
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
 
