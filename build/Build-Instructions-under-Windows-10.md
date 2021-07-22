@@ -172,9 +172,9 @@ This concludes the build setup preparations. You might want to reboot the PC at 
 
 Create first a folder `C:\edgetx` to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy.
 
-git clone (recursively) [EdgeTX GitHub repository](https://github.com/EdgeTX/edgetx/) to `C:\edgetx\edgetx24` (you need to install git first, get it here: [https://git-scm.com/download/win](https://git-scm.com/download/win)):
+git clone (recursively) [EdgeTX GitHub repository](https://github.com/EdgeTX/edgetx/) to `C:\edgetx\edgetx_main` (you need to install git first, get it here: [https://git-scm.com/download/win](https://git-scm.com/download/win)):
 
-`git clone --recursive -b 2.4 https://github.com/EdgeTX/edgetx.git C:\edgetx\edgetx24`
+`git clone --recursive -b main https://github.com/EdgeTX/edgetx.git C:\edgetx\edgetx_main`
 
 If you prefer a graphical interface to git, have a look at e.g. [TortoiseGit](https://tortoisegit.org/) that integrates itself into Windows Explorer. For cloning EdgeTX repo, you would right click an empty space in Windows Explorer, choose _Git Clone..._ and then enter:
 
@@ -182,17 +182,17 @@ If you prefer a graphical interface to git, have a look at e.g. [TortoiseGit](ht
 
 Click `OK` to start git cloning (=downloading) the EdgeTX source files, including all required [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
 
-We will use RadioMaster TX16S as an example target here, but the steps are applicable to other radios as well, you just need to select another build target in the `CMAKEOPTIONS` by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/2.4/tools](https://github.com/EdgeTX/edgetx/tree/2.4/tools)
+We will use RadioMaster TX16S as an example target here, but the steps are applicable to other radios as well, you just need to select another build target in the `CMAKEOPTIONS` by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/main/tools](https://github.com/EdgeTX/edgetx/tree/main/tools)
 
-Create a batch file `make_edgetx24_fw.bat` with the following content under `C:\edgetx`
+Create a batch file `make_edgetx_main_fw.bat` with the following content under `C:\edgetx`
 
 ```
 @ECHO OFF
 REM Path where the firmware will be built
-SET BUILDPATH=C:\edgetx\build-edgetx24
+SET BUILDPATH=C:\edgetx\build-edgetx_main
 
 REM Path where the OpenTX source can be found
-SET SRCPATH=C:\edgetx\edgetx24
+SET SRCPATH=C:\edgetx\edgetx_main
 
 REM Path where the Qt compiler tools can be found
 SET QTPATH=C:\Qt\5.15.2
@@ -234,9 +234,9 @@ The example above builds firmware for RadioMaster TX16S (adjust options `PCB` an
 * include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and
 * selected to include debug symbols (CMAKE_BUILD_TYPE=Debug)
 
-Open Command Prompt, navigate to `C:\edgetx` and start the batch-file. After some minutes, and assuming everything succeeded, you should have a `firmware.bin` under `C:\edgetx\build-edgetx24` that you can flash to your radio.
+Open Command Prompt, navigate to `C:\edgetx` and start the batch-file. After some minutes, and assuming everything succeeded, you should have a `firmware.bin` under `C:\edgetx\build-edgetx_main` that you can flash to your radio.
 
-It's good idea to rename the bootloader and firmware binaries, so that it is easier later to see the target radio and which options were baked into it. You could rename `bootloader.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_bl.bin` and the `fimware.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_fw.bin`
+It's good idea to rename the bootloader and firmware binaries, so that it is easier later to see the target radio and which options were baked into it. You could rename `bootloader.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_bl.bin` and the `firmware.bin` e.g. to `edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug_fw.bin`
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
 
