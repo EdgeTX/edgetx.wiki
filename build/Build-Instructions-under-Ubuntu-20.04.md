@@ -12,7 +12,7 @@ You can setup Ubuntu 20.04 on bare-metal, inside a virtual machine environment, 
 * When the installer has finished and the obligatory reboot is done, log in. Install updates using Software Updater (click _Activities_ in top left corner, type in _Software Updater_ and press _Enter_). **Restart** the PC and log in again after reboot.
 * To make setting up the build environment as easy as possible, we created a shell script that includes all the necessary commands. In the next steps, we download it, make it executable and run it. Active Internet connection is required for the script to be able to download the required packages for installation. Start, by opening a terminal window (click _Activities_ in the top left corner, type _terminal_ and press _Enter_). Enter the following 3 lines, each line at a time and enter your password (with sudo rights) if asked:
 ```
-wget https://raw.githubusercontent.com/EdgeTX/edgetx/2.4/tools/setup_buildenv_ubuntu20.04.sh
+wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_ubuntu20.04.sh
 ```
 ```
 chmod a+x setup_buildenv_ubuntu20.04.sh
@@ -36,15 +36,15 @@ mkdir ~/edgetx
 cd ~/edgetx
 ```
 
-We will next fetch the EdgeTX source files from the GitHub main development branch of version 2.4 into local subfolder /edgetx/edgetx-v2.4 in current user home, prepare the environment and build output directory. Issue, in the same terminal window as above, the following commands, one at a time:
+We will next fetch the EdgeTX source files from the GitHub main development branch into local subfolder /edgetx/edgetx_main in current user home, prepare the environment and build output directory. Issue, in the same terminal window as above, the following commands, one at a time:
 ```
-git clone --recursive -b 2.4 https://github.com/EdgeTX/edgetx.git edgetx-v2.4
-```
-```
-cd edgetx-v2.4
+git clone --recursive -b main https://github.com/EdgeTX/edgetx.git edgetx_main
 ```
 ```
-export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
+cd edgetx_main
+```
+```
+export PATH="~/edgetx/edgetx_main/radio/util:$PATH"
 ```
 ```
 mkdir build-output
@@ -55,7 +55,7 @@ cd build-output
 
 To build EdgeTX, we need to minimally specify the radio target, but can further select or de-select a number of build-time options. The following command will create a text-file list of all options for you to look at and saves it in current user home directory:
 ```
-cmake -LAH ../ > ~/edgetx-v2.4-cmake-options.txt
+cmake -LAH ../ > ~/edgetx_main-cmake-options.txt
 ```
 
 You can use, e.g. _gedit_ under Ubuntu to view the file.
@@ -66,7 +66,7 @@ cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI
 ```
 If you do not want to include the debug symbols, use `-DCMAKE_BUILD_TYPE=Release` instead.
 
-To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/2.4/tools](https://github.com/EdgeTX/edgetx/tree/2.4/tools)
+To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/main/tools](https://github.com/EdgeTX/edgetx/tree/main/tools)
 
 The CMake generates the _makefile_ that is required in the next step to build the firmware. For this, issue:
 ```
@@ -77,10 +77,10 @@ If successful, you should find two binaries, that you can flash into your radio,
 
 It's a good idea to rename the binaries, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
 ```
-mv bootloader.bin bl_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug.bin
+mv bootloader.bin bl_edgetx_main_tx16s_lua-ppmus-mode2-gps_debug.bin
 ```
 ```
-mv firmware.bin fw_edgetx-v2.4_tx16s_lua-ppmus-mode2-gps_debug.bin
+mv firmware.bin fw_edgetx_main_tx16s_lua-ppmus-mode2-gps_debug.bin
 ```
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
