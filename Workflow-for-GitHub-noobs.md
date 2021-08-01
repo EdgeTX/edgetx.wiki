@@ -6,20 +6,21 @@ If you used the guide to get Ubuntu running on a Windows subsystem, or having an
 # The workflow
 ## Getting the code
 Well, if you followed the installations and first instructions to the letter, you already did the following things:
-*Created a folder for managing code in your personal /home/user directory (~)
+
+* Created a folder for managing code in your personal /home/user directory (~)
 
 ```
 mkdir ~/edgetx
 cd ~/edgetx
 ```
 
-*"Cloned" the code from the public repository 
+* "Cloned" the code from the public repository 
 
 ```
-git clone --recursive -b 2.4 https://github.com/EdgeTX/edgetx.git edgetx-v2.4
+git clone --recursive -b main https://github.com/EdgeTX/edgetx.git edgetx-main
 ```
 
-*Created a subfolder for the 2.4 branch by doing the above (~/edgetx/edgetx-v2.4)
+ * Created a subfolder for the _main_ branch by doing the above (~/edgetx/edgetx-main)
 
 That's good!
 ## Compiling
@@ -27,7 +28,7 @@ I will list all the steps to compile the code into the firmware for on the radio
 ### Preparation
 
 ```
-cd ~/edgetx/edgetx-v2.4
+cd ~/edgetx/edgetx-main
 ```
 If it doesn't exist yet from a previous build session, create a build output folder:
 
@@ -42,16 +43,16 @@ cd build-output
 Don't forget to add the path for this session:
 
 ```
-export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
+export PATH="~/edgetx/edgetx-main/radio/util:$PATH"
 ```
 (You can add it to your environment permanently. Search google).
 And then create the makefile in the right spot:
 
 ```
-cd ~/edgetx/edgetx-v2.4/build-output
+cd ~/edgetx/edgetx-main/build-output
 cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Debug ../
 ```
-Change the above to your preferences of course :). See _~/edgetx-v2.4-cmake-options.txt_.
+Change the above to your preferences of course :). See _~/edgetx-main-cmake-options.txt_.
 
 ### Compiling the firmware
 
@@ -63,35 +64,35 @@ The firmware created to load on your radio is _firmware.bin_.
 ### Compiling Companion
 
 ```
-cd ~/edgetx/edgetx-v2.4/build-output
-make -j`nproc` companion24
+cd ~/edgetx/edgetx-main/build-output
+make -j`nproc` companion25
 ```
-To launch Companion, issue: `./companion24`
+To launch Companion, issue: `./companion25`
 Do that first, to create at least ONE profile to be able to use the simulator.
 
 ### Compiling the simulator
 Remember it will use the settings as prepared in the cmake command.
 
 ```
-cd ~/edgetx/edgetx-v2.4/build-output
-make -j`nproc` libsimulator && make -j`nproc` simulator24
+cd ~/edgetx/edgetx-main/build-output
+make -j`nproc` libsimulator && make -j`nproc` simulator25
 ```
 ### Compiling all in one go
 
 Set the path if you didn't do it yet
 
 ```
-export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
+export PATH="~/edgetx/edgetx-main/radio/util:$PATH"
 ```
 Do the rest
 
 ```
-cd ~/edgetx/edgetx-v2.4/build-output
+cd ~/edgetx/edgetx-main/build-output
 cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Debug ../
 make -j`nproc` firmware
-make -j`nproc` companion24 
+make -j`nproc` companion25 
 make -j`nproc` libsimulator 
-make -j`nproc` simulator24
+make -j`nproc` simulator25
 
 ```
 ## Running companion or the simulator
@@ -115,7 +116,7 @@ rm *.zip
 The companion is located in the build_output directory, so we run it with this command:
 
 ```
-~/edgetx/edgetx-v2.4/build-output/companion24
+~/edgetx/edgetx-main/build-output/companion25
 ```
 
 Now when companion started, you need to go to settings/radio profiles and create at least one profile, with the created radio type selected. Also, in settings, set the SDcard path to your just downloaded and unzipped SDCard content, in this tutorial the Horus content.
@@ -128,7 +129,7 @@ If you have an existing .otx file, you can now load is at well :).
 The simulator is located in the build_output directory as well, so we run it with this command:
 
 ````
-~/edgetx/edgetx-v2.4/build-output/simulator24
+~/edgetx/edgetx-main/build-output/simulator25
 ````
 Now when companion started, you created at least one profile, with the created radio type.
 Select that profile, and start it up.
@@ -156,13 +157,12 @@ This video gives some useful tips:
 [github tutorial](https://www.youtube.com/watch?v=HVsySz-h9r4)
 
 ## Some tips for Windows adepts
-* You can start an explorer from ubuntu, that will allow you to access the UBUNTU files SAFELY from windows. Simple type `explorer.exe` in UBUNTU
-In the explorer you open from UBUNTU in windows:
-* The UBUNTU files are under `\\wsl$\Ubuntu-20.04\`
+* You can start an explorer from Ubuntu, that will allow you to access the Ubuntu files safely from Windows. Simple type `explorer.exe` in Ubuntu. In the explorer you open from Ubuntu in Windows:
+* The Ubuntu files are under `\\wsl$\Ubuntu-20.04\`
 Pin it to you quick access list of locations!! there is a small pin in the start menu on explorer to do that.
 
-Make sure you know where you are in UBUNTU:
-* the UBUNTU terminal starts in your personal directory in UBUNTU, just one level below `/HOME`. So type `cd/HOME`, and then `dir`, and you can see where your personal files are for your UBUNTU user.
+Make sure you know where you are in Ubuntu Linux:
+* the terminal starts in your personal directory in Ubuntu, just one level below `/HOME`. So type `cd /HOME`, and then `dir`, and you can see where your personal files are for your Ubuntu user.
 * The X-windows terminal starts in `/mnt/c/Windows/System32`. To switch quickly to your home directory type `cd /HOME`
 
 ## Conclusion
@@ -175,9 +175,9 @@ Next guide will be on documentation.
 # Open Point
 I am really a noob. That helps to prevent the obvious things from being forgotten to write down for other noobs. Like setting the path on every session before the compile, and other stupid simple things you do without thinking when you do things more often.
 
-In this workflow, we are NOT interested in keeping things up to date, correct, organised, from a coding perspective. 
+In this workflow, we are NOT interested in keeping things up to date, correct, organized, from a coding perspective. 
 
-It is meant to reload another branch or tag or version or whatever things there are on github that need testing or documentation (new parts in the GUI for instance) with as little as possible actions. And without ruining any settings or references that are already created for the companion and or simulator that are probably stored when running in the build-output directory.
+It is meant to reload another branch or tag or version or whatever things there are on GitHub that need testing or documentation (new parts in the GUI for instance) with as little as possible actions. And without ruining any settings or references that are already created for the companion and or simulator that are probably stored when running in the build-output directory.
 
 What I am not understanding yet is how to test a certain pull request before it is part of the main branch.
 
