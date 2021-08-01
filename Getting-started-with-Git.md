@@ -12,5 +12,7 @@ You can work with Git and interact with the EdgeTX repository on GitHub via comm
 
  * [TortoiseGit](https://tortoisegit.org/) (Windows only, integrates into Windows Explorer)
  * [Fork](https://git-fork.com/) (Mac & Windows)
+ * [Sublime Merge](https://www.sublimemerge.com/) (Linux, Mac & Windows - no time limit evaluation)
+ * [VSCode](https://code.visualstudio.com/) (Linux, Mac & Windows, code editor with basic built in Git integration - extendable with plugins like GitLens)
 
 You can find some pointers from a Git novice perspective, getting to know Git and working with EdgeTX repository, on the following page: [[Workflow for GitHub noobs]]
