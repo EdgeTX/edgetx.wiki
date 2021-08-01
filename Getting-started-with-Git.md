@@ -1,6 +1,6 @@
-[Git](https://git-scm.com/) is a widely used version control system and a backbone for EdgeTX development. GitHub is an online service hosting Git repositories and it adds collaboration features, such as issue tracking, discussions, Wikis and more.
+[Git](https://git-scm.com/) is a widely used version control system and a backbone for EdgeTX development. GitHub is an online service hosting Git repositories. It adds to Git further collaboration features, such as issue tracking, discussions, Wikis and more.
 
-Git superseeds earlier popular free version control systems, such as [CVS](http://cvs.nongnu.org/), [Subversion](https://subversion.apache.org/). Git is known for it's performace, flexibility, wide acceptance and good code quality, but also for being complicated and harder to learn than many competitive products.
+Git supersedes earlier popular free version control systems, such as [CVS](http://cvs.nongnu.org/), [Subversion](https://subversion.apache.org/). Git is known for it's performace, flexibility, wide acceptance and good code quality, but also for being complicated and harder to learn than many competitive products.
 
 To learn Git, you can find a brilliantly written and freely available book about Git: [Pro Git Book by Scott Chacon and Ben Straub](https://git-scm.com/book/en/v2)
 
