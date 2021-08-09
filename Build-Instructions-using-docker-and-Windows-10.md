@@ -1,7 +1,5 @@
 Work-in-progress page
 
-Work-in-progress page
-
 # Build on Windows 10 using docker images
 
 ## Installation
