@@ -1,36 +1,68 @@
 # For who is this guide?
 This guide is especially useful for people who want to help testing firmware and or LUA scripts. It will allow to run a simple simulator with the LUA debug and all other radio functions on your W10 64-bit computer in a separate window, running Ubuntu.
+
 # How does this work
-Windows 10 can nowadays run another OS in a subsystem. However, this subsystem does not have access to the screen for instance. It will in principle only offer a terminal interface. By using an X window server, in this guide we use VcXsrv, a window can be created to which the subsystem can connect to output graphical content. This will be used to run the radio simulator in. We will install Ubuntu on the subsystem, so we are ready to use all the other build tools already supported.
+Windows 10 is now able to run another OS (Linux) in a subsystem. However, this subsystem does not have access to the screen as it is shipped. By default, at the time of writing (as it will change in the near future with WSLg) it only offers a terminal interface. By using an X window server (in this guide we use VcXsrv) a window can be created to which the subsystem can connect to output graphical content. This can be used to be used to run the radio simulator in. We will install Ubuntu on the subsystem, so we are ready to use all the build tools already supported.
+
 # Installation procedure
-## Lets first get a working ubuntu Geditor in an X-window on your Windows computer
-So in a first step we are going to install the following things:
-* A WSL2 (Windows Subsystem for Linux version2) container
-* Ubuntu
-* VcXserver
-### WSL2 installation
+We are going to install the following things:
+* WSL2 (Windows Subsystem for Linux, version 2)
+* A Linux distribution (Ubuntu 20.04 LTS)
+* Setup the EdgeTX build environment in order to be able to compile firmware and simulators
+* Setup the X-Windows server (VcXserver) so that we can run graphical programs like the simulator
+
+## WSL2 installation
 You can use the [guide from Microsoft](https://docs.microsoft.com/en-us/windows/wsl/install-win10). It is really straightforward. The steps for the manual install are below:
-* In the small loupe in the windows taskbar or press Window(KEY)+R and type "powershell". It will list all possible way of running powershell. Run it as an administrator.
-* in the powershell window, type `dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart` and press enter
-* In the powershell window, type `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart` and press enter
+* In the search box in the Windows taskbar (or press Window(KEY)+R) type "powershell". It will list all possible way of running Windows PowerShell. Run it as an administrator.
+* In the PowerShell window, type `dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart` and press enter
+* In the PowerShell window, type `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart` and press enter
 * Restart your computer
 * Download and execute [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi) as administrator (right click on the download)
-* Open the powershell again and type `wsl --set-default-version 2` and press enter
-### Ubuntu installation
-You have now prepared windows to run a linux subsystem. This means we can use the Microsoft store to install Ubuntu
-* In the small loupe in the windows taskbar type "store", open it and search for Ubuntu 20.04 LTS and install it, or use [this link](https://www.microsoft.com/store/apps/9n6svws3rx71)
+* Open the PowerShell again and type `wsl --set-default-version 2` and press enter
 
-* During installation you will be asked for a SuperUser Username and Password. Choose something yourself you can remember ;)
-* It is good practice to directly load any updates, so type `sudo apt-get update` and press enter. 
-This command tells to do an update while being logged in as SuperUser (SUDO stands for SuperUser Do). It will ask for your SU password.
+## Ubuntu installation
+You have now prepared Windows to run a Linux subsystem. Now you actually need to install a Linux distrubution. To do this, use the Microsoft Store to install Ubuntu (20.04 is recommended).
+
+* In the search box in the Windows taskbar in the windows taskbar type "store", open the Microsoft Store, and search for Ubuntu 20.04 LTS and install it, or use [this direct link](https://www.microsoft.com/store/apps/9n6svws3rx71)
+* Once it has been downloaded, accept the prompt to launch it so that it can begin the installation.
+* During installation you will be asked to create a Username and Password for the OS being installed. Choose something yourself you can remember ;)
+* It is good practice to first load any updates, so type `sudo apt-get update` and press enter to check for updates, and `sudo apt-get upgrade` to install all the available updates. The `sudo` in this command tells the OS to do an update while being logged in as SuperUser (SUDO stands for SuperUser Do). It will ask for the password you used when you installed the OS. Without it you can't run these sorts of commands, so don't forget it!
+
+## Settings up the build system
+Now that you have an up to date Ubuntu 20.04 Linux WSL2 ready, it's time to configure it for EdgeTX. Most of the hard work will be done for you via a per-prepared script. But before you run that, you have to enable support for the i386 libraries in order to be able to compile, and then you can download and run the installation helper script.
+
+* To enable the needed i386 support, run 
+```
+sudo dpkg --add-architecture i386
+```
+* To download the installer script, run 
+```
+wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_ubuntu20.04.sh
+```
+* in order to make the script executable (so you can run it), run
+```
+sudo chmod a+x setup_buildenv_ubuntu20.04.sh
+```
+* To finally execute/run the installer script, run
+```
+./setup_buildenv_ubuntu20.04.sh
+```
+
+If all went smoothly, you should not have seen any errors.
+
+Although the script suggests you need to reboot the computer, this is not generally the case, and is partly defeats the purpose of WSL2. All that is needed is for you to run
+```
+source ~/.bashrc
+```
+in order for some settings to the path to be applied. 
+
+## Preparing for graphical applications
 * Now we will immediately install the terminator we need to connect to the X-window later: `sudo apt-get install terminator` and press enter.
 Accept all confirmation requests and enter your password when needed.
 * As preparation for later we will install a graphical editor you may like: `sudo apt install gedit` and press enter
 You can try to run it, but since we have no graphical output yet, that wont work. We will use it later.
-* You have to enable the support for the i386 libraries to be able to compile, so you need to execute the following commands in UBUNTU:
-*` sudo dpkg --add-architecture i386`
 
-If you are not familiar with Ubuntu or other linux systems, things might be scary. Don't worry, we are not going to do much with it. just type "exit" and press enter to close down Ubuntu properly and close the terminal window. Use the shortcut if windows created it to start it again, or search for "Ubuntu" using the loupe again.
+If you are not familiar with Ubuntu or other Linux systems, things might be scary. Don't worry, we are not going to do much with it. just type "exit" and press enter to close down Ubuntu properly and close the terminal window. Use the shortcut if windows created it to start it again, or search for "Ubuntu" using the loupe again.
 ### VcXserver installation
 This will enable us to run an application with a graphical output, such as the simulator, or companion, on our fresh Ubuntu install.
 * First you need to download it [from here](https://sourceforge.net/projects/vcxsrv/) and install it as administrator.
