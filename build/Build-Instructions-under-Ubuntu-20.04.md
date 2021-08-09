@@ -15,7 +15,7 @@ You can setup Ubuntu 20.04 on bare-metal, inside a virtual machine environment, 
 wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_ubuntu20.04.sh
 ```
 ```
-chmod a+x setup_buildenv_ubuntu20.04.sh
+sudo chmod a+x setup_buildenv_ubuntu20.04.sh
 ```
 ```
 ./setup_buildenv_ubuntu20.04.sh
