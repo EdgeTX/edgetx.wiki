@@ -3,21 +3,29 @@ Work-in-progress page
 ## Source directory.
 Use a directory with no spaces in the name for the directory containing the source, i.e. not "My Documents" - Note: It's possible to create a symlink/junction point so that 'Documents' points to 'My Documents'.
 
-`cd /cygdrive/d/Documents/dev/embedded/edgetx/`
+```
+cd /cygdrive/d/Documents/dev/embedded/edgetx/
+```
 
 ## On host
 
 In Cygwin Terminal:
-`docker run -it --rm --mount src="$(cygpath -w $(pwd))",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash`
+```
+docker run -it --rm --mount src="$(cygpath -w $(pwd))",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash
+```
 
 Command Prompt:
-`docker run -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash`
+```
+docker run -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash
+```
 
 
 ## In container
 
 2.4 only:
-`export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"`
+```
+export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
+```
 
 x9d+:
 
