@@ -1,13 +1,34 @@
 Work-in-progress page
 
+Work-in-progress page
+
+# Build on Windows 10 using docker images
+
+## Installation
+
+Install docker desktop.
+
+## Source
+
+```
+git clone --recursive -b main https://github.com/EdgeTX/edgetx.git edgetx_main
+```
+
+If you've already got a git working copy, when you update it don't forget to update the submodules too, something like:
+```
+git fetch origin
+git checkout v2.4.0
+git submodule update --init --recursive
+```
+
+## On host (Windows 10 installation)
+
 ## Source directory.
 Use a directory with no spaces in the name for the directory containing the source, i.e. not "My Documents" - Note: It's possible to create a symlink/junction point so that 'Documents' points to 'My Documents'.
 
 ```
 cd /cygdrive/d/Documents/dev/embedded/edgetx/
 ```
-
-## On host
 
 In Cygwin Terminal:
 ```
@@ -22,6 +43,10 @@ docker run -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/
 
 ## In container
 
+```
+cd src
+```
+
 2.4 only:
 ```
 export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
@@ -30,8 +55,8 @@ export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
 x9d+:
 
 ```
-mkdir build-x9d
-cd build-x9d/
+mkdir build-x9d-2.4
+cd build-x9d-2.4/
 cmake -LH ../ > cmake-options.txt
 cmake -DPCB=X9D+ CMAKE_BUILD_TYPE:STRING=Release ../
 make -j`nproc` firmware
@@ -40,9 +65,13 @@ make -j`nproc` firmware
 x7:
 
 ```
-mkdir build-x7
-cd build-x7
+mkdir build-x7-2.4
+cd build-x7-2.4
 cmake -LH ../ > cmake-options.txt
 cmake -DPCB=X7 CMAKE_BUILD_TYPE:STRING=Release ../
 make -j16 firmware
 ```
+
+# References
+
+https://github.com/EdgeTX/build-edgetx
