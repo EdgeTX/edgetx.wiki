@@ -41,7 +41,7 @@ wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_u
 ```
 * in order to make the script executable (so you can run it), run
 ```
-sudo chmod a+x setup_buildenv_ubuntu20.04.sh
+chmod a+x setup_buildenv_ubuntu20.04.sh
 ```
 * To finally execute/run the installer script, run
 ```
