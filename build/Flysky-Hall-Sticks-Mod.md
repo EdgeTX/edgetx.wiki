@@ -40,7 +40,7 @@ And the outlook of my TX16S Max, it looks very cool isn't it:
 
 **Wiring for T16/T18** 
 
-The T16/T18 gimbals uses 3V for A/D conversion, not sure if it works for the gimbal, so need to give it a test first, if not working then need to find another place to get the 3.3V supply.
+The T16/T18 gimbals uses 3V for A/D conversion, and it should works as per the specifications of the gimbal.
 
 
 **Modding Parts**
