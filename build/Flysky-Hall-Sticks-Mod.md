@@ -43,3 +43,8 @@ And the outlook of my TX16S Max, it looks very cool isn't it:
 The T16/T18 gimbals uses 3V for A/D conversion, not sure if it works for the gimbal, so need to give it a test first, if not working then need to find another place to get the 3.3V supply.
 
 **TODO: Test T16 wiring and add wiring diagram**
+
+**Modding Parts**
+I gave my design to a friend for free to make my mod design available to others who are interested.  His business was impacted a lot by the COVID-19, and I wish to show my support for him.
+[TX16/18/16S/18S M.O.D FLYSKY Hall Sensor Assembly Kit](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862)
+
