@@ -46,5 +46,6 @@ The T16/T18 gimbals uses 3V for A/D conversion, and it should works as per the s
 **Modding Parts**
 
 I gave my design to a friend for free to make my mod design available to others who are interested.  His business was impacted a lot by the COVID-19, and I wish to show my support for him.
+
 [TX16/18/16S/18S M.O.D FLYSKY Hall Sensor Assembly Kit](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862)
 
