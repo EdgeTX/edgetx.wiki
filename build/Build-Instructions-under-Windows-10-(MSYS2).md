@@ -1,0 +1,181 @@
+This page is under construction.
+
+The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
+
+## Setting up the build environment for EdgeTX
+
+The following assumes, you have a fresh installation of 64-bit Windows 10 with all updates installed (tested with English version 21H1 at the time of writing).
+
+### Download and install the Minimal SYStem 2 (MSYS2)
+
+[https://www.msys2.org/](https://www.msys2.org/)
+
+Install MSYS2, using non-administrative account, to default location *C:\msys64*.
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup1.png" width="500"></a>
+
+During installation, accept the default settings and allow at the end of the installation MSYS to be run.
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup2.png" width="500"></a>
+
+In the MSYS window, that opened, enter the following line to update MSYS2 package manager database plus base packages and then press Enter:
+```
+pacman -Syu
+```
+
+Note the capital `S` in the command parameters!.
+
+When asked to proceed, with the installation, enter capital `Y` and press Enter:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update1.png" width="500"></a>
+
+After the package database and base packages are updated, confirm, again by entering capital `Y` + Enter that the window is being closed next:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" width="500"></a>
+
+From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MinGW 64-bit`. A new terminal window should pop up. Here we update the remaining base packages with:
+```
+pacman -Su
+```
+
+Similarly to above, when asked to proceed, with the installation, enter capital `Y` and press Enter:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update1.png" width="500"></a>
+
+After a while, the updates should finish:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" width="500"></a>
+
+Close the MSYS2 MinGW terminal for now by entering `exit` or pressing *Ctrl+D*.
+
+### Add a MSYS2 MinGW64 binary folder to environment system path
+
+Click _Start_ -> _Settings_ -> _System_ -> _About_ -> _Advanced system settings_ -> _Environment Variables..._.
+
+Under bottom half _System variables_ list, search for _Path_, select it and click _Edit..._. Add the following two lines (Tip: click _New_):
+```
+C:\msys64\mingw64\bin
+```
+
+If you already have other MinGW or Qt installations on your system, use the `Move Up` button to move the new entry before the other MinGW or Qt installations. On clean Windows 10 installation, the system path dialog should look like here:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_env_path.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_env_path.png" width="500"></a>
+
+Click _OK_, click _OK_ again for the _Environment Variables_ dialog and once more _OK_ for the _System Properties_ dialog.
+
+### Prepare the MSYS2 MinGW build environment for EdgeTX
+
+Start once more `MSYS2 MinGW 64-bit` by clicking it from the Windows Start menu. Enter the following command, all in a single line and press Enter:
+```
+pacman -S --noconfirm mingw-w64-x86_64-qt5 mingw-w64-x86_64-cmake mingw-w64-x86_64-python-pip mingw-w64-x86_64-arm-none-eabi-gcc mingw-w64-x86_64-toolchain mingw-w64-x86_64-clang git make
+```
+
+The installation can take many minutes, depending on your Internet and PC speed. When finished, you should be greeted with a bash prompt again:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_build_env1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_build_env1.png" width="500"></a>
+
+Install required Python packages using pip. Enter:
+```
+pip install pillow clang
+```
+
+After the installation finishes, close the terminal with *Ctrl+D* again. This concludes the build setup preparations.
+
+## Building EdgeTX firmware for the radio
+
+Start a new instance of `MSYS2 MinGW 64-bit`.
+
+We will first create a folder `\edgetx` to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following commands, one at a time:
+
+```
+mkdir edgetx
+cd ~/edgetx
+```
+
+We will next fetch the EdgeTX source files from the GitHub into local subfolder /edgetx/edgetx_main in current user home and prepare a build output directory. Issue, in the same terminal window as above, the following commands, one at a time (ignore for the time being that at present day we fetch this from a fork, it will be merged soon to main branch):
+```
+git clone --recursive -b win-cpn https://github.com/raphaelcoeffic/edgetx.git edgetx_main
+cd edgetx_main
+mkdir build-output
+cd build-output
+```
+
+To build EdgeTX, we need to minimally specify the radio target, but can further select or de-select a number of build-time options. The following command will create a text-file list of all options for you to look at and saves it in current user home directory:
+```
+cmake -LAH ../ > ~/edgetx_main-cmake-options.txt
+```
+You can use any text editor, even Notepad w/o better alternative, to view the file.
+
+As an example, we will build next for RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include Lua scripting support (LUA=YES), include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release). The CMake command for this is (issue the following without line breaks and be sure to include at the end the two dots and a slash exactly as here listed):
+```
+cmake -G "MSYS Makefiles" -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Release ../
+```
+
+If you do not want to include the debug symbols, use -DCMAKE_BUILD_TYPE=Release instead. Be sure not to forget the `../` at the end of the line to specify that the main `CMakeLists.txt` can be found one folder up!
+
+To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/main/tools](https://github.com/EdgeTX/edgetx/tree/main/tools)
+
+The CMake generates the *makefile* that is required in the next steps to build the so called targets.
+
+### Building firmware
+
+To build firmware target, issue:
+```
+make -j`nproc` firmware
+```
+This process can take some minutes to complete (the parameter -j'nproc' instructs the make to use as many parallel threads as the current system has CPU cores. This speeds up the build quite significantly).
+If successful, you should find _firmware.bin_ binary in the `C:\msys64\home\<username>\edgetx\edgetx_main\build-output` folder that you can flash to your TX16S.
+
+It's a good idea to rename the binaries, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
+```
+mv firmware.bin fw_edgetx_main_tx16s_lua-ppmus-mode2-gps_release.bin
+```
+
+See [EdgeTX User Wiki](https://github.com/EdgeTX/edgetx.github.io/wiki/5-ways-to-flash-EdgeTX-for-the-hardcore) for numerous ways to flash the binary to your radio. Do not forget, that you will need to prepare a EdgeTX microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
+
+The following page lists which zip file you need: [https://github.com/EdgeTX/edgetx-sdcard](https://github.com/EdgeTX/edgetx-sdcard)
+
+You can also use [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to create you the SD card content.
+
+### Building EdgeTX Companion binary
+
+To build Companion binary, issue in the same terminal as opened previously:
+```
+make -j`nproc` companion
+```
+This can take a while to build. In order to strip debug symbols from the binary and make it smaller, you can optionally run the following command:
+```
+strip companion.exe
+```
+
+### Building full simulator binary
+
+To build simulator binary, issue in the same terminal as opened previously:
+```
+make -j`nproc` simulator
+```
+If you just built Companion in a previous step, then this will be quite quick process, otherwise it might make some time.
+Also here, in order to strip debug symbols from the binary and make it smaller, you can optionally run the following command:
+```
+strip companion.exe
+```
+
+Do note that in order to run simulator, you need:
+<ol>
+<li>to create a radio profile with Companion</li>
+<li>build a radio simulator library (see next step)</li>
+</ol> 
+
+
+### Building radio simulator library
+
+The CMake line above determines for which radio the library is being built. As we specified TX16S (`-DPCB=X10 -DPCBREV=TX16S` above), the next command will build TX16S dynamic-link-library (DLL):
+```
+make -j`nproc` libsimulator
+```
+Similarly to Companion and simulator binaries above, you can also make a DLL smaller by stripping the debug symbols from it using:
+```
+strip libopentx-tx16s-simulator.dll
+```
+
+If you want to build simulator libraries for other radio targets, just re-run the CMake line and the steps in this section.
