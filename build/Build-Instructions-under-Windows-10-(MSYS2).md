@@ -35,7 +35,7 @@ In the MSYS window, that opened, enter the following line to update MSYS2 packag
 pacman -Syu
 ```
 
-Note the capital `S` in the command parameters!.
+Note the capital `S` in the command parameters!
 
 When asked to proceed, with the installation, enter capital `Y` and press Enter:
 
