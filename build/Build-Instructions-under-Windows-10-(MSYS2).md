@@ -97,7 +97,7 @@ After the installation finishes, close the terminal with *Ctrl+D* again. This co
 
 Start a new instance of `MSYS2 MinGW 64-bit`.
 
-We will first create a folder `\edgetx` to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following commands, one at a time:
+We will first create a folder `edgetx` in the current user home to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following commands, one at a time:
 
 ```
 mkdir edgetx
