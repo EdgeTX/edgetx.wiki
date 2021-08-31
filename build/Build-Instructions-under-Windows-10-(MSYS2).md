@@ -10,7 +10,7 @@ The following assumes, you have a fresh installation of 64-bit Windows 10 with a
 
 [https://www.msys2.org/](https://www.msys2.org/)
 
-Install MSYS2, using non-administrative account, to default location *C:\msys64*.
+Install MSYS2, using non-administrative account, to default location *C:\msys64* (you can click on the images to open them bigger).
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup1.png" width="500"></a>
 
