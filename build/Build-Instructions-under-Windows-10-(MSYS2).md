@@ -194,6 +194,12 @@ strip libopentx-tx16s-simulator.dll
 
 Before you run the simulator, copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `C:\msys64\home\<username>\edgetx\simu_sdcard\horus`
 
+You can select the SD path during simulator startup:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/simu_start.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/simu_start.png" width="500"></a>
+
+Here, the EdgeTX full simulator in action:
+
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/fullsimulator_tx16s.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/fullsimulator_tx16s.png" width="500"></a>
 
 If you want to build simulator libraries for other radio targets, just re-run the CMake line and the steps in this section.
