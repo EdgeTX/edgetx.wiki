@@ -169,7 +169,7 @@ make -j`nproc` simulator
 If you just built Companion in a previous step, then this will be quite quick process, otherwise it might make some time.
 Also here, in order to strip debug symbols from the binary and make it smaller, you can optionally run the following command:
 ```
-strip companion.exe
+strip simulator.exe
 ```
 
 Do note that in order to run simulator, you need:
