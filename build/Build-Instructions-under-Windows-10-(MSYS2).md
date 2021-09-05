@@ -58,7 +58,7 @@ After a while, the updates should finish:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" width="500"></a>
 
-Close the MSYS2 MSYS terminal for now by entering `exit` or pressing *Ctrl+D*.
+Close the MSYS2 MSYS terminal by entering `exit` or pressing *Ctrl+D*.
 
 ### Add a MSYS2 MinGW64 binary folder to environment system path
 
