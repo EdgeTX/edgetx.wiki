@@ -45,7 +45,7 @@ After the package database and base packages are updated, confirm, again by ente
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" width="500"></a>
 
-From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MinGW 64-bit`. A new terminal window should pop up. Here we update the remaining base packages with:
+From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MSYS`. A new terminal window should pop up. Here we update the remaining base packages with:
 ```
 pacman -Su
 ```
