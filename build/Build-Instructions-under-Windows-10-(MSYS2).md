@@ -160,6 +160,8 @@ This can take a while to build. In order to strip debug symbols from the binary 
 strip companion.exe
 ```
 
+Before you can start the simulator, you need to download and copy the Simple DirectMedia Layer (SDL) library to the build output directory. For this download the v1.2.15 development library from [http://www.libsdl.org/release/SDL-devel-1.2.15-VC.zip](http://www.libsdl.org/release/SDL-devel-1.2.15-VC.zip). Unzip it, and copy the `\lib\x64\SDL.dll` file to the build output folder (`C:\msys64\home\<username>\edgetx\edgetx_main\build-output`). The other files from the SDL package will not be required.
+
 ### Building full simulator binary
 
 To build simulator binary, issue in the same terminal as opened previously:
@@ -174,10 +176,10 @@ strip simulator.exe
 
 Do note that in order to run simulator, you need:
 <ol>
+<li>to have copied the Simple DirectMedia Layer (SDL) library to the build output directory (see section about building Companion binary above)</li>
 <li>to create a radio profile with Companion</li>
 <li>build a radio simulator library (see next step)</li>
 </ol> 
-
 
 ### Building radio simulator library
 
