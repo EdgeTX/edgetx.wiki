@@ -5,7 +5,6 @@
 
 [[Building and debugging EdgeTX|Building-and-debugging-EdgeTX]]  
 \- [[Windows 10 (MSYS2)|Build-Instructions-under-Windows-10-(MSYS2)]]  
-\- [[Windows 10 (Visual C++)|Build-Instructions-under-Windows-10-(Visual-C++)]]  
 \- [[Ubuntu in a WSL2 under Win10|Setting up Ubuntu 20.04 in a Windows Subsystem for Linux]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[Qt Creator IDE|Building and debugging with Qt Creator]]  
@@ -14,3 +13,6 @@
 [[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]
 
 [[How to unbrick your radio with STM32CubeProgrammer|Unbrick-your-radio]]  
+
+[[Deprecated]]
+\- [[Windows 10 (Visual C++)|Build-Instructions-under-Windows-10-(Visual-C++)]]  
