@@ -165,7 +165,7 @@ See [EdgeTX User Wiki](https://github.com/EdgeTX/edgetx.github.io/wiki/5-ways-to
 
 The following page lists which zip file you need: [https://github.com/EdgeTX/edgetx-sdcard](https://github.com/EdgeTX/edgetx-sdcard)
 
-You can also use [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to create you the SD card content.
+You can also use [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to help you to create the SD card content.
 
 ### Building EdgeTX Companion binary
 
