@@ -63,7 +63,9 @@ Issue:
 pacman -S --noconfirm git make mingw-w64-x86_64-toolchain
 ```
 
-and wait for the installation to finish.
+and wait for the installation to finish (this can take some minutes).
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_msys_install_pkgs.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_msys_install_pkgs.png" width="500"></a>
 
 Close the MSYS2 MSYS terminal by entering `exit` or pressing *Ctrl+D*.
 
