@@ -14,5 +14,5 @@
 
 [[How to unbrick your radio with STM32CubeProgrammer|Unbrick-your-radio]]  
 
-Deprecated  
+Deprecated:  
 \- [[Windows 10 (Visual C++)|Build-Instructions-under-Windows-10-(Visual-C++)]]  
