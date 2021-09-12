@@ -161,6 +161,8 @@ It's a good idea to rename the binaries, so that it is easier later to see the t
 mv firmware.bin fw_edgetx_main_tx16s_lua-ppmus-mode2-gps_release.bin
 ```
 
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_fw.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_fw.png" width="500"></a>
+
 See [EdgeTX User Wiki](https://github.com/EdgeTX/edgetx.github.io/wiki/5-ways-to-flash-EdgeTX-for-the-hardcore) for numerous ways to flash the binary to your radio. Do not forget, that you will need to prepare a EdgeTX microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
 
 The following page lists which zip file you need: [https://github.com/EdgeTX/edgetx-sdcard](https://github.com/EdgeTX/edgetx-sdcard)
