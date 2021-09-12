@@ -220,6 +220,6 @@ You can select the SD path during simulator startup:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/simu_start.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/simu_start.png" width="500"></a>
 
-Here, the EdgeTX full simulator in action:
+And here, the EdgeTX full simulator in action:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/fullsimulator_tx16s.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/fullsimulator_tx16s.png" width="500"></a>
