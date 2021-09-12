@@ -107,7 +107,7 @@ After the installation finishes, issue:
 aqt install 5.12.9 windows desktop win64_mingw73
 ```
 
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png" width="500"></a>
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png" width="500"></a>
 
 Wait for the installation to finish. Close the terminal with *Ctrl+D* again. This concludes the build setup preparations.
 
