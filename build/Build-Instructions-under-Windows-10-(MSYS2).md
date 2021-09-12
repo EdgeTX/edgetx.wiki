@@ -95,10 +95,14 @@ The installation can take many minutes, depending on your Internet and PC speed.
 
 Install required Python packages using pip. Enter:
 ```
-pip install pillow clang
+pip install pillow clang aqtinstall
 ```
 
-After the installation finishes, close the terminal with *Ctrl+D* again. This concludes the build setup preparations.
+After the installation finishes, issue:
+```
+aqt install 5.12.9 windows desktop win64_mingw73
+```
+Wait for the installation to finish. Close the terminal with *Ctrl+D* again. This concludes the build setup preparations.
 
 ## Building firmware and binaries
 
