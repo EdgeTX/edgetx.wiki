@@ -1,16 +1,15 @@
-This page is under construction.
-
 The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
 
 - [Setting up the build environment for EdgeTX](#setting-up-the-build-environment-for-edgetx)
   * [Download and install the MSYS2](#download-and-install-the-msys2)
-  * [Add a MSYS2 MinGW64 binary folder to environment system path](#add-a-msys2-mingw64-binary-folder-to-environment-system-path)
   * [Prepare the MSYS2 MinGW build environment for EdgeTX](#prepare-the-msys2-mingw-build-environment-for-edgetx)
 - [Building firmware and binaries](#building-firmware-and-binaries)
   * [Building firmware for the radio](#building-firmware-for-the-radio)
-  * [Building EdgeTX Companion binary](#building-edgetx-companion-binary)
-  * [Building full simulator binary](#building-full-simulator-binary)
-  * [Building radio simulator library](#building-radio-simulator-library)
+  * [Building Windows programs](#building-windows-programs)
+    + [Step 1 - Building EdgeTX Companion binary](#step-1---building-edgetx-companion-binary)
+    + [Step 2 - Building full simulator binary](#step-2---building-full-simulator-binary)
+    + [Step 3 - Building radio simulator library](#step-3---building-radio-simulator-library)
+    + [Step 4 - Creating an installer](#step-4---creating-an-installer)
 
 ***
 
@@ -69,21 +68,6 @@ and wait for the installation to finish (this can take some minutes).
 
 Close the MSYS2 MSYS terminal by entering `exit` or pressing *Ctrl+D*.
 
-### Add a MSYS2 MinGW64 binary folder to environment system path
-
-Click _Start_ -> _Settings_ -> _System_ -> _About_ -> _Advanced system settings_ -> _Environment Variables..._.
-
-Under bottom half _System variables_ list, search for _Path_, select it and click _Edit..._. Add the following two lines (Tip: click _New_):
-```
-C:\msys64\mingw64\bin
-```
-
-If you already have other MinGW or Qt installations on your system, use the `Move Up` button to move the new entry before the other MinGW or Qt installations. On clean Windows 10 installation, the system path dialog should look like here:
-
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_env_path.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_env_path.png" width="500"></a>
-
-Click _OK_, click _OK_ again for the _Environment Variables_ dialog and once more _OK_ for the _System Properties_ dialog.
-
 ### Prepare the MSYS2 MinGW build environment for EdgeTX
 
 Start via Start menu the `MSYS2 MinGW 64-bit`. Enter the following command, all in a single line and press Enter:
@@ -141,7 +125,7 @@ As an example, we will build next for RadioMaster TX16S (PCB=X10, PCBREV=TX16S),
 cmake -G "MSYS Makefiles" -DCMAKE_PREFIX_PATH=$HOME/5.12.9/mingw73_64 -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Release ../
 ```
 
-If you do not want to include the debug symbols, use -DCMAKE_BUILD_TYPE=Release instead. Be sure not to forget the `../` at the end of the line to specify that the main `CMakeLists.txt` can be found one folder up!
+Do note that the installer packaging at the end of the page, only works when built without the debug symbols. Be sure not to forget the `../` at the end of the line to specify that the main `CMakeLists.txt` can be found one folder up!
 
 To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/main/tools](https://github.com/EdgeTX/edgetx/tree/main/tools)
 
@@ -169,7 +153,9 @@ The following page lists which zip file you need: [https://github.com/EdgeTX/edg
 
 You can also use [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to help you to create the SD card content.
 
-### Building EdgeTX Companion binary
+### Building Windows programs
+
+#### Step 1 - Building EdgeTX Companion binary
 
 To build Companion binary, issue in the same terminal as opened previously:
 ```
@@ -180,9 +166,9 @@ This can take a while to build. In order to strip debug symbols from the binary 
 strip companion.exe
 ```
 
-Before you can start the simulator, you need to download and copy the Simple DirectMedia Layer (SDL) library to the build output directory. For this download the v1.2.15 development library from [http://www.libsdl.org/release/SDL-devel-1.2.15-VC.zip](http://www.libsdl.org/release/SDL-devel-1.2.15-VC.zip). Unzip it, and copy the `\lib\x64\SDL.dll` file to the build output folder (`C:\msys64\home\<username>\edgetx\edgetx_main\build-output`). The other files from the SDL package will not be required.
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" width="500"></a>
 
-### Building full simulator binary
+#### Step 2 - Building full simulator binary
 
 To build simulator binary, issue in the same terminal as opened previously:
 ```
@@ -194,14 +180,9 @@ Also here, in order to strip debug symbols from the binary and make it smaller, 
 strip simulator.exe
 ```
 
-Do note that in order to run simulator, you need:
-<ol>
-<li>to have copied the Simple DirectMedia Layer (SDL) library to the build output directory (see section about building Companion binary above)</li>
-<li>to create a radio profile with Companion</li>
-<li>build a radio simulator library (see next step)</li>
-</ol> 
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_full_simulator.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_full_simulator.png" width="500"></a>
 
-### Building radio simulator library
+#### Step 3 - Building radio simulator library
 
 The CMake line above determines for which radio the library is being built. As we specified TX16S (`-DPCB=X10 -DPCBREV=TX16S` above), the next command will build TX16S dynamic-link-library (DLL):
 ```
@@ -212,7 +193,25 @@ Similarly to Companion and simulator binaries above, you can also make a DLL sma
 strip libopentx-tx16s-simulator.dll
 ```
 
-Before you run the simulator, copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `C:\msys64\home\<username>\edgetx\simu_sdcard\horus`
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" width="500"></a>
+
+If you want to build simulator libraries for other radio targets, just re-run the CMake line and the steps in this section.
+
+#### Step 4 - Creating an installer
+
+To create an installer, issue:
+```
+make installer
+```
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" width="500"></a>
+
+This creates under build directory `companion` subfolder binary `companion-windows-2.5.0.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\companion`, an installer that you can use to install EdgeTX Companion in your system.
+
+After you have run the installation, you can enjoy EdgeTX Windows binaries. Here Companion:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/companion.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/companion.png" width="500"></a>
+
+In order to run simulator, you need to fist create a radio profile with Companion! Also, you will have a better user experience, if you copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `C:\ProgramData\EdgeTX\simu_sdcard\horus` (here for Horus-class radios).
 
 You can select the SD path during simulator startup:
 
@@ -221,5 +220,3 @@ You can select the SD path during simulator startup:
 Here, the EdgeTX full simulator in action:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/fullsimulator_tx16s.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/fullsimulator_tx16s.png" width="500"></a>
-
-If you want to build simulator libraries for other radio targets, just re-run the CMake line and the steps in this section.
