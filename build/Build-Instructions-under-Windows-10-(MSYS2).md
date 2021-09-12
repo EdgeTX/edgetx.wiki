@@ -10,6 +10,7 @@ The document here is meant to help you develop or test changes to EdgeTX on your
     + [Step 2 - Building full simulator binary](#step-2---building-full-simulator-binary)
     + [Step 3 - Building radio simulator library](#step-3---building-radio-simulator-library)
     + [Step 4 - Creating an installer](#step-4---creating-an-installer)
+    + [Step 5 - Enjoy the end result](#step-5---enjoy-the-end-result)
 
 ***
 
@@ -206,6 +207,8 @@ make installer
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" width="500"></a>
 
 This creates under build directory `companion` subfolder binary `companion-windows-2.5.0.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\companion`, an installer that you can use to install EdgeTX Companion in your system.
+
+#### Step 5 - Enjoy the end result
 
 After you have run the installation, you can enjoy EdgeTX Windows binaries. Here Companion:
 
