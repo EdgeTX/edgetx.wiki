@@ -58,6 +58,13 @@ After a while, the updates should finish:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" width="500"></a>
 
+Issue:
+```
+pacman -S --noconfirm git make mingw-w64-x86_64-toolchain
+```
+
+and wait for the installation to finish.
+
 Close the MSYS2 MSYS terminal by entering `exit` or pressing *Ctrl+D*.
 
 ### Add a MSYS2 MinGW64 binary folder to environment system path
@@ -79,7 +86,7 @@ Click _OK_, click _OK_ again for the _Environment Variables_ dialog and once mor
 
 Start via Start menu the `MSYS2 MinGW 64-bit`. Enter the following command, all in a single line and press Enter:
 ```
-pacman -S --noconfirm mingw-w64-x86_64-qt5 mingw-w64-x86_64-cmake mingw-w64-x86_64-python-pip mingw-w64-x86_64-arm-none-eabi-gcc mingw-w64-x86_64-toolchain mingw-w64-x86_64-clang git make
+pacman -S --noconfirm mingw-w64-x86_64-cmake mingw-w64-x86_64-python-pip mingw-w64-x86_64-arm-none-eabi-gcc mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-zlib mingw-w64-x86_64-libtiff mingw-w64-x86_64-freetype mingw-w64-x86_64-lcms2 mingw-w64-x86_64-libwebp mingw-w64-x86_64-openjpeg2 mingw-w64-x86_64-libimagequant mingw-w64-x86_64-libraqm mingw-w64-x86_64-SDL mingw-w64-x86_64-nsis
 ```
 
 The installation can take many minutes, depending on your Internet and PC speed. When finished, you should be greeted with a bash prompt again:
