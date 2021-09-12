@@ -24,7 +24,7 @@ The following assumes, you have a fresh installation of 64-bit Windows 10 with a
 As a preliminary step, we need Visual C++ Redistributable for Visual Studio 2013 installed. You can fetch it directly from Microsoft:
 [https://www.microsoft.com/en-us/download/details.aspx?id=40784](https://www.microsoft.com/en-us/download/details.aspx?id=40784)
 
-Pick the `vcredist_x64.exe` to download.
+Pick the `vcredist_x64.exe` to download (you can click on the images to open them bigger):
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/vcppredistributable.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/vcppredistributable.png" width="500"></a>
 
@@ -35,7 +35,7 @@ Install the downloaded file with administrative credentials.
 
 [https://www.msys2.org/](https://www.msys2.org/)
 
-Install Minimal SYStem 2 (MSYS2), using non-administrative account, to default location *C:\msys64* (you can click on the images to open them bigger).
+Install Minimal SYStem 2 (MSYS2), using non-administrative account, to default location *C:\msys64*.
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_setup1.png" width="500"></a>
 
