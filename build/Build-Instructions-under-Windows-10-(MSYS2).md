@@ -1,6 +1,7 @@
 The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
 
 - [Setting up the build environment for EdgeTX](#setting-up-the-build-environment-for-edgetx)
+  * [Download and install Visual C++ Redistributable](#download-and-install-visual-c---redistributable)
   * [Download and install the MSYS2](#download-and-install-the-msys2)
   * [Prepare the MSYS2 MinGW build environment for EdgeTX](#prepare-the-msys2-mingw-build-environment-for-edgetx)
 - [Building firmware and binaries](#building-firmware-and-binaries)
@@ -17,6 +18,18 @@ The document here is meant to help you develop or test changes to EdgeTX on your
 ## Setting up the build environment for EdgeTX
 
 The following assumes, you have a fresh installation of 64-bit Windows 10 with all updates installed (tested with English version 21H1 at the time of writing).
+
+### Download and install Visual C++ Redistributable
+
+As a preliminary step, we need Visual C++ Redistributable for Visual Studio 2013 installed. You can fetch it directly from Microsoft:
+[https://www.microsoft.com/en-us/download/details.aspx?id=40784](https://www.microsoft.com/en-us/download/details.aspx?id=40784)
+
+Pick the `vcredist_x64.exe` to download.
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/vcppredistributable.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/vcppredistributable.png" width="500"></a>
+
+Install the downloaded file with administrative credentials.
+
 
 ### Download and install the MSYS2
 
