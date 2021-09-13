@@ -120,9 +120,9 @@ mkdir edgetx
 cd ~/edgetx
 ```
 
-We will next fetch the EdgeTX source files from the GitHub into local subfolder /edgetx/edgetx_main in current user home and prepare a build output directory. Issue, in the same terminal window as above, the following commands, one at a time (ignore for the time being that at present day we fetch this from a branch win-cpn, it will be merged soon to main branch):
+We will next fetch the EdgeTX source files from the GitHub into local subfolder /edgetx/edgetx_main in current user home and prepare a build output directory. Issue, in the same terminal window as above, the following commands, one at a time:
 ```
-git clone --recursive -b win-cpn https://github.com/EdgeTX/edgetx.git edgetx_main
+git clone --recursive -b main https://github.com/EdgeTX/edgetx.git edgetx_main
 cd edgetx_main
 mkdir build-output
 cd build-output
