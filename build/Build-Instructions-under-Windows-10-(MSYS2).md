@@ -202,10 +202,6 @@ The CMake line above determines for which radio the library is being built. As w
 ```
 make -j`nproc` libsimulator
 ```
-Similarly to Companion and simulator binaries above, you can also make a DLL smaller by stripping the debug symbols from it using:
-```
-strip libopentx-tx16s-simulator.dll
-```
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" width="500"></a>
 
