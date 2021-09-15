@@ -1,6 +1,12 @@
 # Instructions for Installing FlySky digital hall gimbal in EdgeTX radios
 
-[[Wiki Home|Home]]
+* [Building EdgeTX with FlySky Hall Sticks option](#building-edgetx-with-flysky-hall-sticks-option)
+* [Electrical wiring](#electrical-wiring)
+  + [RadioMaster / Eachine TX16S](#radiomaster---eachine-tx16s)
+  + [Jumper T16/T18 / RadioKing TX18S](#jumper-t16-t18---radioking-tx18s)
+* [Mechanical mounting](#mechanical-mounting)
+
+***
 
 FlySky ([FS-HZCZ03-ADJ](https://www.flysky-cn.com/hzczspecifications)) is a high quality digital hall-effect gimbal set that can be integrated into numerous EdgeTX supported radios. The gimbals feel very solid due to CNC milled aluminum parts.
 
@@ -11,7 +17,7 @@ The gimbal set employs two MLX90393 sensors, one for each stick. The SPI signals
 The channel outputs are sent to the radio transmitter via UART serial communication with 921.6 kbps transfer speed to ensure minimum latency. The sticks have a resolution of ca. 4500 discretization levels per gimbal axis.
 
 
-**Building EdgeTX with FlySky Hall Sticks option** 
+## Building EdgeTX with FlySky Hall Sticks option
 
 You can make use of the build scripts for Radiomaster and Jumper to do the build. This option will disable the ADC input for factory installed sticks and reuse the pins for UART4 for communicating with the FlySky digital hall gimbals.
 
@@ -20,8 +26,9 @@ You can make use of the build scripts for Radiomaster and Jumper to do the build
 2. Building for Jumper T16/T18 (2 boards supported: T16_FS, T18_FS)
    > python3 build-jumper.py -b T16_FS -t EN
 
+## Electrical wiring
 
-**Wiring for TX16S** 
+### RadioMaster / Eachine TX16S
 
 The TX16S gimbals use 3.3V reference for A/D conversion, so the 3.3V power will be output in the gimbal plug and the wiring is quite easy.  All you need to do is to make a 4 wires cable to connect the Flysky Hall Stick to a gimbal plug and the firmware mod will works.
 
@@ -41,12 +48,12 @@ And the outlook of TX16S Max with FlySky FS-HZCZ03-ADJ:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" width="500"></a>
 
-**Wiring for T16/T18** 
+### Jumper T16/T18 / RadioKing TX18S
 
 The T16/T18 gimbals use 3V for A/D conversion, and it should work as per the specifications of the gimbal.
 
 
-**Modding Parts**
+## Mechanical mounting
 
 The original author of FlySky digital gimbal support in EdgeTX, Richard Li, developed in addition a mechanical adapter ring set to easily mount the FlySky digital hall gimbals to various radios: TX16S, T16, T18 and TX18S. He donated the design to his friend at Hawk-RC, who's business was greatly impacted COVID-19. If you are planning to integrate the gimbals into the radio, Richard kindly asks you to consider purchasing the adapter ring set from Hawk-RC:
 
