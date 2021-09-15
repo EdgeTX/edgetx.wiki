@@ -60,6 +60,6 @@ In a second step, the thinner adapter rings are mounted on top, with two M2x6 sc
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" width="500"></a>
 
-In a third step, the FlySky gimbals are mounted using two M2x6 screws (outside) and two M2x14 screws (inside) each onto the adapter rings. And finally, the included cable needs to be connected to he socket on TX16S mainboard, circled green on next image:
+In a third step, the FlySky gimbals are mounted using two M2x6 screws (outside) and two M2x14 screws (inside) each onto the adapter rings. And finally, the included cable needs to be attached to the left gimbal connector on the TX16S mainboard, circled green on next image:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" width="500"></a>
