@@ -1,19 +1,19 @@
-# Instructions for Installing Flysky Hall Sticks in OpenTX Radios
+# Instructions for Installing FlySky digital hall gimbal in EdgeTX radios
 
 [[Wiki Home|Home]]
 
-Flysky Hall Sticks is a set of high quality hall sensing gimbals which outputs high precision digital signal directly to the radio transmitter.  The body of the gimbal is fully made by aluminium parts with CNC process.
+FlySky ([FS-HZCZ03-ADJ](https://www.flysky-cn.com/hzczspecifications)) is a high quality digital hall-effect gimbal set that can be integrated into numerous EdgeTX supported radios. The gimbals feel very solid due to CNC milled aluminum parts.
 
-The hall sensors used are high precision MLX90393 Triaxis Magnetic Node by Melexis.  This sensor provides digital SPI interface that offers a 16-bit output proportional to the magnetic flux density sensed along the X, Y, and Z axes with a 16-bit temperature output for build-in temperature compensation mechanism.
+The position sensing of the gimbal axes is based on [Melexis MLX90393](https://www.melexis.com/en/product/MLX90393/Triaxis-Micropower-Magnetometer) Triaxis magnetometer. This hall-effect sensor IC uses digital SPI interface to output 16-bit values, proportional to the magnetic flux density sensed along the X, Y, and Z axes.
 
-The gimbal set employs 2 sensors, one for each stick and the SPI signals are routed to a MCU in the circuit board that provides a firmware that transform the 3D signal from the sensors to 4 channels output with 16-bits precision each.  The transformation algorithm will combine the 3D signal with factory calibrated settings to ensure the channel outputs are linear and without temperature drifts.
+The gimbal set employs two MLX90393 sensors, one for each stick. The SPI signals are routed to a microcontroller in the circuit board that provides a firmware that transform the 3D signal from the sensors to 4 channels output with 16-bits precision each. The transformation algorithm will combine the 3D signal with factory calibrated settings to ensure the channel outputs are linear and without temperature drifts.
 
-The channel outputs are send to the radio transmitter via a serial channel with 921.6kbps tyransfer speed to ensure minimum latency.  The range of RAW output data has a precision of around 5000 levels.
+The channel outputs are sent to the radio transmitter via UART serial communication with 921.6 kbps transfer speed to ensure minimum latency. The sticks have a resolution of ca. 4500 discretization levels per gimbal axis.
 
 
-**Building EdgeTX with Flysky Hall Sticks options** 
+**Building EdgeTX with FlySky Hall Sticks option** 
 
-You can make use of the build scripts for radiomaster and jumper to do the build.  This option will disable the ADC input for factory installed sticks and reuse the sticks input for UART4 for communicating to the Flysky Hall Sticks.
+You can make use of the build scripts for Radiomaster and Jumper to do the build. This option will disable the ADC input for factory installed sticks and reuse the pins for UART4 for communicating with the FlySky digital hall gimbals.
 
 1. Building for Radiomaster TX16S (2 boards supported: TX16S_1_FS and TX16S_2_FS)
    > python3 build-radiomaster.py -b TX16S_1_FS -t EN
@@ -23,29 +23,43 @@ You can make use of the build scripts for radiomaster and jumper to do the build
 
 **Wiring for TX16S** 
 
-The TX16S gimbals uses 3.3V for A/D conversion, so the 3.3V power will be output in the gimbal plug and the wiring is quite easy.  All you need to do is to make a 4 wires cable to connect the Flysky Hall Stick to a gimbal plug and the firmware mod will works.
+The TX16S gimbals use 3.3V reference for A/D conversion, so the 3.3V power will be output in the gimbal plug and the wiring is quite easy.  All you need to do is to make a 4 wires cable to connect the Flysky Hall Stick to a gimbal plug and the firmware mod will works.
 
 The plug required for the gimbal is a 4P ZH 1.5mm plug as shown in the following figure:
+
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/GimbalPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/GimbalPlug.png" width="500"></a>
 
 The plug required for the PCB of TX16S is a 6P SH 1.25mm plug as shown in the following figure:
+
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-PCBPlug.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-PCBPlug.png" width="500"></a>
 
 After installation the TX16S is shown in the following figure:
+
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Install.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Install.jpg" width="500"></a>
 
-And the outlook of my TX16S Max, it looks very cool isn't it:
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" width="500"></a>
+And the outlook of TX16S Max with FlySky FS-HZCZ03-ADJ:
 
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" width="500"></a>
 
 **Wiring for T16/T18** 
 
-The T16/T18 gimbals uses 3V for A/D conversion, and it should works as per the specifications of the gimbal.
+The T16/T18 gimbals use 3V for A/D conversion, and it should work as per the specifications of the gimbal.
 
 
 **Modding Parts**
 
-I gave my design of the 3d printed adapter rings to my friend for free, so that the adapter rings is now available in his shop for others who are interested in it.  As his business was greatly impacted the COVID-19, I wish to show my support to him.  Please click the following link if you are interested in buying a set of adapter rings:
+The original author of FlySky digital gimbal support in EdgeTX, Richard Li, developed in addition a mechanical adapter ring set to easily mount the FlySky digital hall gimbals to various radios: TX16S, T16, T18 and TX18S. He donated the design to his friend at Hawk-RC, who's business was greatly impacted COVID-19. If you are planning to integrate the gimbals into the radio, Richard kindly asks you to consider purchasing the adapter ring set from Hawk-RC:
 
 [TX16/18/16S/18S M.O.D FLYSKY Hall Sensor Assembly Kit](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862)
 
+The adapter ring set comes with 4 plastic parts and a cable. First, the thicker set of plastic rings are mounted into TX16S, using the 4 original Radiomaster gimbal screws:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step1.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step1.jpg" width="500"></a>
+
+In a second step, the thinner adapter rings are mounted on top, with two M2x6 screws each:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" width="500"></a>
+
+In a third step, the FlySky gimbals are mounted using two M2x6 screws (outside) and two M2x14 screws (inside) each onto the adapter rings. And finally, the included cable needs to be connected to he socket on TX16S mainboard, circled green on next image:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" width="500"></a>
