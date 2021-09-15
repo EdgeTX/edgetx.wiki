@@ -66,9 +66,15 @@ After installation the TX16S is shown in the following figure:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Install.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Install.jpg" width="500"></a>
 
-And the outlook of TX16S Max with FlySky FS-HZCZ03-ADJ:
+The final outcome with FlySky FS-HZCZ03-ADJ on RadioMaster TX16S Max:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Outlook.jpg" width="500"></a>
+
+Another example, showing the usage of FlySky Paladin EV gimbals with TX16S and EdgeTX:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/FlySky_Paladin_EV_gimbals_on_RM_TX16S.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/FlySky_Paladin_EV_gimbals_on_RM_TX16S.jpg" width="500"></a>
+
+TX16S firmware provides additional analog inputs EX3 and EX4 at right analog stick connector, when FLYSKY_HALL_STICKS build option is used. These can be used, in addition to EX1 and EX2, to connect the Paladin EV gimbal stick end pots and stick end switches.
 
 ### Jumper T16/T18 / RadioKing TX18S
 
