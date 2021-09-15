@@ -1,4 +1,4 @@
-# Instructions for Installing FlySky digital hall gimbal in EdgeTX radios
+# Instructions for Installing FlySky digital hall gimbals in EdgeTX radios
 
 * [Building EdgeTX with FlySky Hall Sticks option](#building-edgetx-with-flysky-hall-sticks-option)
 * [Electrical wiring](#electrical-wiring)
