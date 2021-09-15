@@ -1,10 +1,10 @@
 # Instructions for installing FlySky digital hall gimbals in EdgeTX radios
 
 * [Building EdgeTX with FlySky Hall Sticks option](#building-edgetx-with-flysky-hall-sticks-option)
+* [Mechanical mounting](#mechanical-mounting)
 * [Electrical wiring](#electrical-wiring)
   + [RadioMaster / Eachine TX16S](#radiomaster---eachine-tx16s)
   + [Jumper T16/T18 / RadioKing TX18S](#jumper-t16-t18---radioking-tx18s)
-* [Mechanical mounting](#mechanical-mounting)
 
 ***
 
@@ -27,6 +27,26 @@ You can make use of the build scripts for Radiomaster and Jumper to do the build
    > python3 build-jumper.py -b T16_FS -t EN
 
 If you wish to manually configure your build, use `-DFLYSKY_HALL_STICKS=YES` to enable the code supporting FlySky digital hall gimbals.
+
+## Mechanical mounting
+
+The original author of FlySky digital gimbal support in EdgeTX, Richard Li, developed in addition a mechanical adapter ring set to easily mount the FlySky digital hall gimbals to various radios: TX16S, T16, T18 and TX18S. He donated the design to his friend at Hawk-RC, who's business was greatly impacted COVID-19. If you are planning to integrate the gimbals into the radio, Richard kindly asks you to consider purchasing the adapter ring set from Hawk-RC:
+
+[TX16/18/16S/18S M.O.D FLYSKY Hall Sensor Assembly Kit](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862)
+
+The adapter ring set comes with 4 plastic parts and a cable. First, the thicker set of plastic rings are mounted into the radio, using the 4 original gimbal screws:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step1.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step1.jpg" width="500"></a>
+
+The adapter ring set is a perfect fit for RadioMaster and Eachine TX16S. For T16/T18 and TX18S, a small plastic protrusion needs to be removed first - for further details, please see the [Hawk-RC product page](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862).
+
+In a second step, the thinner adapter rings are mounted on top, with two M2x6 screws each:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" width="500"></a>
+
+In a third step, the FlySky gimbals are mounted using two M2x6 screws (outside) and two M2x14 screws (inside) each onto the adapter rings. And finally, the included cable needs to be attached to the left gimbal connector on the TX16S mainboard, circled green on next image:
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" width="500"></a>
 
 ## Electrical wiring
 
@@ -53,24 +73,3 @@ And the outlook of TX16S Max with FlySky FS-HZCZ03-ADJ:
 ### Jumper T16/T18 / RadioKing TX18S
 
 The T16/T18 gimbals use 3V for A/D conversion, and it should work as per the specifications of the gimbal.
-
-
-## Mechanical mounting
-
-The original author of FlySky digital gimbal support in EdgeTX, Richard Li, developed in addition a mechanical adapter ring set to easily mount the FlySky digital hall gimbals to various radios: TX16S, T16, T18 and TX18S. He donated the design to his friend at Hawk-RC, who's business was greatly impacted COVID-19. If you are planning to integrate the gimbals into the radio, Richard kindly asks you to consider purchasing the adapter ring set from Hawk-RC:
-
-[TX16/18/16S/18S M.O.D FLYSKY Hall Sensor Assembly Kit](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862)
-
-The adapter ring set comes with 4 plastic parts and a cable. First, the thicker set of plastic rings are mounted into the radio, using the 4 original gimbal screws:
-
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step1.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step1.jpg" width="500"></a>
-
-The adapter ring set is a perfect fit for RadioMaster and Eachine TX16S. For T16/T18 and TX18S, a small plastic protrusion needs to be removed first - for further details, please see the [Hawk-RC product page](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862).
-
-In a second step, the thinner adapter rings are mounted on top, with two M2x6 screws each:
-
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/HawkRC_TX16S_adapter_set_step2.jpg" width="500"></a>
-
-In a third step, the FlySky gimbals are mounted using two M2x6 screws (outside) and two M2x14 screws (inside) each onto the adapter rings. And finally, the included cable needs to be attached to the left gimbal connector on the TX16S mainboard, circled green on next image:
-
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S_FlySky_gimbal_connection.jpg" width="500"></a>
