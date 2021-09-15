@@ -26,6 +26,8 @@ You can make use of the build scripts for Radiomaster and Jumper to do the build
 2. Building for Jumper T16/T18 (2 boards supported: T16_FS, T18_FS)
    > python3 build-jumper.py -b T16_FS -t EN
 
+If you wish to manually configure your build, use `-DFLYSKY_HALL_STICKS=YES` to enable the code supporting FlySky digital hall gimbals.
+
 ## Electrical wiring
 
 ### RadioMaster / Eachine TX16S
