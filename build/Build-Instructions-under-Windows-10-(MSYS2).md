@@ -58,7 +58,7 @@ After the package database and base packages are updated, confirm, again by ente
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" width="500"></a>
 
-From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MSYS`. A new terminal window should pop up. Here we update the remaining base packages with:
+From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MSYS` (violet icon). A new terminal window should pop up. Here we update the remaining base packages with:
 ```
 pacman -Su
 ```
@@ -84,7 +84,7 @@ Close the MSYS2 MSYS terminal by entering `exit` or pressing *Ctrl+D*.
 
 ### Prepare the MSYS2 MinGW build environment for EdgeTX
 
-Start via Start menu the `MSYS2 MinGW 64-bit`. Enter the following command, all in a single line and press Enter:
+Start via Start menu the `MSYS2 MinGW 64-bit` (blue icon). Enter the following command, all in a single line and press Enter:
 ```
 pacman -S --noconfirm mingw-w64-x86_64-cmake mingw-w64-x86_64-python-pip mingw-w64-x86_64-arm-none-eabi-gcc mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-zlib mingw-w64-x86_64-libtiff mingw-w64-x86_64-freetype mingw-w64-x86_64-lcms2 mingw-w64-x86_64-libwebp mingw-w64-x86_64-openjpeg2 mingw-w64-x86_64-libimagequant mingw-w64-x86_64-libraqm mingw-w64-x86_64-SDL mingw-w64-x86_64-nsis mingw-w64-x86_64-clang
 ```
