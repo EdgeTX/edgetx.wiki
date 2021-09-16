@@ -215,7 +215,7 @@ make installer
 ```
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" width="500"></a>
 
-This creates under build directory `companion` subfolder binary `companion-windows-2.5.0.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\companion`, an installer that you can use to install EdgeTX Companion in your system.
+This creates under build directory `companion` subfolder binary `companion-windows-2.5.0.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\companion`, an installer that you can use to install EdgeTX Companion on your system.
 
 #### Step 5 - Enjoy the end result
 
@@ -223,7 +223,7 @@ After you have run the installation, you can enjoy EdgeTX Windows binaries. Here
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/companion.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/companion.png" width="500"></a>
 
-In order to run simulator, you need to fist create a radio profile with Companion! Also, you will have a better user experience, if you copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `C:\ProgramData\EdgeTX\simu_sdcard\horus` (here for Horus-class radios). If you wish to experiment with sounds, grab a sound pack according to your locale also from [https://github.com/EdgeTX/edgetx-sdcard-sounds/releases](https://github.com/EdgeTX/edgetx-sdcard-sounds/releases) and integrate it into the sdcard folder.
+In order to run simulator, you need to first create a radio profile with Companion! Also, you will have a better user experience, if you copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `C:\ProgramData\EdgeTX\simu_sdcard\horus` (here for Horus-class radios). If you wish to experiment with sounds, grab a sound pack according to your locale also from [https://github.com/EdgeTX/edgetx-sdcard-sounds/releases](https://github.com/EdgeTX/edgetx-sdcard-sounds/releases) and integrate it into the sdcard folder.
 
 You can select the SD path during simulator startup:
 
