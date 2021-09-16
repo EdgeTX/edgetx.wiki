@@ -111,7 +111,7 @@ Wait for the installation to finish. Close the terminal with *Ctrl+D* again. Thi
 
 ## Building firmware and binaries
 
-Start a new instance of `MSYS2 MinGW 64-bit`.
+Start a new instance of `MSYS2 MinGW 64-bit` (blue icon).
 
 We will first create a folder `edgetx` in the current user home to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following commands, one at a time:
 
