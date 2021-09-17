@@ -52,14 +52,6 @@ brew install sdl fox cmake
 pip3 install Pillow clang
 ```
 
-### Fix SDKROOT variable
-
-- Add this to your shell startup script (for `zsh`: `~/.zshrc`):
-```
-export SDKROOT=$(xcrun --show-sdk-path)
-```
-- Then restart your Terminal or open a new tab for the change to take effect.
-
 ### Compile EdgeTX
 
 - Checkout code
