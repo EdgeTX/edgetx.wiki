@@ -28,7 +28,7 @@ You can make use of the build scripts for Radiomaster and Jumper to do the build
 
 If you wish to manually configure your build, use `-DFLYSKY_HALL_STICKS=YES` to enable the code supporting FlySky digital hall gimbals.
 
-**Presently, on TX16S, FLYSKY_HALL_STICKS code conflicts with trainer in slave mode, thus is NOT usable as a student transmitter.** Internally, the issue stems from code using currently the same DMA1 Stream2 (see [here](https://github.com/EdgeTX/edgetx/wiki/DMA-mapping-of-TX16S)).
+**Presently, on TX16S, FLYSKY_HALL_STICKS code conflicts with trainer in slave mode, thus the radio is NOT usable as a student transmitter.** Internally, the issue stems from code using the same DMA1 Stream2 (see [here](https://github.com/EdgeTX/edgetx/wiki/DMA-mapping-of-TX16S) and [here](https://github.com/EdgeTX/edgetx/issues/766)).
 
 ## Mechanical mounting
 
