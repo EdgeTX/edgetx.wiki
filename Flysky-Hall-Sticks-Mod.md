@@ -28,6 +28,8 @@ You can make use of the build scripts for Radiomaster and Jumper to do the build
 
 If you wish to manually configure your build, use `-DFLYSKY_HALL_STICKS=YES` to enable the code supporting FlySky digital hall gimbals.
 
+**Presently, on TX16S, FLYSKY_HALL_STICKS code conflicts with trainer in slave mode, thus is NOT usable as a student transmitter.** Internally, the issue stems from code using currently the same DMA1 Stream2 (see [here](https://github.com/EdgeTX/edgetx/wiki/DMA-mapping-of-TX16S)).
+
 ## Mechanical mounting
 
 The original author of FlySky digital gimbal support in EdgeTX, Richard Li, developed in addition a mechanical adapter ring set to easily mount the FlySky digital hall gimbals to various radios: TX16S, T16, T18 and TX18S. He donated the design to his friend at Hawk-RC, who's business was greatly impacted COVID-19. If you are planning to integrate the gimbals into the radio, Richard kindly asks you to consider purchasing the adapter ring set from Hawk-RC:
