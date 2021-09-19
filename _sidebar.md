@@ -15,7 +15,7 @@
 
 [[How to unbrick your radio with STM32CubeProgrammer|Unbrick-your-radio]]  
 
-[[DMA mapping of TX16S|DMA-mapping-of-RadioMaster-&-Eachine-TX16S]]  
+[[DMA mapping of TX16S|DMA-mapping-of-TX16S]]  
 
 Deprecated:  
 \- [[Windows 10 (Visual C++)|Build-Instructions-under-Windows-10-(Visual-C++)]]  
