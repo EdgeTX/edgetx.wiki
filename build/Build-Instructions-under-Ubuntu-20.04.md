@@ -100,7 +100,7 @@ To launch Companion, issue: `./companion26`
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
-make -j`nproc` libsimulator && make -j`nproc` simulator25
+make -j`nproc` libsimulator && make -j`nproc` simulator26
 ```
 
 In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
@@ -109,6 +109,6 @@ Before you run the simulator, copy the SD card content according to your radio t
 
 Also, you should create a radio profile first with `./companion26`, before you can successfully run the full simulator.
 
-To launch the simulator, issue: `./simulator25`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
+To launch the simulator, issue: `./simulator26`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" width="500"></a>
