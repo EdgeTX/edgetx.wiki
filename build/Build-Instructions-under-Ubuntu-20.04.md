@@ -96,7 +96,7 @@ To build Companion binary, issue in the same terminal as opened previously:
 ```
 make -j`nproc` companion26
 ```
-To launch Companion, issue: `./companion25`
+To launch Companion, issue: `./companion26`
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
