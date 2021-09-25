@@ -94,7 +94,7 @@ You can use [OpenTX Companion](https://www.open-tx.org/downloads.html) or [STM32
 
 To build Companion binary, issue in the same terminal as opened previously:
 ```
-make -j`nproc` companion25
+make -j`nproc` companion26
 ```
 To launch Companion, issue: `./companion25`
 
