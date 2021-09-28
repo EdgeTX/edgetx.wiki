@@ -73,14 +73,11 @@ The CMake generates the _makefile_ that is required in the next step to build th
 make -j`nproc` firmware
 ```
 This process can take some minutes to complete (the parameter -j'nproc' instructs the make to use as many parallel threads as the current system has CPU cores. This speeds up the build quite significantly).
-If successful, you should find two binaries, that you can flash into your radio, called _bootloader.bin_ and _firmware.bin_ in the current folder.
+If successful, you should find a firmware binary _firmware.bin_ in the current folder, that you can flash into your radio.
 
-It's a good idea to rename the binaries, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
+It's a good idea to rename the binary, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
 ```
-mv bootloader.bin bl_edgetx_main_tx16s_lua-ppmus-mode2-gps_debug.bin
-```
-```
-mv firmware.bin fw_edgetx_main_tx16s_lua-ppmus-mode2-gps_debug.bin
+mv firmware.bin edgetx_main_tx16s_lua-ppmus-mode2-gps_debug.bin
 ```
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
