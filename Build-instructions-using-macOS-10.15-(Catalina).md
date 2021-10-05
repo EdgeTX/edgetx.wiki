@@ -68,6 +68,8 @@ cd edgetx
 ```
 mkdir -p build
 
+cd build
+
 cmake -DPCB=X10 -DPCBREV=TX16S \
    -DCMAKE_PREFIX_PATH=/Users/etx/Src/Qt/5.12.9/clang_64 \
    -DGCC_ARM_PATH=/Applications/ARM/bin/ \
