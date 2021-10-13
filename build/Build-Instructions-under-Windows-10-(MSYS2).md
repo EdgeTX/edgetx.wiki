@@ -93,9 +93,14 @@ The installation can take many minutes, depending on your Internet and PC speed.
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_build_env1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_build_env1.png" width="500"></a>
 
-Install required Python packages using pip. Enter:
+Install first the Python `wheel` packaging standard using pip. Enter:
 ```
-pip install pillow clang aqtinstall
+pip install wheel
+```
+
+Next install the required Python packages (do not combine this line with the wheel installation above on a single line. `wheel` should be installed first):
+```
+pip install pillow==7.2.0 clang pyppmd==0.16.1 aqtinstall
 ```
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_pip.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_pip.png" width="500"></a>
@@ -113,24 +118,21 @@ Wait for the installation to finish. Close the terminal with *Ctrl+D* again. Thi
 
 Start a new instance of `MSYS2 MinGW 64-bit` (blue icon).
 
-We will first create a folder `edgetx` in the current user home to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following commands, one at a time:
+We will first create a folder `edgetx` in the current user home to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following command:
 
 ```
-mkdir edgetx
-cd ~/edgetx
+mkdir edgetx && cd ~/edgetx
 ```
 
 We will next fetch the EdgeTX source files from the GitHub main development branch into local subfolder `/edgetx/edgetx_main` in current user home and prepare a build output directory. Issue, in the same terminal window as above, the following commands, one at a time:
 ```
 git clone --recursive -b main https://github.com/EdgeTX/edgetx.git edgetx_main
-cd edgetx_main
-mkdir build-output
-cd build-output
+cd edgetx_main && mkdir build-output && cd build-output
 ```
 
 To build EdgeTX, we need to minimally specify the radio target, but can further select or de-select a number of build-time options. The following command will create a text-file list of all options for you to look at and saves it in current user home directory:
 ```
-cmake -G "MSYS Makefiles" -DCMAKE_PREFIX_PATH=$HOME/5.12.9/mingw73_64 -LAH ../ > ~/edgetx/edgetx_main-cmake-options.txt
+cmake -G "MSYS Makefiles" -DCMAKE_PREFIX_PATH=$HOME/5.12.9/mingw73_64 -DSDL_LIBRARY_PATH=/mingw64/bin/ -LAH ../ > ~/edgetx/edgetx_main-cmake-options.txt
 ```
 You can use any text editor, even Notepad w/o better alternative, to view the file. On your Windows system it is saved inside your MSYS2 installation to: `C:\msys64\home\<username>\edgetx`.
 
@@ -175,10 +177,7 @@ To build Companion binary, issue in the same terminal as opened previously:
 ```
 make -j`nproc` companion
 ```
-This can take a while to build. In order to strip debug symbols from the binary and make it smaller, you can optionally run the following command:
-```
-strip companion.exe
-```
+This can take a while to build.
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" width="500"></a>
 
@@ -189,10 +188,6 @@ To build simulator binary, issue in the same terminal as opened previously:
 make -j`nproc` simulator
 ```
 If you just built Companion in a previous step, then this will be quite quick process, otherwise it might make some time.
-Also here, in order to strip debug symbols from the binary and make it smaller, you can optionally run the following command:
-```
-strip simulator.exe
-```
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_full_simulator.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_full_simulator.png" width="500"></a>
 
@@ -205,7 +200,7 @@ make -j`nproc` libsimulator
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" width="500"></a>
 
-If you want to build simulator libraries for other radio targets, just re-run the CMake line and the steps in this section.
+If you want to build simulator libraries for other radio targets, just re-run the CMake line and `make libsimulator` command from this section.
 
 #### Step 4 - Creating an installer
 
