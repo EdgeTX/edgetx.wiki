@@ -98,6 +98,8 @@ Install first the Python `wheel` packaging standard using pip. Enter:
 pip install wheel
 ```
 
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_wheel.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_wheel.png" width="500"></a>
+
 Next install the required Python packages (do not combine this line with the wheel installation above on a single line. `wheel` should be installed first):
 ```
 pip install pillow==7.2.0 clang pyppmd==0.16.1 aqtinstall
@@ -107,7 +109,7 @@ pip install pillow==7.2.0 clang pyppmd==0.16.1 aqtinstall
 
 After the installation finishes, issue:
 ```
-aqt install 5.12.9 windows desktop win64_mingw73
+aqt install-qt windows desktop 5.12.9 win64_mingw73
 ```
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png" width="500"></a>
