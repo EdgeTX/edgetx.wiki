@@ -102,7 +102,7 @@ pip install wheel
 
 Next install the required Python packages (do not combine this line with the wheel installation above on a single line. `wheel` should be installed first):
 ```
-pip install pillow==7.2.0 clang pyppmd==0.16.1 aqtinstall
+pip install pillow==7.2.0 clang==6.0.0 pyppmd==0.16.1 aqtinstall
 ```
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_pip.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_pip.png" width="500"></a>
