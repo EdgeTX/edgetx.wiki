@@ -60,12 +60,8 @@ After the package database and base packages are updated, confirm, again by ente
 
 From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MSYS` (violet icon). A new terminal window should pop up. Here we update the remaining base packages with:
 ```
-pacman -Su
+pacman -Su --noconfirm
 ```
-
-Similarly to above, when asked to proceed, with the installation, enter capital `Y` and press Enter:
-
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update1.png" width="500"></a>
 
 After a while, the updates should finish:
 
