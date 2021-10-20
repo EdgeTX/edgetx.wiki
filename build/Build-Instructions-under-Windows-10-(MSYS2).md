@@ -3,8 +3,10 @@ The document here is meant to help you develop or test changes to EdgeTX on your
 - [Setting up the build environment for EdgeTX](#setting-up-the-build-environment-for-edgetx)
   * [Download and install Visual C++ Redistributable](#download-and-install-visual-c---redistributable)
   * [Download and install the MSYS2](#download-and-install-the-msys2)
-  * [Prepare the MSYS2 MinGW build environment for EdgeTX](#prepare-the-msys2-mingw-build-environment-for-edgetx)
-- [Building firmware and binaries](#building-firmware-and-binaries)
+    + [First stage of MSYS2 configuration](#first-stage-of-msys2-configuration)
+    + [Second stage of MSYS2 configuration](#second-stage-of-msys2-configuration)
+- [Building firmware and binaries with a prepared script](#building-firmware-and-binaries-with-a-prepared-script)
+- [Building firmware and binaries manually](#building-firmware-and-binaries-manually)
   * [Building firmware for the radio](#building-firmware-for-the-radio)
   * [Building Windows programs](#building-windows-programs)
     + [Step 1 - Building EdgeTX Companion binary](#step-1---building-edgetx-companion-binary)
@@ -58,65 +60,67 @@ After the package database and base packages are updated, confirm, again by ente
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_pkgdb_update2.png" width="500"></a>
 
-From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MSYS` (violet icon). A new terminal window should pop up. Here we update the remaining base packages with:
-```
-pacman -Su --noconfirm
-```
+#### First stage of MSYS2 configuration
 
-After a while, the updates should finish:
+To make setting up the build environment as easy as possible, we created couple of shell scripts that include all the necessary commands. In the next steps, we download them one by one, make them executable and run them. Active Internet connection is required for the script to be able to download the required packages for installation.
 
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_update2.png" width="500"></a>
+From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MSYS` (violet icon). A new terminal window should pop up. Enter the following 3 lines, each line at a time:
 
-Issue:
 ```
-pacman -S --noconfirm git make mingw-w64-x86_64-toolchain
+wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_msys2_stage1.sh
+chmod a+x setup_buildenv_msys2_stage1.sh
+./setup_buildenv_msys2_stage1.sh
 ```
 
-and wait for the installation to finish (this can take some minutes).
+If you are interested to see what the script does or which functions it calls, you can open it in a text editor and have look at it - it's pretty self-explanatory. You can alternatively start the script with _--pause_ argument to stop the script execution after each step to better inspect the output. To achieve this, issue `./setup_buildenv_msys2_stage1.sh --pause` as the last command in the above list instead.
 
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_msys_install_pkgs.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_msys_install_pkgs.png" width="500"></a>
+After a while, the first stage of the installation in violet MSYS console should finish (this can take some minutes):
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_msys_stage1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_msys_stage1.png" width="500"></a>
 
 Close the MSYS2 MSYS terminal by entering `exit` or pressing *Ctrl+D*.
 
-### Prepare the MSYS2 MinGW build environment for EdgeTX
+#### Second stage of MSYS2 configuration
 
-Start via Start menu the `MSYS2 MinGW 64-bit` (blue icon). Enter the following command, all in a single line and press Enter:
+Start via Start menu the `MSYS2 MinGW 64-bit` (blue icon). Enter the following 3 lines, each line at a time:
+
 ```
-pacman -S --noconfirm mingw-w64-x86_64-cmake mingw-w64-x86_64-python-pip mingw-w64-x86_64-arm-none-eabi-gcc mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-zlib mingw-w64-x86_64-libtiff mingw-w64-x86_64-freetype mingw-w64-x86_64-lcms2 mingw-w64-x86_64-libwebp mingw-w64-x86_64-openjpeg2 mingw-w64-x86_64-libimagequant mingw-w64-x86_64-libraqm mingw-w64-x86_64-SDL mingw-w64-x86_64-nsis
+wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_msys2_stage2.sh
+chmod a+x setup_buildenv_msys2_stage2.sh
+./setup_buildenv_msys2_stage2.sh
 ```
 
 The installation can take many minutes, depending on your Internet and PC speed. When finished, you should be greeted with a bash prompt again:
 
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_build_env1.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_build_env1.png" width="500"></a>
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_stage2.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw_stage2.png" width="500"></a>
 
-Install first the Python `wheel` packaging standard using pip. Enter:
-```
-pip install wheel
-```
+Close the terminal with *Ctrl+D* again. This concludes the build setup preparations.
 
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_wheel.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_wheel.png" width="500"></a>
+## Building firmware and binaries with a prepared script
 
-Next install the required Python packages (do not combine this line with the wheel installation above on a single line. `wheel` should be installed first):
-```
-pip install pillow==7.2.0 clang==6.0.0 py7zr==0.16.1 pyppmd==0.16.1 aqtinstall==1.2.5
-```
+If you wish to learn the steps of how to manually create radio firmware and binaries, skip to the next section. In this section you are presented with a shell script that will automatically fetch the latest EdgeTX source tree from GitHub, configure the build for TX16S radio, build firmware and Companion installer that includes also the TX16S simulation library, all in one go. Active Internet connection is required for the script to be able to download the required files.
 
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_pip.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_pip.png" width="500"></a>
+Start a new instance of `MSYS2 MinGW 64-bit` (blue icon). A new terminal window should pop up. Enter the following 3 lines, each line at a time:
 
-After the installation finishes, issue:
 ```
-aqt install 5.12.9 windows desktop win64_mingw73
+wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/msys2_fetch_and_build_all_tx16s.sh
+chmod a+x msys2_fetch_and_build_all_tx16s.sh
+./msys2_fetch_and_build_all_tx16s.sh
 ```
 
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_mingw64_aqt.png" width="500"></a>
+If you are interested to see what the script does or which functions it calls, you can open it in a text editor and have look at it - it's pretty self-explanatory. You can alternatively start the script with _--pause_ argument to stop the script execution after each step to better inspect the output. To achieve this, issue `./msys2_fetch_and_build_all_tx16s.sh --pause` as the last command in the above list instead.
 
-Wait for the installation to finish. Close the terminal with *Ctrl+D* again. This concludes the build setup preparations.
+The execution typically takes numerous minutes, depending on your Internet and moreover your PC speed for building the firmware and binaries. When finished, you should see similar screen:
 
-## Building firmware and binaries
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_build_scripted.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/msys2_build_scripted.png" width="500"></a>
+
+If all went smoothly, you should find firmware binary for TX16S under `C:\msys64\home\<your_username>\edgetx\edgetx_main\build-output` and Companion installer under `C:\msys64\home\<your_username>\edgetx\edgetx_main\build-output\companion`
+
+## Building firmware and binaries manually
 
 Start a new instance of `MSYS2 MinGW 64-bit` (blue icon).
 
-We will first create a folder `edgetx` in the current user home to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following command:
+If you skipped the semi-automatic build step above, then we will first need to create a folder `edgetx` in the current user home to put the various EdgeTX flavors in the sub-directories there to have a tidy files and folder hierarchy. Enter the following command:
 
 ```
 mkdir edgetx && cd ~/edgetx
