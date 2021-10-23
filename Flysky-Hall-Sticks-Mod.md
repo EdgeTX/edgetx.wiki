@@ -3,8 +3,8 @@
 - [Building EdgeTX with FlySky Hall Sticks option](#building-edgetx-with-flysky-hall-sticks-option)
 - [Mechanical mounting](#mechanical-mounting)
 - [Electrical wiring](#electrical-wiring)
-  * [RadioMaster / Eachine TX16S](#radiomaster---eachine-tx16s)
-  * [Jumper T16/T18](#jumper-t16-t18)
+  * [RadioMaster and Eachine TX16S](#radiomaster-and-eachine-tx16s)
+  * [Jumper T16 and T18](#jumper-t16-and-t18)
 
 ***
 
@@ -52,7 +52,7 @@ In a third step, the FlySky gimbals are mounted using two M2x6 screws (outside) 
 
 ## Electrical wiring
 
-### RadioMaster / Eachine TX16S
+### RadioMaster and Eachine TX16S
 
 The TX16S gimbals use 3.3V reference for A/D conversion, so the 3.3V power will be output in the gimbal plug and the wiring is quite easy.  All you need to do is to make a 4 wires cable to connect the Flysky Hall Stick to a gimbal plug and the firmware mod will works.
 
@@ -82,6 +82,6 @@ With a further CMake build option `FLYSKY_HALL_STICKS_EXT3_EXT4` in conjunction 
 
 Please do note that at present day, `FLYSKY_HALL_STICKS_EXT3_EXT4` breaks the configurability with EdgeTX Companion, as Companion is not yet aware of this option. Plans are afoot to remedy this in future version, where YAML configuration file is used instead.
 
-### Jumper T16/T18
+### Jumper T16 and T18
 
 The T16/T18 gimbals use 3V for A/D conversion, and it should work as per the specifications of the gimbal.
