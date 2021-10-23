@@ -1,10 +1,10 @@
 # Instructions for installing FlySky digital hall gimbals in EdgeTX radios
 
-* [Building EdgeTX with FlySky Hall Sticks option](#building-edgetx-with-flysky-hall-sticks-option)
-* [Mechanical mounting](#mechanical-mounting)
-* [Electrical wiring](#electrical-wiring)
-  + [RadioMaster / Eachine TX16S](#radiomaster---eachine-tx16s)
-  + [Jumper T16/T18](#jumper-t16-t18)
+- [Building EdgeTX with FlySky Hall Sticks option](#building-edgetx-with-flysky-hall-sticks-option)
+- [Mechanical mounting](#mechanical-mounting)
+- [Electrical wiring](#electrical-wiring)
+  * [RadioMaster / Eachine TX16S](#radiomaster---eachine-tx16s)
+  * [Jumper T16/T18](#jumper-t16-t18)
 
 ***
 
