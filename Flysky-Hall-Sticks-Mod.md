@@ -4,7 +4,7 @@
 * [Mechanical mounting](#mechanical-mounting)
 * [Electrical wiring](#electrical-wiring)
   + [RadioMaster / Eachine TX16S](#radiomaster---eachine-tx16s)
-  + [Jumper T16/T18 / RadioKing TX18S](#jumper-t16-t18---radioking-tx18s)
+  + [Jumper T16/T18](#jumper-t16-t18)
 
 ***
 
@@ -82,6 +82,6 @@ With a further CMake build option `FLYSKY_HALL_STICKS_EXT3_EXT4` in conjunction 
 
 Please do note that at present day, `FLYSKY_HALL_STICKS_EXT3_EXT4` breaks the configurability with EdgeTX Companion, as Companion is not yet aware of this option. Plans are afoot to remedy this in future version, where YAML configuration file is used instead.
 
-### Jumper T16/T18 / RadioKing TX18S
+### Jumper T16/T18
 
 The T16/T18 gimbals use 3V for A/D conversion, and it should work as per the specifications of the gimbal.
