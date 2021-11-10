@@ -76,11 +76,9 @@ Another example, showing the usage of FlySky Paladin EV gimbals with TX16S and E
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/FlySky_Paladin_EV_gimbals_on_RM_TX16S.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/FlySky_Paladin_EV_gimbals_on_RM_TX16S.jpg" width="500"></a>
 
-With a further CMake build option `FLYSKY_HALL_STICKS_EXT3_EXT4` in conjunction with the `FLYSKY_HALL_STICKS` build option, EdgeTX firmware provides additional analog inputs EX3 and EX4 at right TX16S analog stick connector. These can be used, in addition to EX1 and EX2, to connect the Paladin EV gimbal stick end pots and stick end switches. Here the hookup of stick ends shown in detail:
+Latest development `main` branch with YAML support, includes extended channel support for X10 family radios (this includes T16, TX16S, T18, TX18S) in the form of EX3 and EX4 inputs at right analog stick connector. These can be used, in addition to EX1 and EX2, to connect the Paladin EV gimbal stick end pots and stick end switches. Here the hookup of stick ends shown in detail:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/FlySky_Paladin_EV_gimbals_on_RM_TX16S_hookup.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/FlySky_Paladin_EV_gimbals_on_RM_TX16S_hookup.jpg" width="500"></a>
-
-Please do note that at present day, `FLYSKY_HALL_STICKS_EXT3_EXT4` breaks the configurability with EdgeTX Companion, as Companion is not yet aware of this option. Plans are afoot to remedy this in future version, where YAML configuration file is used instead.
 
 ### Jumper T16 and T18
 
