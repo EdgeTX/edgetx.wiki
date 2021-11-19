@@ -1,6 +1,5 @@
 # Instructions for installing FlySky digital hall gimbals in EdgeTX radios
 
-- [Building EdgeTX with FlySky Hall Sticks option](#building-edgetx-with-flysky-hall-sticks-option)
 - [Mechanical mounting](#mechanical-mounting)
 - [Electrical wiring](#electrical-wiring)
   * [RadioMaster and Eachine TX16S](#radiomaster-and-eachine-tx16s)
@@ -16,10 +15,7 @@ The gimbal set employs two MLX90393 sensors, one for each stick. The SPI signals
 
 The channel outputs are sent to the radio transmitter via UART serial communication with 921.6 kbps transfer speed to ensure minimum latency. The sticks have a resolution of ca. 4500 discretization levels per gimbal axis.
 
-
-## Building EdgeTX with FlySky Hall Sticks option
-
-As of Nov. 19th, 2021, EdgeTX main development branch includes an automatic detection of FlySky digital hall gimbals on power-up of TX16S/T16/T18 radios. If after initial 70 ms the FlySky gimbals are not detected, the code reverts to sampling analog sticks.
+The code includes an automatic detection of FlySky digital hall gimbals on power-up of TX16S/T16/T18 radios and no special build-time option is required. If after initial 70 ms the FlySky gimbals are not detected, the code reverts to sampling analog sticks.
 
 **Presently, on TX16S, the FlySky digital sticks code conflicts with trainer in slave mode, thus the radio is NOT usable as a student transmitter.** Internally, the issue stems from code using the same DMA1 Stream2 (see [here](https://github.com/EdgeTX/edgetx/wiki/DMA-mapping-of-TX16S) and [here](https://github.com/EdgeTX/edgetx/issues/766)).
 
