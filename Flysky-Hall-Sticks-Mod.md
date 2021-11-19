@@ -19,16 +19,9 @@ The channel outputs are sent to the radio transmitter via UART serial communicat
 
 ## Building EdgeTX with FlySky Hall Sticks option
 
-You can make use of the build scripts for Radiomaster and Jumper to do the build. This option will disable the ADC input for factory installed sticks and reuse the pins for UART4 for communicating with the FlySky digital hall gimbals.
+As of Nov. 19th, 2021, EdgeTX main development branch includes an automatic detection of FlySky digital hall gimbals on power-up of TX16S/T16/T18 radios. If after initial 70 ms the FlySky gimbals are not detected, the code reverts to sampling analog sticks.
 
-1. Building for Radiomaster TX16S (2 boards supported: TX16S_1_FS and TX16S_2_FS)
-   > python3 build-radiomaster.py -b TX16S_1_FS -t EN
-2. Building for Jumper T16/T18 (2 boards supported: T16_FS, T18_FS)
-   > python3 build-jumper.py -b T16_FS -t EN
-
-If you wish to manually configure your build, use `-DFLYSKY_HALL_STICKS=YES` to enable the code supporting FlySky digital hall gimbals.
-
-**Presently, on TX16S, FLYSKY_HALL_STICKS code conflicts with trainer in slave mode, thus the radio is NOT usable as a student transmitter.** Internally, the issue stems from code using the same DMA1 Stream2 (see [here](https://github.com/EdgeTX/edgetx/wiki/DMA-mapping-of-TX16S) and [here](https://github.com/EdgeTX/edgetx/issues/766)).
+**Presently, on TX16S, the FlySky digital sticks code conflicts with trainer in slave mode, thus the radio is NOT usable as a student transmitter.** Internally, the issue stems from code using the same DMA1 Stream2 (see [here](https://github.com/EdgeTX/edgetx/wiki/DMA-mapping-of-TX16S) and [here](https://github.com/EdgeTX/edgetx/issues/766)).
 
 ## Mechanical mounting
 
