@@ -17,8 +17,6 @@ The channel outputs are sent to the radio transmitter via UART serial communicat
 
 The code includes an automatic detection of FlySky digital hall gimbals on power-up of TX16S/T16/T18 radios and no special build-time option is required. If after initial 70 ms the FlySky gimbals are not detected, the code reverts to sampling analog sticks.
 
-**Presently, on TX16S, the FlySky digital sticks code conflicts with trainer in slave mode, thus the radio is NOT usable as a student transmitter.** Internally, the issue stems from code using the same DMA1 Stream2 (see [here](https://github.com/EdgeTX/edgetx/wiki/DMA-mapping-of-TX16S) and [here](https://github.com/EdgeTX/edgetx/issues/766)).
-
 ## Mechanical mounting
 
 The original author of FlySky digital gimbal support in EdgeTX, Richard Li, developed in addition a mechanical adapter ring set to easily mount the FlySky digital hall gimbals to various radios: TX16S, T16, T18 and TX18S. He donated the design to his friend at Hawk-RC, who's business was greatly impacted COVID-19. If you are planning to integrate the gimbals into the radio, Richard kindly asks you to consider purchasing the adapter ring set from Hawk-RC:
