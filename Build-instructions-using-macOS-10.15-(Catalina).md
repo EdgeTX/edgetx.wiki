@@ -33,6 +33,14 @@ pip3 install aqtinstall
 aqt install 5.12.9 mac desktop clang_64
 ```
 
+Once Qt has been installed properly, you should set a couple environment variables (please modify according to the real installation paths):
+```
+export QTDIR=/Users/etx/Src/Qt/5.12.9/clang_64
+export QT_PLUGIN_PATH=$QTDIR/plugins
+```
+
+Please note that `QT_PLUGIN_PATH` is required to be able to run Companion from your build directory without having to build a `DMG` package first.
+
 ### Install ARM toolchain
 
 Download and install ARM GCC from here (installs in `/Applications/ARM/`):
@@ -71,7 +79,7 @@ mkdir -p build
 cd build
 
 cmake -DPCB=X10 -DPCBREV=TX16S \
-   -DCMAKE_PREFIX_PATH=/Users/etx/Src/Qt/5.12.9/clang_64 \
+   -DCMAKE_PREFIX_PATH=$QTDIR \
    -DGCC_ARM_PATH=/Applications/ARM/bin/ \
    -DPYTHON_EXECUTABLE=/usr/local/bin/python3 ..
 ```
