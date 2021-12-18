@@ -60,6 +60,21 @@ brew install sdl fox cmake
 pip3 install Pillow clang
 ```
 
+- If you face issues from pip3 command, try to fix your CommandLineTools installation
+From the terminal run:
+```
+softwareupdate --list
+```
+which produces a list of available updates. Wait a bit for a list to display (won't take very long). And look for the "* Label:" under Software Update found the following new or updated software:
+
+It should say something like: * Label: `Command Line Tools for Xcode-13.2`
+
+Then simply run:
+```
+softwareupdate -i "Command Line Tools for Xcode-13.2"
+```
+and replace the text in the brackets with the Label from the previous output. This will then install the updates and the fix for python3.
+
 ### Compile EdgeTX
 
 - Checkout code
