@@ -33,7 +33,7 @@ In Cygwin Terminal:
 docker run -it --rm --mount src="$(cygpath -w $(pwd))",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash
 ```
 
-Command Prompt:
+Command Prompt (Power Shell):
 ```
 docker run -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash
 ```
