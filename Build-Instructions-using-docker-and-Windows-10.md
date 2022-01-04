@@ -74,6 +74,16 @@ cmake -DPCB=X7 CMAKE_BUILD_TYPE:STRING=Release ../
 make -j`nproc` firmware
 ```
 
+tx12:
+
+```
+mkdir build-tx12
+cd build-tx12
+cmake -LH ../ > cmake-options.txt
+cmake -DPCB=X7 -DPCBREV=TX12 CMAKE_BUILD_TYPE:STRING=Release ../
+make -j`nproc` firmware
+```
+
 # References
 
 https://github.com/EdgeTX/build-edgetx
