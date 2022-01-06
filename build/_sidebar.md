@@ -14,7 +14,7 @@
 
 [[How to unbrick your radio with STM32CubeProgrammer|Unbrick-your-radio]]  
 
-DMA mappings of radios:
+DMA mappings of radios:  
 \- [[RadioMaster TX16S|DMA-mapping-of-TX16S]]  
 \- [[FlySky NV14|DMA-mapping-of-NV14]]  
 
