@@ -18,7 +18,7 @@ You can use the [guide from Microsoft](https://docs.microsoft.com/en-us/windows/
 * Restart your computer
 
 ## Ubuntu installation
- Ubuntu (20.04 ) is installed automaticly.
+ Ubuntu (20.04 ) is installed automatically.
 
 * Aufter the reboot a Ubuntu WSL window will open and after a short while you will be asked to create a Username and Password for the OS being installed. Choose something yourself you can remember ;)
 * It is good practice to first load any updates, so type `sudo apt-get update` and press enter to check for updates, and `sudo apt-get upgrade` to install all the available updates. The `sudo` in this command tells the OS to do an update while being logged in as SuperUser (SUDO stands for SuperUser Do). It will ask for the password you used when you installed the OS. Without it you can't run these sorts of commands, so don't forget it!
