@@ -60,7 +60,7 @@ cmake -DPCB=X9D+ CMAKE_BUILD_TYPE:STRING=Release ../
 make -j`nproc` firmware
 ```
 
-NOTE: replace `nproc` with integer representing number of processes assigned for the task, for example for 16 processes:
+NOTE: If getting error on last line related to `nproc` replace `nproc` with integer representing number of processes assigned for the task, for example for 16 processes:
 ```
 make -j16 firmware
 ```
