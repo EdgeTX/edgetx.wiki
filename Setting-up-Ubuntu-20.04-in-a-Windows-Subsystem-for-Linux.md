@@ -2,7 +2,7 @@
 This guide is especially useful for people who want to help testing firmware and or LUA scripts. It will allow to run a simple simulator with the LUA debug and all other radio functions on your W10 64-bit computer in a separate window, running Ubuntu.
 
 # How does this work
-Windows 10 is now able to run another OS (Linux) in a subsystem. However, this subsystem does not have access to the screen as it is shipped. By default, at the time of writing (as it will change in the near future with WSLg) it only offers a terminal interface. By using an X window server (in this guide we use VcXsrv) a window can be created to which the subsystem can connect to output graphical content. This can be used to be used to run the radio simulator in. We will install Ubuntu on the subsystem, so we are ready to use all the build tools already supported.
+Windows 10 / Windows 11 is now able to run another OS (Linux) in a subsystem. However, this subsystem does not have access to the screen as it is shipped. By default, at the time of writing (as it will change in the near future with WSLg) it only offers a terminal interface. By using an X window server (in this guide we use VcXsrv) a window can be created to which the subsystem can connect to output graphical content. This can be used to be used to run the radio simulator in. We will install Ubuntu on the subsystem, so we are ready to use all the build tools already supported.
 
 # Installation procedure
 We are going to install the following things:
@@ -14,18 +14,13 @@ We are going to install the following things:
 ## WSL2 installation
 You can use the [guide from Microsoft](https://docs.microsoft.com/en-us/windows/wsl/install-win10). It is really straightforward. The steps for the manual install are below:
 * In the search box in the Windows taskbar (or press Window(KEY)+R) type "powershell". It will list all possible way of running Windows PowerShell. Run it as an administrator.
-* In the PowerShell window, type `dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart` and press enter
-* In the PowerShell window, type `dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart` and press enter
+* In the PowerShell window, type `wsl --install`
 * Restart your computer
-* Download and execute [WSL2 Linux kernel update package for x64 machines](https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi) as administrator (right click on the download)
-* Open the PowerShell again and type `wsl --set-default-version 2` and press enter
 
 ## Ubuntu installation
-You have now prepared Windows to run a Linux subsystem. Now you actually need to install a Linux distrubution. To do this, use the Microsoft Store to install Ubuntu (20.04 is recommended).
+ Ubuntu (20.04 ) is installed automaticly.
 
-* In the search box in the Windows taskbar in the windows taskbar type "store", open the Microsoft Store, and search for Ubuntu 20.04 LTS and install it, or use [this direct link](https://www.microsoft.com/store/apps/9n6svws3rx71)
-* Once it has been downloaded, accept the prompt to launch it so that it can begin the installation.
-* During installation you will be asked to create a Username and Password for the OS being installed. Choose something yourself you can remember ;)
+* Aufter the reboot a Ubuntu WSL window will open and after a short while you will be asked to create a Username and Password for the OS being installed. Choose something yourself you can remember ;)
 * It is good practice to first load any updates, so type `sudo apt-get update` and press enter to check for updates, and `sudo apt-get upgrade` to install all the available updates. The `sudo` in this command tells the OS to do an update while being logged in as SuperUser (SUDO stands for SuperUser Do). It will ask for the password you used when you installed the OS. Without it you can't run these sorts of commands, so don't forget it!
 
 ## Settings up the build system
