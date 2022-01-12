@@ -84,6 +84,16 @@ cmake -DPCB=X7 -DPCBREV=TX12 CMAKE_BUILD_TYPE:STRING=Release ../
 make -j`nproc` firmware
 ```
 
+tx16s:
+
+```
+mkdir build-tx16
+cd build-tx16
+cmake -LH ../ > cmake-options.txt
+cmake -DPCB=X10 -DPCBREV=TX16S CMAKE_BUILD_TYPE:STRING=Release ../
+make -j`nproc` firmware
+```
+
 Building & running simulator (simulator is keyboard-controlled!):
 ```
 make -j`nproc` simu
