@@ -84,6 +84,13 @@ cmake -DPCB=X7 -DPCBREV=TX12 CMAKE_BUILD_TYPE:STRING=Release ../
 make -j`nproc` firmware
 ```
 
+Building & running simulator (simulator is keyboard-controlled!):
+```
+make -j`nproc` simu
+export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
+./simu
+```
+
 # References
 
 https://github.com/EdgeTX/build-edgetx
