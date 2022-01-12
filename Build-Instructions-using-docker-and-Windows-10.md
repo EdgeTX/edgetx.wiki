@@ -90,6 +90,15 @@ make -j`nproc` simu
 export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
 ./simu
 ```
+NOTE: GWSL should be installed and running on Windows host computer
+
+Building & running companion:
+```
+make -j`nproc`
+export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
+./companionXX
+```
+NOTE: GWSL should be installed and running on Windows host computer, XX to be replaced with version, as indicated after build
 
 # References
 
