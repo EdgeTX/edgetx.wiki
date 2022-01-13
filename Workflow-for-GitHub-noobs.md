@@ -150,6 +150,7 @@ This is the part where all the work was done for. By having the possibility to c
 You can now update the code you cloned before at anytime to the latest version by the following command:
 
 ````
+cd ~/edgetx/edgetx_main
 git pull https://github.com/EdgeTX/edgetx.git
 ````
 
