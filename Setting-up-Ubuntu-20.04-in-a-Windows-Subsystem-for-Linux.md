@@ -52,6 +52,7 @@ source ~/.bashrc
 in order for some settings to the path to be applied. 
 
 ## For Windows 11 you´re now done and you can switch to the Ubuntu Guide
+\- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 
 ## Preparing for graphical applications
 * Now we will immediately install the terminator we need to connect to the X-window later: `sudo apt-get install terminator` and press enter.
@@ -91,6 +92,7 @@ In order to make the instructions that are on another WIKI page for setting up U
 * `sudo apt-get update`
 
 Now you can just follow the standard UBUNTU guide, and off you go!
+\- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 ## Some tips for Windows adepts
 * You can start an explorer from ubuntu, that will allow you to access the UBUNTU files SAFELY from windows. Simple type `explorer.exe` in UBUNTU
 In the explorer you open from UBUNTU in windows:
