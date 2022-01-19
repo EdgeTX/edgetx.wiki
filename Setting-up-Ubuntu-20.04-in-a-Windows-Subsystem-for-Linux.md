@@ -51,6 +51,8 @@ source ~/.bashrc
 ```
 in order for some settings to the path to be applied. 
 
+## For Windows 11 you´re now done and you can switch to the Ubuntu Guide
+
 ## Preparing for graphical applications
 * Now we will immediately install the terminator we need to connect to the X-window later: `sudo apt-get install terminator` and press enter.
 Accept all confirmation requests and enter your password when needed.
