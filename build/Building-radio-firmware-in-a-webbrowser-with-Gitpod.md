@@ -17,10 +17,7 @@ The next step is to tell the development system for which radio and with which c
 cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Release ../
 ```
 
-we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release). If you are curious about the options available, enter the following command to list all options:
-```
-cmake -LAH ../
-```
+we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release). (If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
 
 Only a few seconds later, you should be greeted with "-- Generating done" message and that the build files have been written to /workspace/edgetx/build. If so, enter again in terminal the following line to start the compilation and linking step and press Enter:
 ```
