@@ -34,6 +34,6 @@ mv firmware.bin edgetx_main_tx16s_ppmus-mode2-gps_release.bin
 
 In the left explorer tree open the **build** folder and right click at _edgetx_main_tx16s_ppmus-mode2-gps_release.bin_ and select Download.
 
-Put the downloaded firmware binary into your radio SD card \FIRMWARE subfolder, and flash it to your radio either using EdgeTX bootloader, [EdgeTX Buddy](https://buddy.edgetx.org/) or [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases).
+Put the downloaded firmware binary into your radio SD card \FIRMWARE subfolder, and flash it to your radio either using EdgeTX bootloader, [EdgeTX Buddy](https://buddy.edgetx.org/), [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) or [[STM32CubeProgrammer|Unbrick-your-radio]].
 
 Use [EdgeTX Buddy](https://buddy.edgetx.org/) or [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to fill your SD card appropriately for your radio.
