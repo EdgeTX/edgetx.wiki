@@ -11,13 +11,14 @@ https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.6
 
 After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
 
-The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Gitpod window (bottom right pane; feel free to close all the popups if they come on top). Here for example
+The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Gitpod window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
 
 ```
 cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Release ../
 ```
 
-we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release). (If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
+we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
+(If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
 
 Only a few seconds later, you should be greeted with "-- Generating done" message and that the build files have been written to /workspace/edgetx/build. If so, enter again in terminal the following line to start the compilation and linking step and press Enter:
 ```
@@ -31,8 +32,8 @@ It's a good idea to rename the binary, so that it is easier later to see the tar
 mv firmware.bin edgetx_main_tx16s_ppmus-mode2-gps_release.bin
 ```
 
-In the left explorer tree open the build folder and right click at _edgetx_main_tx16s_ppmus-mode2-gps_release.bin_ and select Download.
+In the left explorer tree open the **build** folder and right click at _edgetx_main_tx16s_ppmus-mode2-gps_release.bin_ and select Download.
 
-Put the downloaded firmware binary to your radio SD card \FIRMWARE subfolder, and flash it to your radio either using EdgeTX bootloader, [EdgeTX Buddy](https://buddy.edgetx.org/) or [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases).
+Put the downloaded firmware binary into your radio SD card \FIRMWARE subfolder, and flash it to your radio either using EdgeTX bootloader, [EdgeTX Buddy](https://buddy.edgetx.org/) or [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases).
 
 Use [EdgeTX Buddy](https://buddy.edgetx.org/) or [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to fill your SD card appropriately for your radio.
