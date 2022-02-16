@@ -59,7 +59,7 @@ After installation the TX16S is shown in the following figure:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Install.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-mod/TX16S-Install.jpg" width="500"></a>
 
-#### Powering gimbal from the digital power rail
+#### Powering the gimbals from the digital power rail
 
 The preferred way of powering FlySky digital hall gimbals on TX16S is from digital +3.3V power rail. This requires either soldering a JST PH 4-pin socket onto TX16S mainboard (recommended) or soldering the gimbal hookup wires directly to the mainboard. Hookup plan:
 
