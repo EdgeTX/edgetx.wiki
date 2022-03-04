@@ -13,7 +13,7 @@ You might be requested to make an account at ST to be able to download STM32Cube
 
 3. Connect your radio via USB to your PC while your radio is turned off. In case your radio has multiple USB ports, make sure you are using the data USB port and not the charging port. For example, on popular RadioMaster TX16S, you should use the top USB-C port next to the antenna. Make sure your USB cable is equipped also with data pins. Some more simpler USB cables only have power pins for charging, but the data pins for communication are not wired up. Such cables won't unfortunately work for radio recovery.
 
-4. Start STM32CubeProgrammer. Your radio should be detected on the right side of the screen under `USB configuration` as a `USB` with a number, typically `USB1`. Below is an image how it should look like (you can click on the images to open them bigger):
+4. Start STM32CubeProgrammer. Your radio should be detected on the right side of the screen under `USB configuration` as a `USB` with a number, typically `USB1`. Open the drop-down menu next to `Port` to see if you see `USB1` listed there and can select it. Below is an image how it should look like (you can click on the images to open them bigger):
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/flashing/STM32CubeProgrammer_01.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/flashing/STM32CubeProgrammer_01.png" width="500"></a>
 
@@ -31,7 +31,7 @@ If you hear a bling sound from your system, when connecting an USB device, such 
 
 Click `Erasing & programming` (a green icon, with a down arrow and a flat rectangular shaped device under it).
 
-7. Next, click blue `Browse` button behind _File path_ field and navigate and open the previously downloaded EdgeTX binary for your radio. Uncheck `Run after programming`, but leave `Verify programming` selected:
+7. Next, click blue `Browse` button behind _File path_ field and navigate and open the previously downloaded EdgeTX binary for your radio. Leave `Verify programming` selected and make sure `Run after programming` is not selected:
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/flashing/STM32CubeProgrammer_04.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/flashing/STM32CubeProgrammer_04.png" width="500"></a>
 
