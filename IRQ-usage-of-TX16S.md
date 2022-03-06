@@ -40,7 +40,7 @@
 |   37 | **USART1_IRQHandler**                                              | INTMODULE_USART       | 6        | 0xE000E425 | USART1                                      | 0x000000D4 |
 |   38 | **USART2_IRQHandler**                                              | TELEMETRY_USART       | 6        | 0xE000E426 | USART2                                      | 0x000000D8 |
 |   39 | **USART3_IRQHandler** | AUX_SERIAL_USART<br>(EXTMODULE_USART with HARDWARE_EXTERNAL_ACCESS_MOD) | 7<br>(6 with HARDWARE_EXTERNAL_ACCESS_MOD) | 0xE000E427 | USART3 | 0x000000DC |
-|   40 | **EXTI15_10_IRQHandler**                                           | ROTARY_ENCODER_EXTI   | 8        | 0xE000E428 | External Line[15:10]s                       | 0x000000E0 |
+|   40 | **EXTI15_10_IRQHandler**                                           | ROTARY_ENCODER_EXTI and INTMODULE_HEARTBEAT | 8 & 5        | 0xE000E428 | External Line[15:10]s                       | 0x000000E0 |
 |   41 | RTC_Alarm_IRQHandler                                               | -                     | -        | 0xE000E429 | RTC Alarm (A and B) through EXTI Line       | 0x000000E4 |
 |   42 | OTG_FS_WKUP_IRQHandler                                             | -                     | -        | 0xE000E42A | USB OTG FS Wakeup through EXTI line         | 0x000000E8 |
 |   43 | TIM8_BRK_TIM12_IRQHandler                                          | -                     | -        | 0xE000E42B | TIM8 Break and TIM12                        | 0x000000EC |
