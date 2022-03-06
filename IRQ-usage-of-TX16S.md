@@ -17,7 +17,7 @@
 |   14 | DMA1_Stream3_IRQHandler                                            | -                     | -        | 0xE000E40E | DMA1 Stream 3                               | 0x00000078 |
 |   15 | **DMA1_Stream4_IRQHandler**                                        | FLYSKY_HALL_TX_DMA    | 7        | 0xE000E40F | DMA1 Stream 4                               | 0x0000007C |
 |   16 | **DMA1_Stream5_IRQHandler**                                        | AUDIO_DMA             | 7        | 0xE000E410 | DMA1 Stream 5                               | 0x00000080 |
-|   17 | **DMA1_Stream6_IRQHandler**                                        | TELEMETRY_DMA_TX      | 7        | 0xE000E411 | DMA1 Stream 6                               | 0x00000084 |
+|   17 | **DMA1_Stream6_IRQHandler**                                        | TELEMETRY_DMA_TX      | 1        | 0xE000E411 | DMA1 Stream 6                               | 0x00000084 |
 |   18 | ADC_IRQHandler                                                     | -                     | -        | 0xE000E412 | ADC1, ADC2 and ADC3s                        | 0x00000088 |
 |   19 | CAN1_TX_IRQHandler                                                 | -                     | -        | 0xE000E413 | CAN1 TX                                     | 0x0000008C |
 |   20 | CAN1_RX0_IRQHandler                                                | -                     | -        | 0xE000E414 | CAN1 RX0                                    | 0x00000090 |
