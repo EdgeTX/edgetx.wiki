@@ -94,3 +94,30 @@
 
 All interrupt priorities higher than [configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY](https://github.com/EdgeTX/edgetx/blob/c5c142d38d2c3b5150180f43731182240a9ccbb2/radio/src/FreeRTOSConfig.h#L98-L102) must not call any FreeRTOS functions!
 Note that on Cortex ARM architectures higher priorities have lower value.
+
+With an in-circuit-debugger, the read out on a TX16S with only internal module configured resulted in the following NVIC register readouts:
+
+Interrupt enable state (NVIC_ISER) from E000E100:
+```
+00 21 03 60 E0 31 42 08  80 00 00 01 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+```
+
+Interrupt priority (NVIC_IPR) from E000E400:
+```
+00 00 00 00 00 00 00 00  90 00 00 00 00 10 00 00
+70 10 00 00 00 00 00 00  00 00 00 00 00 70 70 00
+00 00 00 00 00 60 60 70  50 00 00 00 50 40 00 00
+00 00 00 00 00 00 70 00  00 00 00 10 00 00 00 00
+00 00 00 00 00 00 00 70  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  40 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+```
