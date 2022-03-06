@@ -13,7 +13,7 @@
 |   10 | EXTI4_IRQHandler                                                   | -                     | -        | 0xE000E40A | EXTI Line4                                  | 0x00000068 |
 |   11 | DMA1_Stream0_IRQHandler                                            | -                     | -        | 0xE000E40B | DMA1 Stream 0                               | 0x0000006C |
 |   12 | **DMA1_Stream1_IRQHandler<br>(only HARDWARE_EXTERNAL_ACCESS_MOD)** | EXTMODULE_TIMER_DMA   | 7        | 0xE000E40C | DMA1 Stream 1                               | 0x00000070 |
-|   13 | DMA1_Stream2_IRQHandler                                            | Enabled, but why?     | set to 1 ? | 0xE000E40D | DMA1 Stream 2                               | 0x00000074 |
+|   13 | **DMA1_Stream2_IRQHandler**                                        | FLYSKY_HALL_SERIAL_RX_DMA | 1    | 0xE000E40D | DMA1 Stream 2                               | 0x00000074 |
 |   14 | DMA1_Stream3_IRQHandler                                            | -                     | -        | 0xE000E40E | DMA1 Stream 3                               | 0x00000078 |
 |   15 | **DMA1_Stream4_IRQHandler**                                        | FLYSKY_HALL_TX_DMA    | 7        | 0xE000E40F | DMA1 Stream 4                               | 0x0000007C |
 |   16 | **DMA1_Stream5_IRQHandler**                                        | AUDIO_DMA             | 7        | 0xE000E410 | DMA1 Stream 5                               | 0x00000080 |
