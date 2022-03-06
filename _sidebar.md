@@ -20,5 +20,8 @@ DMA mappings of radios:
 \- [[RadioMaster TX16S|DMA-mapping-of-TX16S]]  
 \- [[FlySky NV14|DMA-mapping-of-NV14]]  
 
+Interrupt usage of radios:  
+\- [[RadioMaster TX16S|IRQ-usage-of-TX16S]]  
+
 Deprecated:  
 \- [[Windows 10 (Visual C++)|Build-Instructions-under-Windows-10-(Visual-C++)]]  
