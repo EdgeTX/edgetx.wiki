@@ -17,6 +17,8 @@ The document here is meant to help you develop or test changes to EdgeTX on your
 
 ***
 
+**Presently there is an incompatibility issue with Python Pillow package version 7.2.0 and the Python v3.9 installed by MSYS2. Please see for a temporary workaround:** https://www.rcgroups.com/forums/showthread.php?3916381-Official-EdgeTX-Discussion-Thread/page141#post48802855
+
 ## Setting up the build environment for EdgeTX
 
 The following assumes, you have a fresh installation of 64-bit Windows 10 with all updates installed (tested with English version 21H1 at the time of writing).
