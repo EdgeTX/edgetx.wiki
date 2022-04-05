@@ -51,9 +51,9 @@ cmake -LAH ../ > ~/edgetx_main-cmake-options.txt
 
 You can use, e.g. _gedit_ under Ubuntu to view the file.
 
-As an example, we will build next for RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include Lua scripting support (LUA=YES), include support for NMEA GPS connected to AUX2 (INTERNAL_GPS=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release). The CMake command for this is (issue the following without line breaks and be sure to include at the end the two dots and a slash exactly as here listed):
+As an example, we will build next for RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO), include Lua scripting support (LUA=YES) and selected the type as a Debug build with debug symbols included (CMAKE_BUILD_TYPE=Debug). The CMake command for this is (issue the following without line breaks and be sure to include at the end the two dots and a slash exactly as here listed):
 ```
-cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DINTERNAL_GPS=YES -DCMAKE_BUILD_TYPE=Debug ../
+cmake -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DLUA=YES -DCMAKE_BUILD_TYPE=Debug ../
 ```
 If you do not want to include the debug symbols, use `-DCMAKE_BUILD_TYPE=Release` instead.
 
@@ -68,7 +68,7 @@ If successful, you should find a firmware binary _firmware.bin_ in the current f
 
 It's a good idea to rename the binary, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
 ```
-mv firmware.bin edgetx_main_tx16s_lua-ppmus-mode2-gps_debug.bin
+mv firmware.bin edgetx_main_tx16s_lua-ppmus-mode2_debug.bin
 ```
 
 You will need to prepare a clean microSD card and fill it with the content according to your radio type from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest)
@@ -82,21 +82,21 @@ You can use [OpenTX Companion](https://www.open-tx.org/downloads.html) or [STM32
 
 To build Companion binary, issue in the same terminal as opened previously:
 ```
-make -j`nproc` companion27
+make -j`nproc` companion28
 ```
-To launch Companion, issue: `./companion27`
+To launch Companion, issue: `./companion28`
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
-make -j`nproc` libsimulator && make -j`nproc` simulator27
+make -j`nproc` libsimulator && make -j`nproc` simulator28
 ```
 
 In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
 
 Before you run the simulator, copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `~/edgetx/simu_sdcard/horus`
 
-Also, you should create a radio profile first with `./companion27`, before you can successfully run the full simulator.
+Also, you should create a radio profile first with `./companion28`, before you can successfully run the full simulator.
 
-To launch the simulator, issue: `./simulator27`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
+To launch the simulator, issue: `./simulator28`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" width="500"></a>
