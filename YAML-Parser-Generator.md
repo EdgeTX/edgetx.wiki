@@ -124,8 +124,8 @@ Example:
 NOBACKUP(int8_t   beepVolume:4 CUST(r_5pos,w_5pos));
 ```
 
-Here the parser generator will assume that `r_5pos` and `w_5pos` are 2 existing functions
-With the following prototype:
+Here the parser generator will assume that `r_5pos` and `w_5pos` are 2 existing functions,
+with the following prototype:
 ```c++
 bool w_5pos(const YamlNode* node, uint32_t val, yaml_writer_func wf, void* opaque);
 uint32_t r_5pos(const YamlNode* node, const char* val, uint8_t val_len);
