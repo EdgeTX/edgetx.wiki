@@ -3,7 +3,7 @@ generator that creates a structure in flash memory to be used by the parser to
 determine a precise mapping `attribute -> [bit address, bit length]`.
 
 This is done by using `libclang` Python bindings to parse `ModelData` and `RadioData`
-as well as connex structures to compute precise bit-offsets for each attribute.
+as well as related structures to compute precise bit-offsets for each attribute.
 
 ## Generating YAML parsers for existing radios
 
