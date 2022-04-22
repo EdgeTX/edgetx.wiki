@@ -4,9 +4,9 @@ Open the following link with the web browser of your choice:
 
 https://gitpod.io/#https://github.com/edgetx/edgetx/tree/main
 
-In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building from 2.6 branch:
+In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building from 2.7 branch:
 
-https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.6
+https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.7
 
 
 After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
