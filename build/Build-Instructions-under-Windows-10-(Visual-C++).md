@@ -2,7 +2,8 @@ The document here is meant to help you develop or test changes to EdgeTX on your
 
 - [Setting up the build environment for EdgeTX](#setting-up-the-build-environment-for-edgetx)
   * [Download and install Visual Studio 2019 Community Edition](#download-and-install-visual-studio-2019-community-edition)
-  * [Install Qt, including the Visual Studio tools and MinGW](#install-qt--including-the-visual-studio-tools-and-mingw)
+  * [Install Qt, including the Visual Studio tools and MinGW](#install-qt-including-the-visual-studio-tools-and-mingw)
+
   * [Download and Install CMAKE](#download-and-install-cmake)
   * [Python 2](#python-2)
   * [Python 3](#python-3)
