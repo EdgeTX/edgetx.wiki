@@ -20,9 +20,22 @@ cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=
 we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
 (If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
 
-Only a few seconds later, you should be greeted with "-- Generating done" message and that the build files have been written to /workspace/edgetx/build. If so, enter again in terminal the following line to start the compilation and linking step and press Enter:
+Starting with 2.8, incl. the main development branch, an additional step is required. Issue:
+```
+make configure
+```
+Alternatively, you can issue `make arm-none-eabi-configure` if you only want to build radio firmware or `make native-configure` if you only want to build targets meant to be run on computer (running `make configure` activates both architecture targets).
+
+Only a few seconds later, you should be greeted with "-- Generating done" message.
+
+If so, enter again in terminal the following line to start the compilation and linking step and press Enter:
+(for pre-2.8 versions:)
 ```
 make -j`nproc` firmware
+```
+(for present versions:)
+```
+make -C arm-none-eabi -j`nproc` firmware
 ```
 
 This time it can take a minute or so until the firmware binary is successfully built. If you see "[100%] Built target firmware" then all went smoothly and you have just made yourself a custom EdgeTX firmware.
