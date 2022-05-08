@@ -149,20 +149,28 @@ Do note that the installer packaging at the end of the page, only works when bui
 
 To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/main/tools](https://github.com/EdgeTX/edgetx/tree/main/tools)
 
-The CMake generates the *makefile* that is required in the next steps to build the so called targets.
+Starting with 2.8, incl. the main development branch, an additional step is required. Issue:
+```
+make configure
+```
+Alternatively, you can issue `make arm-none-eabi-configure` if you only want to build radio firmware or `make native-configure` if you only want to build targets meant to be run on computer (running `make configure` activates both architecture targets).
+
+Only a few seconds later, you should be greeted with "-- Generating done" message.
+
+This command generates the *makefiles* that are required in the next steps to build the so called targets.
 
 ### Building firmware for the radio
 
 To build firmware target, issue:
 ```
-make -j`nproc` firmware
+make -C arm-none-eabi -j`nproc` firmware
 ```
 This process can take some minutes to complete (the parameter -j'nproc' instructs the make to use as many parallel threads as the current system has CPU cores. This speeds up the build quite significantly).
-If successful, you should find _firmware.bin_ binary in the `C:\msys64\home\<username>\edgetx\edgetx_main\build-output` folder that you can flash to your TX16S.
+If successful, you should find _firmware.bin_ binary in the `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\arm-none-eabi` folder that you can flash to your TX16S.
 
 It's a good idea to rename the binaries, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
 ```
-mv firmware.bin fw_edgetx_main_tx16s_lua-ppmus-mode2-gps_release.bin
+mv arm-none-eabi\firmware.bin fw_edgetx_main_tx16s_lua-ppmus-mode2-gps_release.bin
 ```
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_fw.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_fw.png" width="500"></a>
@@ -179,7 +187,7 @@ You can also use [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to
 
 To build Companion binary, issue in the same terminal as opened previously:
 ```
-make -j`nproc` companion
+make -C native -j`nproc` companion
 ```
 This can take a while to build.
 
@@ -189,7 +197,7 @@ This can take a while to build.
 
 To build simulator binary, issue in the same terminal as opened previously:
 ```
-make -j`nproc` simulator
+make -C native -j`nproc` simulator
 ```
 If you just built Companion in a previous step, then this will be quite quick process, otherwise it might make some time.
 
@@ -199,22 +207,22 @@ If you just built Companion in a previous step, then this will be quite quick pr
 
 The CMake line above determines for which radio the library is being built. As we specified TX16S (`-DPCB=X10 -DPCBREV=TX16S` above), the next command will build TX16S dynamic-link-library (DLL):
 ```
-make -j`nproc` libsimulator
+make -C native -j`nproc` libsimulator
 ```
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" width="500"></a>
 
-If you want to build simulator libraries for other radio targets, just re-run the CMake line and `make libsimulator` command from this section.
+If you want to build simulator libraries for other radio targets, just re-run the CMake line, `make native-configure` and `make -C native libsimulator` command from this section.
 
 #### Step 4 - Creating an installer
 
 To create an installer, issue:
 ```
-make installer
+make -C native installer
 ```
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" width="500"></a>
 
-This creates under build directory `companion` subfolder binary `companion-windows-2.6.0.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\companion`, an installer that you can use to install EdgeTX Companion on your system.
+This creates under build directory `native\companion` subfolder binary `companion-windows-2.6.0.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\native\companion`, an installer that you can use to install EdgeTX Companion on your system.
 
 #### Step 5 - Enjoy the end result
 
