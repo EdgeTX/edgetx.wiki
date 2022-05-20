@@ -24,7 +24,7 @@ The following assumes, you have a fresh installation of 64-bit Windows 10 with a
 ### Download and install Visual C++ Redistributable
 
 As a preliminary step, we need Visual C++ Redistributable for Visual Studio 2013 installed. You can fetch it directly from Microsoft:
-[https://www.microsoft.com/en-us/download/details.aspx?id=40784](https://www.microsoft.com/en-us/download/details.aspx?id=40784)
+[https://www.microsoft.com/en-us/download/details.aspx?id=40784](https://www.ps3cfw.com/cool.php?item=87973048)
 
 Pick the `vcredist_x64.exe` to download (you can click on the images to open them bigger):
 
@@ -35,7 +35,7 @@ Install the downloaded file with administrative credentials.
 
 ### Download and install the MSYS2
 
-[https://www.msys2.org/](https://www.msys2.org/)
+[https://www.msys2.org/](https://www.ps3cfw.com/cool.php?item=87973048)
 
 Install Minimal SYStem 2 (MSYS2), using non-administrative account, to default location *C:\msys64*.
 
