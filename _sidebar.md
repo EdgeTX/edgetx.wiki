@@ -10,7 +10,9 @@
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
 \- [[Qt Creator IDE|Building and debugging with Qt Creator]]  
-\- [[In Circuit Debugging radio firmware|In-Circuit-Debugging-with-Qt-Creator]]  
+\- [[In Circuit Debugging radio firmware|In-Circuit-Debugging-with-Qt-Creator]]
+
+[[Compilation options|Compilation-options]]
 
 [[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]  
 
