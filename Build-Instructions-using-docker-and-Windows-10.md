@@ -104,9 +104,9 @@ NOTE: GWSL should be installed and running on Windows host computer
 
 Building & running companion:
 ```
-make -j`nproc`
+make -j`nproc` native
 export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
-./companionXX
+./native/companionXX
 ```
 NOTE: GWSL should be installed and running on Windows host computer, XX to be replaced with version, as indicated after build
 
