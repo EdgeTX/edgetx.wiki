@@ -103,7 +103,7 @@ If you wish to learn the steps of how to manually create radio firmware and bina
 Start a new instance of `MSYS2 MinGW 64-bit` (blue icon). A new terminal window should pop up. Enter the following 3 lines, each line at a time:
 
 ```
-wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/msys2_fetch_and_build_all_tx16s.sh
+wget -N https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/msys2_fetch_and_build_all_tx16s.sh
 chmod a+x msys2_fetch_and_build_all_tx16s.sh
 ./msys2_fetch_and_build_all_tx16s.sh
 ```
