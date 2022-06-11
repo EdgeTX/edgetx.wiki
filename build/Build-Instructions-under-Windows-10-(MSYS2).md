@@ -67,7 +67,7 @@ To make setting up the build environment as easy as possible, we created couple 
 From the Windows Start menu, look for `MSYS2 64bit` and open from that folder `MSYS2 MSYS` (violet icon). A new terminal window should pop up. Enter the following 3 lines, each line at a time:
 
 ```
-wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_msys2_stage1.sh
+wget -N https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_msys2_stage1.sh
 chmod a+x setup_buildenv_msys2_stage1.sh
 ./setup_buildenv_msys2_stage1.sh
 ```
@@ -85,7 +85,7 @@ Close the MSYS2 MSYS terminal by entering `exit` or pressing *Ctrl+D*.
 Start via Start menu the `MSYS2 MinGW 64-bit` (blue icon). Enter the following 3 lines, each line at a time:
 
 ```
-wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_msys2_stage2.sh
+wget -N https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_msys2_stage2.sh
 chmod a+x setup_buildenv_msys2_stage2.sh
 ./setup_buildenv_msys2_stage2.sh
 ```
