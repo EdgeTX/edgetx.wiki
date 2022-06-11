@@ -2,7 +2,7 @@ A very easy option to build EdgeTX radio firmwares without having to setup a loc
 
 John at RCVideoReviews has created a nice video, visually explaining the steps explained in this Wiki-page:
 
-[![Video of the steps explained on this page](http://img.youtube.com/vi/F6Jb2Zyw7f0/0.jpg)](https://www.youtube.com/watch?v=F6Jb2Zyw7f0 "RCVR: How-to Compile EdgeTX Yourself")
+[![Video of the steps explained on this page](https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/rcvr_yt_gitpod.jpg)](https://www.youtube.com/watch?v=F6Jb2Zyw7f0 "RCVR: How-to Compile EdgeTX Yourself")
 
 To start building EdgeTX firmware for your radio, open the following link with the web browser of your choice:
 
