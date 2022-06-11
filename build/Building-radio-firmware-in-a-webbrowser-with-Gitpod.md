@@ -1,6 +1,6 @@
 A very easy option to build EdgeTX radio firmwares without having to setup a local build environment, is provided by Gitpod. Only requirement is that you have an account at [GitHub](https://github.com/).
 
-John at RCVideoReviews has created a nice video, visually explaining the steps explained in this Wiki-page:
+John at RCVideoReviews has created a nice video, visually explaining the steps of this Wiki-page:
 
 [![Video of the steps explained on this page](https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/rcvr_yt_gitpod.jpg)](https://www.youtube.com/watch?v=F6Jb2Zyw7f0 "RCVR: How-to Compile EdgeTX Yourself")
 
