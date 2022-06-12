@@ -220,7 +220,7 @@ make -C native installer
 ```
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/installer.png" width="500"></a>
 
-This creates under build directory `native\companion` subfolder binary `companion-windows-2.6.0.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\native\companion`, an installer that you can use to install EdgeTX Companion on your system.
+This creates under build directory `native\companion` subfolder binary `companion-windows-<version>.exe`. Thus, in `C:\msys64\home\<username>\edgetx\edgetx_main\build-output\native\companion`, you can find an installer that you can use to install EdgeTX Companion on your system.
 
 #### Step 5 - Enjoy the end result
 
