@@ -1,115 +1,101 @@
 Work-in-progress page
 
-# Build on Windows 10 using docker images
+# Building EdgeTX on Windows 10 using Docker images
 
-## Installation
+## Download and install [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)
 
-Install docker desktop.
+## Download and install [GWSL](https://github.com/Opticos/GWSL-Source/releases/) to run Linux Companion and Simulator
 
-## Source
+- Run GWSL to configure it. Accept page 1 and 2 defaults and add disable access control on page 3
 
+
+## Fetch a local copy of the EdgeTX repository or update your existing local EdgeTX repository   
 ```
-git clone --recursive -b main https://github.com/EdgeTX/edgetx.git edgetx_main
+git clone --recursive -b main https://github.com/EdgeTX/edgetx.git EdgeTX
 ```
-
-If you've already got a git working copy, when you update it don't forget to update the submodules too, something like:
+- If you already have a local EdgeTX repository don't forget to update the submodules too, e.g.:
 ```
 git fetch origin
-git checkout v2.4.0
+git checkout main
 git submodule update --init --recursive
 ```
 
-## On host (Windows 10 installation)
+## Run build (example TX16s)
 
-## Source directory.
-Use a directory with no spaces in the name for the directory containing the source, i.e. not "My Documents" - Note: It's possible to create a symlink/junction point so that 'Documents' points to 'My Documents'.
-
+- open a PowerShell
+- cd to your local repository 
 ```
-cd /cygdrive/d/Documents/dev/embedded/edgetx/
-```
-
-In Cygwin Terminal:
-```
-docker run -it --rm --mount src="$(cygpath -w $(pwd))",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash
-```
-
-Command Prompt (PowerShell):
-```
-docker run -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev:2.4 bash
-```
-
-
-## In container
-
-```
+docker run --name="ETXDocker" -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev bash
 cd src
+mkdir -p build-output
+cd build-output
+cmake -DPCB=X10 -DPCBREV=TX16S -DCMAKE_BUILD_TYPE=Release ../
+make configure
+make -C arm-none-eabi -j$(nproc) firmware
+make -C native -j$(nproc) companion28
+make -C native -j$(nproc) simulator28
+make -C native -j$(nproc) libsimulator
+```
+- find the results in folder build-output of your local build repository folder
+
+# More Cmake build options
+
+X9d+:
+```
+-DPCB=X9D+ -DCMAKE_BUILD_TYPE=Release
 ```
 
-2.4 only:
+X7:
 ```
-export PATH="~/edgetx/edgetx-v2.4/radio/util:$PATH"
+-DPCB=X7 -DCMAKE_BUILD_TYPE=Release
 ```
-
-x9d+:
-
+TX12:
 ```
-mkdir build-x9d-2.4
-cd build-x9d-2.4/
-cmake -LH ../ > cmake-options.txt
-cmake -DPCB=X9D+ CMAKE_BUILD_TYPE:STRING=Release ../
-make -j`nproc` firmware
+-DPCB=X7 -DPCBREV=TX12 -DCMAKE_BUILD_TYPE=Release
 ```
 
-NOTE: If getting error on last line related to `nproc` replace `nproc` with integer representing number of processes assigned for the task, for example for 16 processes:
+TX16S:
 ```
-make -j16 firmware
-```
-x7:
-
-```
-mkdir build-x7-2.4
-cd build-x7-2.4
-cmake -LH ../ > cmake-options.txt
-cmake -DPCB=X7 CMAKE_BUILD_TYPE:STRING=Release ../
-make -j`nproc` firmware
+-DPCB=X10 -DPCBREV=TX16S -DCMAKE_BUILD_TYPE=Release
 ```
 
-tx12:
+# Running Linux Companion and Simulator
 
-```
-mkdir build-tx12
-cd build-tx12
-cmake -LH ../ > cmake-options.txt
-cmake -DPCB=X7 -DPCBREV=TX12 CMAKE_BUILD_TYPE:STRING=Release ../
-make -j`nproc` firmware
-```
+## Running Companion
 
-tx16s:
-
+- make sure GWSL is running  
+- open a PowerShell  
+- in case you don't know your IP address enter 'ipconfig' to find out  
+- cd to your build folder   
+- remember to replace IP_OF_YOUR_WINDOWS_MACHINE with your IP address and enter:
 ```
-mkdir build-tx16
-cd build-tx16
-cmake -LH ../ > cmake-options.txt
-cmake -DPCB=X10 -DPCBREV=TX16S CMAKE_BUILD_TYPE:STRING=Release ../
-make -j`nproc` firmware
-```
-
-Building & running simulator (simulator is keyboard-controlled!):
-```
-make -j`nproc` simu
+docker run --name="ETXDocker" -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev bash
 export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
-./simu
+cd src
+./native/companion28
 ```
-NOTE: GWSL should be installed and running on Windows host computer
 
-Building & running companion:
+## Running Simulator
+
+- make sure GWSL is running  
+- open a PowerShell  
+- in case you don't know your IP address enter `ipconfig` to find out  
+- `cd` to your build folder   
+- remember to replace IP_OF_YOUR_WINDOWS_MACHINE with your IP address and enter:
 ```
-make -j`nproc` native
+docker run --name="ETXDocker" -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev bash
 export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
-./native/companionXX
+cd src
+./native/simulator28
 ```
-NOTE: GWSL should be installed and running on Windows host computer, XX to be replaced with version, as indicated after build
+
+# Needful things
+
+- Should you get a message like ```container name "/ETXDocker" is already in use``` open a PowerShell and enter ```docker stop ETXDocker```
+- If you need to update the docker image open a PowerShell and enter: ``` docker rmi ghcr.io/edgetx/edgetx-dev```. The latest image will then be downloaded at next docker run
+- before running the simulator you need to run companion and create a radio profile
+- companion and simulator won't have audio. If you need audio you might find [PulseAudio on WSL2](https://www.linuxuprising.com/2021/03/how-to-get-sound-pulseaudio-to-work-on.html) useful
 
 # References
 
-https://github.com/EdgeTX/build-edgetx
+see [EdgeTX Build Wiki](https://github.com/EdgeTX/build-edgetx)
