@@ -27,7 +27,7 @@ The latest code for PL18 / Paladin EV can be currently found in `VirtualFS` bran
 
 ## Backing up Flysky Bootloader
 
-This step is crucial, if you ever wish to return/restore back to Flysky firmware on your PL18 or Paladin EV.
+**This step is crucial, if you ever wish to return/restore back to Flysky firmware on your PL18 or Paladin EV.**
 
 * Make sure PL18 is powered down. Take a microUSB cable. Attach it on the PL18 side only for now. Put the radio flat on the table. Next, press and hold the upper hidden button down while you attach the other end of the USB cable into the computer with STM32CubeProgrammer installed. This connects PL18 in DFU mode.
 * You should have heard the typical sound from your computer, when you attach an USB device. Start STM32CubeProgrammer.
