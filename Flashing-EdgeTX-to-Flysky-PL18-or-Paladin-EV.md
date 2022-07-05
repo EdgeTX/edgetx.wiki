@@ -94,10 +94,6 @@ If your radio is already connected successfully in DFU mode to STM32CubeProgramm
 
 * The flash erase can take some minutes to complete. Reboot. 
 
-* Enter EdgeTX bootloader again and attach USB cable again. This time a drive should pop up on your computer. This is the 8 MB SPI flash. Fill it as you would normally fill EdgeTX SD card (use std. color screen SD card content, e.g. horus). Remember that you only have 8 MB, and by default you will have no audio output (without the mod), thus you can skip filling SOUNDS.
-
-* Below you can copy the 480x320 pixel default background image and replace it with existing file in `THEMES/EdgeTX/background.png`
-
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/background.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/background.png"></a>
+* Enter EdgeTX bootloader again and attach USB cable again. This time a drive should pop up on your computer. This is the 8 MB SPI flash. Fill it as you would normally fill EdgeTX SD card (use presently the [c480x320 branch](https://github.com/EdgeTX/edgetx-sdcard/tree/c480x320) of the SD card repository). Remember that you only have 8 MB, and by default you will have no audio output (without the mod), thus you can skip filling SOUNDS.
 
 * Reboot the radio. You should be greeted with EdgeTX. Run the analogs calibration - be sure to calibrate the sticks, pots and side sliders.
