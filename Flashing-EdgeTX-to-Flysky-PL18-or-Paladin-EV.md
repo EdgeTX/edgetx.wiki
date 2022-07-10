@@ -94,6 +94,6 @@ If your radio is already connected successfully in DFU mode to STM32CubeProgramm
 
 * The flash erase can take some minutes to complete. Reboot. 
 
-* Enter EdgeTX bootloader again and attach USB cable again. This time a drive should pop up on your computer. This is the 8 MB SPI flash. Fill it as you would normally fill EdgeTX SD card (use presently the [c480x320 branch](https://github.com/EdgeTX/edgetx-sdcard/tree/c480x320) of the SD card repository). Remember that you only have 8 MB, and by default you will have no audio output (without the mod), thus you can skip filling SOUNDS.
+* Enter EdgeTX bootloader again and attach USB cable again. This time a drive should pop up on your computer. This is the 8 MB SPI flash. Fill it as you would normally fill EdgeTX SD card (use the [c480x320.zip](https://github.com/EdgeTX/edgetx-sdcard) of the SD card repository). Remember that you only have 8 MB, and by default you will have no audio output (without the mod), thus you can skip filling SOUNDS.
 
 * Reboot the radio. You should be greeted with EdgeTX. Run the analogs calibration - be sure to calibrate the sticks, pots and side sliders.
