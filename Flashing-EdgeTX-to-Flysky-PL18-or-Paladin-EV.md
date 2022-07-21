@@ -14,7 +14,7 @@ Please keep in mind that at present day, EdgeTX support for Flysky PL18 or Palad
 
 Due to PL18 and Paladin EV radio hardware differences when compared to other EdgeTX supported radios, full EdgeTX experience, as known from other supported color screen radios, will not be possible with PL18 and Paladin EV, at least not without some hardware modifications. Factory PL18 and Paladin EV do not have real-time-clock, arbitrary sound output and expandable storage, latter due to lack of microSD card slot. PL18 and Paladin EV come with internal 8 MB SPI flash chip, where from factory, part of Flysky PL18 or Paladin EV firmware is stored. EdgeTX uses this memory chip as a microSD card substitute. Due to limited size of 8 MB, full EdgeTX SD card contents does not although fit into the internal memory. As arbitrary sound output is not possible anyhow, you can skip copying the chunky \SOUNDS SD card subfolder.
 
-If you ever want to restore Flysky original firmware to your PL18 or Paladin EV at a later date, it is crucial that you follow successfully the Backing up Flysky Bootloader section. As only, if the radio is restored with Flysky bootloader, you can use Flysky Assistant to full restore the SPI flash contents via Flysky online servers.
+If you ever want to restore Flysky original firmware to your PL18 or Paladin EV at a later date, it is crucial that you follow successfully the _Backing up Flysky Bootloader_ section. As only, if the radio is restored with Flysky bootloader, you can use Flysky Assistant to full restore the SPI flash contents via Flysky online servers.
 
 ## Preparatory steps
 
