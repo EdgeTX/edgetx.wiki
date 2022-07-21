@@ -34,7 +34,7 @@ The latest code for PL18 / Paladin EV can be currently found in `VirtualFS` bran
 * Open with your browser: [https://gitpod.io/#https://github.com/edgetx/edgetx/tree/VirtualFS](https://gitpod.io/#https://github.com/edgetx/edgetx/tree/VirtualFS)
 * Run in GitPod terminal: `cmake -Wno-dev -DPCB=PL18 -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../` Feel free to add custom build parameters, e.g. `-DHELI=NO` to disable the heli tab, if you so like.
 * `make arm-none-eabi-configure`
-* ```make -C arm-none-eabi -j`nproc` firmware``` wait for the firmware to build - it takes extra long until the prompt is returned.
+* ```make -C arm-none-eabi -j`nproc` firmware``` wait for the firmware to build.
 * Download the `\build\arm-none-eabi\firmware.bin` to your computer and rename it, e.g. to `ETX_VFS_PL18.bin`
 
 ## Backing up Flysky Bootloader
