@@ -18,7 +18,7 @@ If you ever want to restore the original Flysky firmware to your PL18 or Paladin
 
 ## Preparatory steps
 
-* Remove the FRM301 RF-module. This module likely will never run with Open-Source software due to proprietary API that Flysky desires to keep confidential. You can use [Flysky FJR2 JR-micro bay adapter](https://www.flysky-cn.com/b1700-specifications) to attach arbitrary JR micro bay RF-modules to the PL18 or Paladin EV instead.
+* Remove the FRM301 RF-module for now. This module likely will never get official support due to proprietary API that Flysky desires to keep confidential. You can use [Flysky FJR2 JR-micro bay adapter](https://www.flysky-cn.com/b1700-specifications) to attach arbitrary JR micro bay RF-modules to the PL18 or Paladin EV instead. Alternatively, consider ExpressLRS firmware for the FRM301 (see [ExpressLRS pull-request #1811](https://github.com/ExpressLRS/ExpressLRS/pull/1811)).
 * Fully charge the battery of your PL18 or Paladin EV before starting with backup or flashing steps below.
 * Download and install the latest STM32CubeProgrammer, see for instructions: [https://github.com/EdgeTX/edgetx/wiki/Unbrick-your-radio](https://github.com/EdgeTX/edgetx/wiki/Unbrick-your-radio) (you need to make an account at ST to be able to download it).
 * Peel off the left rubber handle on your PL18 or Paladin EV. That should reveal two hidden buttons. The top button is the Device-Firmware-Upgrade (DFU) button, the bottom button is the ultimate master power-off button and will be required to be pressed to exit the DFU mode.
