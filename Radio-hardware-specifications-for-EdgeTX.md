@@ -1,11 +1,11 @@
 (page under construction)
 
 - [Color screen radios](#color-screen-radios)
-  * [Mandatory hardware features (color):](#mandatory-hardware-features--color--)
-  * [Optional (color):](#optional--color--)
+  * [Mandatory hardware features (color):](#mandatory-hardware-features-color)
+  * [Optional (color):](#optional-color)
 - [Black-and-white radios](#black-and-white-radios)
-  * [Mandatory hardware features (B/W):](#mandatory-hardware-features--b-w--)
-  * [Optional (B/W):](#optional--b-w--)
+  * [Mandatory hardware features (B/W):](#mandatory-hardware-features-bw)
+  * [Optional (B/W):](#optional-bw)
 
 # Color screen radios
 
