@@ -18,10 +18,10 @@ After some waiting (it can take a minute or so to load), you should be greeted w
 The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Gitpod window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
 
 ```
-cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DHELI=NO -DCMAKE_BUILD_TYPE=Release ../
+cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DCMAKE_BUILD_TYPE=Release ../
 ```
 
-we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US), opted to save memory and build without helicopter mixes (HELI=NO) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
+we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
 (If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
 
 Starting with 2.8, incl. the main development branch, an additional step is required. Issue:
