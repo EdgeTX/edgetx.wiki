@@ -10,7 +10,6 @@
 \- [[Ubuntu in a WSL2 under Win10|Setting up Ubuntu 20.04 in a Windows Subsystem for Linux]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
-\- [[In Circuit Debugging radio firmware|In-Circuit-Debugging-with-Qt-Creator]]  
 
 [[Compilation options|Compilation-options]]
 
