@@ -29,9 +29,9 @@ If you ever want to restore the original Flysky firmware to your PL18 or Paladin
 
 Presently, no pre-compiled firmware binaries are yet available for PL18 / Paladin EV and you need to build your own firmware. Thanks to EdgeTX GitPod support, this is relatively easy though. For more about building EdgeTX firmware with GitPod, see: [https://github.com/EdgeTX/edgetx/wiki/Building-radio-firmware-in-a-webbrowser-with-Gitpod](https://github.com/EdgeTX/edgetx/wiki/Building-radio-firmware-in-a-webbrowser-with-Gitpod)
 
-The latest code for PL18 / Paladin EV can be presently found in the `VirtualFS` branch.
+The latest code for PL18 / Paladin EV can be presently found in the `fs_pl18` branch.
 
-* Open with your browser: [https://gitpod.io/#https://github.com/edgetx/edgetx/tree/VirtualFS](https://gitpod.io/#https://github.com/edgetx/edgetx/tree/VirtualFS)
+* Open with your browser: [https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18](https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18)
 * Run in GitPod terminal: `cmake -Wno-dev -DPCB=PL18 -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../` Feel free to add custom build parameters, such as `-DHELI=NO` to disable the heli tab, if you so like.
 * `make arm-none-eabi-configure`
 * ```make -C arm-none-eabi -j`nproc` firmware``` and wait for the firmware to build.
