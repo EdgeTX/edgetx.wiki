@@ -59,7 +59,15 @@ If you do not want to include the debug symbols, use `-DCMAKE_BUILD_TYPE=Release
 
 To build for other radios, you just need to select another build target by specifying appropriate values for `PCB` and `PCBREV` for your radio. If you are are wanting to build for multiple different targets, it is best to use a different build folder for each. Otherwise, delete the `CMakeCache.txt` file from the build directory before before running `cmake` to configure a different transmitter build, otherwise cached configuration values from your previous build target will cause weird compile results. As a tip, which values to use, have a look at a Python script according to your radio manufacturer in a file named `build-<radio-manufacturer>.py` under [https://github.com/EdgeTX/edgetx/tree/main/tools](https://github.com/EdgeTX/edgetx/tree/main/tools)
 
-The CMake generates the _makefile_ that is required in the next step to build the firmware. For this, issue:
+Starting with 2.8, an additional step is required. Issue:
+```
+make configure
+```
+Alternatively, you can issue `make arm-none-eabi-configure` if you only want to build radio firmware or `make native-configure` if you only want to build targets meant to be run on computer (running `make configure` activates both architecture targets).
+
+Only a few seconds later, you should be greeted with "-- Generating done" message.
+
+The configure process generates the _makefile_ that is required in the next step to build the firmware. For this, issue:
 ```
 make -j`nproc` firmware
 ```
@@ -85,7 +93,7 @@ To build Companion binary, issue in the same terminal as opened previously:
 ```
 make -j`nproc` companion28
 ```
-To launch Companion, issue: `./companion28`
+To launch Companion, change into `native` directory and issue: `./companion28`
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
@@ -98,6 +106,6 @@ Before you run the simulator, copy the SD card content according to your radio t
 
 Also, you should create a radio profile first with `./companion28`, before you can successfully run the full simulator.
 
-To launch the simulator, issue: `./simulator28`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
+To launch the simulator, change into `native` directory and issue: `./simulator28`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" width="500"></a>
