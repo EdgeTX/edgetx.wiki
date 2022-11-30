@@ -68,6 +68,7 @@ If successful, you should find a firmware binary _firmware.bin_ in the current f
 
 It's a good idea to rename the binary, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the build folder, e.g.:
 ```
+cd arm-none-eabi
 mv firmware.bin edgetx_main_tx16s_lua-ppmus-mode2_debug.bin
 ```
 
