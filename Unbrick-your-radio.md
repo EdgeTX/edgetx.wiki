@@ -1,5 +1,9 @@
 In case you ever need to recover from a bodged flashing, the following steps will lead you back to working radio by cleanly re-flashing the bootloader and the firmware in one go.
 
+John at RCVideoReviews has created a nice video, visually explaining the steps of this Wiki-page:
+
+[![Video of the steps explained on this page](https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/flashing/rcvr_yt_unbrick.jpg)](https://www.youtube.com/watch?v=H9_sxXY_K-8 "RCVR: How-to UNBRICK Radiomaster TX16s ZORRO TX12 BOXER")
+
 1. Download and install a copy of STM32CubeProgrammer, the official flashing tool by ST, the manufacturer of the microcontrollers in EdgeTX radios. Get it here:
 [https://www.st.com/en/development-tools/stm32cubeprog.html](https://www.st.com/en/development-tools/stm32cubeprog.html)
 
