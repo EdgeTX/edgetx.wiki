@@ -9,5 +9,5 @@
 * [[Setting up build environment and building EdgeTX under Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]
 
 **Debugging EdgeTX**
-* [[Using Qt Creator IDE to build and debug EdgeTX|Building and debugging with Qt Creator]]  
-* [[In-Circuit-Debugging EdgeTX running on radio with Qt Creator|In-Circuit-Debugging-with-Qt-Creator]]
+* [[Using Qt Creator IDE to build and debug EdgeTX|Building and debugging with Qt Creator]]  (deprecated)
+* [[In-Circuit-Debugging EdgeTX running on radio with Qt Creator|In-Circuit-Debugging-with-Qt-Creator]] (deprecated)
