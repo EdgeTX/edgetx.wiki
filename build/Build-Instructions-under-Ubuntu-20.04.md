@@ -98,7 +98,7 @@ To launch Companion, change into `native` directory and issue: `./companion<ver>
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
-make -j`nproc` libsimulator && make -j`nproc` simulator<ber>
+make -j`nproc` libsimulator && make -j`nproc` simulator<ver>
 ```
 
 In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
