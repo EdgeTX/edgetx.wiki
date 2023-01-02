@@ -91,14 +91,14 @@ You can use [OpenTX Companion](https://www.open-tx.org/downloads.html) or [STM32
 
 To build Companion binary, issue in the same terminal as opened previously:
 ```
-make -j`nproc` companion<ver>
+make -j`nproc` companion
 ```
-where `<ver>` is EdgeTX version string in format of two digits. For example, for EdgeTX 2.8 use 28, thus `companion28`, for 2.9 `companion29` and so on.
 To launch Companion, change into `native` directory and issue: `./companion<ver>`
+where `<ver>` is EdgeTX version string in format of two digits. For example, for EdgeTX 2.8 use 28, thus `companion28`, for 2.9 `companion29` and so on.
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
-make -j`nproc` libsimulator && make -j`nproc` simulator<ver>
+make -j`nproc` libsimulator && make -j`nproc` simulator
 ```
 
 In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
