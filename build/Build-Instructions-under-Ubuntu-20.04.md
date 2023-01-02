@@ -91,21 +91,22 @@ You can use [OpenTX Companion](https://www.open-tx.org/downloads.html) or [STM32
 
 To build Companion binary, issue in the same terminal as opened previously:
 ```
-make -j`nproc` companion28
+make -j`nproc` companion<ver>
 ```
-To launch Companion, change into `native` directory and issue: `./companion28`
+where <ver> is EdgeTX version string in format of two digits. For example, for EdgeTX 2.8 use 28, thus `companion28`, for 2.9 `companion29` and so on.
+To launch Companion, change into `native` directory and issue: `./companion<ver>`
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
-make -j`nproc` libsimulator && make -j`nproc` simulator28
+make -j`nproc` libsimulator && make -j`nproc` simulator<ber>
 ```
 
 In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
 
 Before you run the simulator, copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `~/edgetx/simu_sdcard/horus`
 
-Also, you should create a radio profile first with `./companion28`, before you can successfully run the full simulator.
+Also, you should create a radio profile first with `./companion<ver>`, before you can successfully run the full simulator.
 
-To launch the simulator, change into `native` directory and issue: `./simulator28`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
+To launch the simulator, change into `native` directory and issue: `./simulator<ver>`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" width="500"></a>
