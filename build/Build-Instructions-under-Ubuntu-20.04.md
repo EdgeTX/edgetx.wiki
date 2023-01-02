@@ -93,7 +93,7 @@ To build Companion binary, issue in the same terminal as opened previously:
 ```
 make -j`nproc` companion<ver>
 ```
-where <ver> is EdgeTX version string in format of two digits. For example, for EdgeTX 2.8 use 28, thus `companion28`, for 2.9 `companion29` and so on.
+where `<ver>` is EdgeTX version string in format of two digits. For example, for EdgeTX 2.8 use 28, thus `companion28`, for 2.9 `companion29` and so on.
 To launch Companion, change into `native` directory and issue: `./companion<ver>`
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
