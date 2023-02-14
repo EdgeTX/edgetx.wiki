@@ -116,5 +116,5 @@ const char* getAnalogLabel(uint8_t type, uint8_t idx);
 # Custom labels
 void analogSetCustomLabel(uint8_t type, uint8_t idx, const char* str, size_t len);
 const char* analogGetCustomLabel(uint8_t type, uint8_t idx);
-bool analogHasCustomName(uint8_t type, uint8_t idx);
+bool analogHasCustomLabel(uint8_t type, uint8_t idx);
 ```
