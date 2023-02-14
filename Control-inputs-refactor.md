@@ -111,7 +111,7 @@ UI labels are retrieved using the following functions:
 
 ```
 # Retrievs the name of the input (custom or canonical)
-const char* getAnalogName(uint8_t type, uint8_t idx);
+const char* getAnalogLabel(uint8_t type, uint8_t idx);
 
 # Custom labels
 void analogSetCustomLabel(uint8_t type, uint8_t idx, const char* str, size_t len);
