@@ -25,5 +25,9 @@ DMA mappings of radios:
 Interrupt usage of radios:  
 \- [[RadioMaster TX16S|IRQ-usage-of-TX16S]]  
 
+Implementation notes:  
+\- [[YAML Parser/Generator|YAML-Parser-Generator]]  
+\- [[Mixer synchronisation|Mixer-synchronisation]]  
+
 Deprecated:  
 \- [[Windows 10 (Visual C++)|Build-Instructions-under-Windows-10-(Visual-C++)]]  
