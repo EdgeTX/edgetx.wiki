@@ -59,7 +59,7 @@ The latest code for PL18 / Paladin EV can be presently found in the `fs_pl18` br
 
 <img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/stm32cb_saveas.png">
 
-* Give it a name, such as `PL18_factory.bin` and save it somewhere safe. This file is your ticket back to Flysky firmware on your radio, if you ever wish to restore your operating system. Check that the file is at least 1 MByte in size, if not - something went wrong and do NOT continue until you are able to sort it out.
+* Give it a name, such as `PL18_factory.bin` and save it somewhere safe. This file is your ticket back to Flysky firmware on your radio, if you ever wish to restore your operating system. Check that the file is 2 MByte in size, if not - something went wrong and do NOT continue until you are able to sort it out.
 * If you plan to continue flashing the EdgeTX bootloader and firmware next, skip all the following steps of this section, otherwise be sure to continue - as your radio will drain the battery otherwise.
 * Click the green `Disconnect` button on top right of STM32CubeProgrammer.
 * Eject the radio from your operating system, similarly as you would safely disconnect an USB stick.
