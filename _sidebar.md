@@ -15,7 +15,7 @@
 
 Modifications:  
 \- [[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]  
-
+\- [[Flysky FRM303 Mod for TX16S|Flysky-FRM303-Mod-for-TX16S]]
 [[How to unbrick your radio with STM32CubeProgrammer|Unbrick-your-radio]]  
 
 DMA mappings of radios:  
