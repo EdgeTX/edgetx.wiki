@@ -81,3 +81,41 @@ EdgeTX includes extended channel support for X10 family radios (this includes T1
 ### Jumper T16 and T18
 
 The T16/T18 gimbals use 3V for A/D conversion, and it should work as per the specifications of the gimbal.
+
+### Boxer
+
+The boxer mod support starts from EdgeTX 2.9.0.
+
+The connector is similar to the TX16S mod, just need to swap the TX and RX.
+
+![216673578-544e01b7-e3a8-4b9b-8c19-c3edea2b932c](https://user-images.githubusercontent.com/18414861/230499231-cde2ce32-3261-4ddf-93a6-fb3fb3677dab.png)
+
+Installation of Flysky digital hall gimbals into RadioMaster Boxer, using the [Hawk-RC Adapter ring set](http://www.hawk-creation.com/index.php?route=product/product&product_id=6862):
+
+Step 1: mounting the bottom rings using stock RadioMaster analog gimbal screws:
+
+![218251013-cab53a3a-a27a-4347-9a67-1407f7646909](https://user-images.githubusercontent.com/18414861/230499591-e302443d-123b-421a-9956-0f36dd801e11.png)
+
+Step 2: mounting top rings using 2x2 M2x6 screws:
+
+![218251059-7a00ca66-dfb9-495c-968f-661e11544faf](https://user-images.githubusercontent.com/18414861/230499266-66babb11-3b87-435a-9bc6-482c61cc799e.png)
+
+Step 3: mounting Flysky digital hall gimbals HZCZ03-ADJ (here HCZC03 from an EL18) with 2x2 M2x6 and 2x2 M2x14 screws to the adapter rings and attaching the gimbal connection cable:
+
+![Uploading 218251138-e698dd56-5664-4ffa-ba04-6ee223be3382.png…]()
+
+
+Do note that the RX and TX lines of the gimbal connection cable need to be swapped for Boxer, when compared with T16/TX16S/T18 cable, that comes with Hawk-RC adapter rings.
+
+Here a close-up of the correct cable for Boxer - note especially the white (Gimbal RX) and yellow (Gimbal TX) data lines:
+
+
+
+Further, please do note that on Boxer, the UART4 serial connection for digital gimbals is on the right gimbal header (when radio is looked from the back, then left side, as in the above picture), whereas on T16/TX16S/T18 the digital gimbals need to be connected to the left gimbal header.
+
+End-result:
+
+
+
+
+
