@@ -4,7 +4,7 @@ The modification is quite simple, similar to Access MOD but no need the inverter
 
 Just need to reconnect the AUX1 output to PPM and Heartbeat pin directly.  The following image shows how this can be done, I used connection plugs so that I can easily convert back to original circuit.
 
-Please note that this mod will only affect the functionality of the external module, the internal module will not be affected.  This mod can let you use the internal 4 in 1 and external FRM303 together.  After the mod, the ELRS external module should still works as well, as the ELRS ext module will only use the S.Port pin, but other modules that make use of the PPM pin may not works after this mod.
+Please note that this mod will only affect the functionality of the external module, the internal module is not affected, so that one can use the internal 4 in 1 and external FRM303 together.  After the mod, the ELRS external module should still works as well, as the ELRS ext module will only use the S.Port pin, but other modules that make use of the PPM pin may not work anymore after this mod.
 
 ![WeChat Image_20230406165533](https://user-images.githubusercontent.com/18414861/230327856-c516c5e4-8fd8-41b4-b466-74912a5bfe6d.jpg)
 
