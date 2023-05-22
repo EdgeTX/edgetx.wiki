@@ -15,7 +15,7 @@
 
 Modifications:  
 \- [[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]  
-\- [[Flysky FRM303 Mod for TX16S|Flysky-FRM303-Mod-for-TX16S]]
+\- [[Flysky FRM303 Mod for TX16S|Flysky-FRM303-Mod-for-TX16S]]\
 \- [[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
 
 
