@@ -8,7 +8,9 @@ Please note that this mod will only affect the functionality of the external mod
 
 ![WeChat Image_20230406165533](https://user-images.githubusercontent.com/18414861/230327856-c516c5e4-8fd8-41b4-b466-74912a5bfe6d.jpg)
 
-For settings, you need to setup AUX1 for External Module and then select Flysky in model settings, then everything done.  Enjoy.
+For FRM303 setup, you need to first select the 1.5M opensource protocol, please refer to FRM303 manual for the procedures.
+
+For radio settings, you need to setup AUX1 for External Module and then select Flysky in model settings, then everything done.  Enjoy.
 
 ![IMG 007](https://user-images.githubusercontent.com/18414861/230498165-be66dcf3-adb1-4e14-a2a6-28d3630c5181.png)
 
