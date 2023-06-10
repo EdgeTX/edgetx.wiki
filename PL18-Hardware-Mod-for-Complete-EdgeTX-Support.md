@@ -8,4 +8,31 @@ So, we provides a way to do some simple modifications to overcome all these prob
 
 ### Step 1: Install RTC battery and upgrade the flash chip
 
-First you need to disassemble the radio and take out the MCU main PCB, the PCB is located right under the LCD display.  The 
+First you need to disassemble the radio and take out the MCU main PCB, the PCB is located right under the LCD display, as shown in the following photo:
+
+![PL18 MCU PCB](https://github.com/EdgeTX/edgetx/assets/18414861/61dfcc52-7f3c-4c79-8f01-d59529d38598)
+
+The RED CIRCLE is the location of the RTC battery, the part that need to be soldered in this location is MS-621, it is a rechargeable battery, which need some time for it to charge up after installation before the RTC works properly.
+
+The BLUE SQUARE is the location of the NOR flash, the original one is W25Q64JV (8MB in size) not enough for all required files in SD card.  With same form factor and pin outs, there is a part available MX25L25645G (32MB in size), just simply de-soldered the old flash and replace with the new one.
+
+### Step 2: Mod for DAC sound output
+
+You need to work on the PCB that mount in the lower part of the radio, first you need to disconnect the output of the sound chip to the audio amplifier by de-soldering the capacitor marked with a RED CIRCLE in the following photo:
+
+![Capacitor from audio chip to audio amplifier](https://github.com/EdgeTX/edgetx/assets/18414861/36de6855-ff27-41fc-ba94-75742f4fbf2a)
+
+Then you need to connector a wire from the DAC output to the sound amplifier input via a capacitor as shown in the following photo:
+
+![DAC connection to audio amplifier](https://github.com/EdgeTX/edgetx/assets/18414861/5defa6ad-ba4d-4da8-9fe7-61e7c69ca7aa)
+
+### Step 3: Flash EdgeTX
+
+The latest development branch of PL18 can be found in the following link:
+https://github.com/EdgeTX/edgetx/tree/fs_pl18-rebase-main
+
+
+
+
+
+
