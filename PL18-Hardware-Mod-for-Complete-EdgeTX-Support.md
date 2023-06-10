@@ -36,6 +36,8 @@ And you may following the instructions in this link to flash the EdgeTX firmware
 
 Have fun!
 
+And more to come.......... I am trying to work out an internal MPM for PL18 that make use of the UART7 connection, will update upon completed.
+
 
 
 
