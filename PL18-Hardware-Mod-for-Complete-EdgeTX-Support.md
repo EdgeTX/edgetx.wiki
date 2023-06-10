@@ -31,6 +31,11 @@ Then you need to connector a wire from the DAC output to the sound amplifier inp
 The latest development branch of PL18 can be found in the following link:
 https://github.com/EdgeTX/edgetx/tree/fs_pl18-rebase-main
 
+And you may following the instructions in this link to flash the EdgeTX firmware:
+[[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
+
+Have fun!
+
 
 
 
