@@ -1,10 +1,10 @@
-Flysky PL18 is a well design and manufactured radio, but because there are hardware limitations, EdgeTX cannot be ported to PL18 with full features supported.  The hardware limitations includes:
+With some hardware modifications, it is possible to run a full featured EdgeTX firmware on Flysky PL18 and Paladin EV radios. Natively, these radios have the following limitations with EdgeTX:
 
-1. PL18 do not have and SD card slot, although there is a NOR flash inside, but the size only have 8M bytes, essential files can be put in this flash without any problem, but still not enough space for sound files.
-2. PL18 uses a sound chip with sound files preinstalled, there is no way to be reprogrammed via the MCU.  If one need to reprogram this sound chip for EdgeTX sounds, the radio need to be disassembled and connect the wiring from a tool to the sound chip, in which it is quite complicated when the sound files need to be updated.
-3. PL18 did not comes with the RTC battery, so the RTC cannot works properly after flashing EdgeTX.
+1. PL18/PL18EV have limited internal memory that is not big enough to carry a full SD card content. PL18/PL18EV do not have an option to expand the internal memory with a microSD card. Internally, these radios carry a 8 MByte sized NOR flash chip, which is sufficient for EdgeTX configuration files, but not for a full EdgeTX experience. For example, the std. English sound pack w/o explicit script sounds, needs already ca. 26 MBytes.
+2. PL18/PL18EV cannot output arbitrary sounds. Instead they use a dedicated sound chip with factory pre-programmed sounds. And it is also not easily possible to reprogram this chip, e.g. using a software only solution.
+3. PL18/PL18EV cannot keep by default date and time. PL18 and PL18EV internal printed circuit boards are prepared for real-time-clock battery, but the required battery is not populated by default. For this reason, RTC functionality will not work properly with EdgeTX out of the box.
 
-So, we provides a way to do some simple modifications to overcome all these problems, thanks for Risto who contribute to this mod.
+Below you can find step-by-step tips of how to modify your PL18/PL18EV to overcome the above mentioned problems. Be aware, that warranty will be most certainly lost.
 
 ### Step 1: Install RTC battery and upgrade the flash chip
 
