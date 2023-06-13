@@ -5,6 +5,7 @@ This page lists the recommended steps to install EdgeTX onto Flysky PL18 or Pala
 - [Backing up Flysky Bootloader](#backing-up-flysky-bootloader)
 - [Flashing EdgeTX bootloader and firmware](#flashing-edgetx-bootloader-and-firmware)
 - [Preparing internal SPI flash](#preparing-internal-spi-flash)
+- [External RF module support](#external-rf-module-support)
 
 ***
 
@@ -97,3 +98,13 @@ If your radio is already connected successfully in DFU mode to STM32CubeProgramm
 * Enter EdgeTX bootloader again and attach USB cable again. This time a drive should pop up on your computer. This is the 8 MB SPI flash re-purposed as a mini-storage. The first time you attach the radio to your computer, you might be prompted to format it - accept and format the SPI flash with FAT filesystem. As soon as the FAT file system has been successfully created on the SPI flash, you can start filling it, as you would normally fill EdgeTX content onto a SD card (use the [c480x320.zip](https://github.com/EdgeTX/edgetx-sdcard/releases) of the SD card repository). Remember that you only have 8 MB available, and by default you will have no audio output (without the mod), thus best you skip filling the SOUNDS.
 
 * Reboot the radio. You should be greeted with EdgeTX. Run the analogs calibration - be sure to calibrate the sticks, but also the pots and side sliders. PL18 and Paladin EV are touch-screen radios - for navigation around the user interface, please use the touch screen.
+
+# External RF module support
+The [lastest PL18 branch](https://github.com/EdgeTX/edgetx/tree/fs_pl18-rebase-main) supports the following external modules:
+
+1. DIY-MPM module in FRM301 form factor. More information about this opensourced module, can be found under: https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/tree/master/STM32%20PCB/Flysky%20PL18
+2. Flysky FRM303
+3. External MPM in micro-JR bay form factor using Flysky FJR2 adapter
+3. External Express LRS (ELRS) modules in micro-JR bay form factor using Flysky FJR2 adapter
+
+And more to come...
