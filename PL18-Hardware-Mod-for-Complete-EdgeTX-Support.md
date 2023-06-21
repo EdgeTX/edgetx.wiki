@@ -29,7 +29,10 @@ As a second step, wire up the DAC output to the sound amplifier input via a capa
 ### Step 3: Flash EdgeTX
 
 The latest development branch of PL18 can be found in the following link:
-https://github.com/EdgeTX/edgetx/tree/fs_pl18-rebase-main
+- Based on 2.9 branch:
+https://github.com/EdgeTX/edgetx/tree/fs_pl18-2.9
+- based on main branch:
+https://github.com/EdgeTX/edgetx/tree/fs_pl18-main
 
 The following link provides instructions to flash EdgeTX to PL18/PL18EV:
 [[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
