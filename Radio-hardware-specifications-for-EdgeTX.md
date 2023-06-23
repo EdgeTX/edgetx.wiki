@@ -30,7 +30,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="https://c.a.segger.com/fileadmin/images/products/J-Link/Accessory/Adapters/J-Link_9-pin_Cortex-M_Adapter.png">
 
-(mandatory are GND, SWDIO, SWCLK and VTref, SWO, TDI and nRESET are optional)
+(mandatory are GND, SWDIO, SWCLK and VTref. SWO, TDI and nRESET are optional)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or full-ETM trace header with 2x10 pin 0.05" header:
 
@@ -75,7 +75,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="https://c.a.segger.com/fileadmin/images/products/J-Link/Accessory/Adapters/J-Link_9-pin_Cortex-M_Adapter.png">
 
-(mandatory are GND, SWDIO, SWCLK and VTref, SWO, TDI and nRESET are optional)
+(mandatory are GND, SWDIO, SWCLK and VTref. SWO, TDI and nRESET are optional)
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or full-ETM trace header with 2x10 pin 0.05" header:
 
