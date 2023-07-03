@@ -57,7 +57,7 @@ brew install sdl fox cmake
 
 - Install Python dependencies:
 ```
-pip3 install Pillow clang lz4
+pip3 install Pillow clang lz4 jinja2
 ```
 
 - If you face issues from pip3 command, try to fix your CommandLineTools installation
