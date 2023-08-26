@@ -110,6 +110,22 @@ Further, please do note that on Boxer, the UART4 serial connection for digital g
 End-result:
 ![218251232-83de7b71-a490-4ff1-960b-eb3ebdd20063](https://user-images.githubusercontent.com/21011587/218251232-83de7b71-a490-4ff1-960b-eb3ebdd20063.png)
 
+### Jumper T20
+To mod Jumper T20 with Flysky gimbals, you can use the same 3D printing kit for TX16S, however you may need to cut the plastic rods in the casing, the corners of the 3D printing kit and the corners of the gimbals as well in order to fit in the T20.
+
+Step 1: Remove the filtering caps, Jumper T20 uses 100nF caps for gimbal noise filtering, this will affect the serial communication for the flysky mod, so the cap need to be removed (2 caps marked as red in the following photo):
+![Weixin Image_20230826110034](https://github.com/EdgeTX/edgetx/assets/18414861/7b91d12e-02db-40b9-ad79-b97a2a4913c6)
+
+Step 2: Cut the casing plastic rods and corners of 3d print kit and gimbal, only a little cut is necessary showing in the following photo:
+![Weixin Image_20230810225950](https://github.com/EdgeTX/edgetx/assets/18414861/da61b2be-1ac5-4091-9368-155d0b74796f)
+
+Step 3: Wiring, you need to make a wire to connect the gimbal to the main PCB using the pin outs marked in the following photo:
+![Weixin Image_20230826110045](https://github.com/EdgeTX/edgetx/assets/18414861/8f3535db-5546-4bf1-800c-739b3c3a7aa5)
+
+Step 4: Put everything back together, and done!
+![Weixin Image_20230826110301](https://github.com/EdgeTX/edgetx/assets/18414861/5f907d1c-ea46-4144-8414-c14353092305)
 
 
+
+ 
 
