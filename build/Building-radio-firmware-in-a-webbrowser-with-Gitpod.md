@@ -8,9 +8,9 @@ To start building EdgeTX firmware for your radio, open the following link with t
 
 https://gitpod.io/#https://github.com/edgetx/edgetx/tree/main
 
-In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building v2.8.4 release tag:
+In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building v2.9.0 release tag:
 
-https://gitpod.io/#https://github.com/edgetx/edgetx/tree/v2.8.4
+https://gitpod.io/#https://github.com/edgetx/edgetx/tree/v2.9.0
 
 
 After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
@@ -18,10 +18,10 @@ After some waiting (it can take a minute or so to load), you should be greeted w
 The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Gitpod window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
 
 ```
-cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DGVARS=YES -DPPM_UNIT=US -DCMAKE_BUILD_TYPE=Release ../
+cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DPPM_UNIT=US -DCMAKE_BUILD_TYPE=Release ../
 ```
 
-we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), global variables enabled (GVARS=YES), servo output unit as microseconds (PPM_UNIT=US) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
+we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), servo output unit as microseconds (PPM_UNIT=US) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
 (If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
 
 Starting with 2.8, incl. the main development branch, an additional step is required. Issue:
