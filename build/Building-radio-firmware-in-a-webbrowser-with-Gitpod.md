@@ -49,10 +49,10 @@ This time it can take a minute or so until the firmware binary is successfully b
 It's a good idea to rename the binary, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the terminal:
 ```
 cd arm-none-eabi (omit for pre-2.8 versions)
-mv firmware.bin edgetx_main_tx16s_ppmus-mode2_release.bin
+mv firmware.bin edgetx_main_tx16s_ppmus-mode2-bt_release.bin
 ```
 
-In the left explorer tree open the **build** folder. For present 2.8 branch or later, open **arm-none-eabi** folder. Right click at _edgetx_main_tx16s_ppmus-mode2_release.bin_ and select Download.
+In the left explorer tree open the **build** folder. For present 2.8 branch or later, open **arm-none-eabi** folder. Right click at _edgetx_main_tx16s_ppmus-mode2-bt_release.bin_ and select Download.
 
 Put the downloaded firmware binary into your radio SD card \FIRMWARE subfolder, and flash it to your radio either using EdgeTX bootloader, [EdgeTX Buddy](https://buddy.edgetx.org/), [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) or [[STM32CubeProgrammer|Unbrick-your-radio]].
 
