@@ -4,6 +4,7 @@
 - [Electrical wiring](#electrical-wiring)
   * [RadioMaster and Eachine TX16S](#radiomaster-and-eachine-tx16s)
   * [Jumper T16 and T18](#jumper-t16-and-t18)
+  * [Jumper T20](#jumper-t20)
 
 ***
 
