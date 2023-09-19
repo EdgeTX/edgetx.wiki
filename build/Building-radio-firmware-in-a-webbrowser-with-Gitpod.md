@@ -12,9 +12,9 @@ In case you do not wish to build from the main development branch, replace the l
 
 https://gitpod.io/#https://github.com/edgetx/edgetx/tree/v2.9.0
 
-**Update:** Due to some yet unknown issue, the link above does not work (only for v2.9.0, all other tags are OK). As a workaround for v2.9.0, use instead the direct link to latest commit hash of v2.9.0, which works fine:
+**Update:** Due to updated GitPod requirepement of the build image to be derived of their base image, use for now following alternative link for building firmware binaries:
 
-https://gitpod.io/#https://github.com/edgetx/edgetx/tree/0ff73ccafad063fcc65ea64e7dca35e7f00011a1
+https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.9-gitpod-workspace
 
 After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
 
