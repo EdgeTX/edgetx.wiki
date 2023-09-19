@@ -8,9 +8,9 @@ To start building EdgeTX firmware for your radio, open the following link with t
 
 https://gitpod.io/#https://github.com/edgetx/edgetx/tree/main
 
-In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building v2.9.0 release tag:
+In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building from 2.9 branch:
 
-https://gitpod.io/#https://github.com/edgetx/edgetx/tree/v2.9.0
+https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.9
 
 **Update:** Due to updated GitPod requirepement of the build image to be derived of their base image, use for now following alternative link for building firmware binaries:
 
