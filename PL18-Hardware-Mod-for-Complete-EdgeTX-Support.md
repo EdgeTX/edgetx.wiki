@@ -16,6 +16,8 @@ The RED CIRCLE denotes the location of the RTC battery. This can be populated wi
 
 The BLUE SQUARE denotes the NOR flash chip. The factory chip populated is of type W25Q64JV (8MB in size) and is not big enough to fit all required files of the EdgeTX SD card content. You can replace it with MX25L25645G that has the same form factor and pinout, but is 32MB in size. Thus, desolder the W25Q64JV and replace it with MX25L25645G. Be sure to orient the IC the same way when resoldering (match pin 1 location).
 
+(Updated 2023-10-07) We discovered that the chips that uses WSON8 packaging can fit for replacement as well.  However this packaging is better soldered using a hot blower instead of a soldering iron and can be an option to those who are skillful enough.  And the latest branch supports W25Q512JV (64MB) and W25Q01JV (128MB) NOR flash chips as well.
+
 ### Step 2: Mod for DAC sound output
 
 This modification reroutes the sound generation directly to the main STM32F4 microcontroller, bypassing the original factory pre-programmed audio chip. This way arbitrary sounds can be output via EdgeTX firmware. The modification is carried out on the PCB in the lower part of the radio. As a first step, disconnect the output of the sound chip to the audio amplifier by de-soldering the capacitor marked with a RED CIRCLE in the following image:
@@ -28,11 +30,11 @@ As a second step, wire up the DAC output to the sound amplifier input via a capa
 
 ### Step 3: Flash EdgeTX
 
-The latest development branch of PL18 can be found in the following link:
+(Updated 2023-10-07) The latest development branch of PL18 can be found in the following link:
 - Based on 2.9 branch:
 https://github.com/EdgeTX/edgetx/tree/fs_pl18-2.9
-- based on main branch:
-https://github.com/EdgeTX/edgetx/tree/fs_pl18-main
+- based on main branch (targeting to merge to main for 2.10 release):
+https://github.com/EdgeTX/edgetx/tree/fs_pl18-fatfs-spi-flash
 
 The following link provides instructions to flash EdgeTX to PL18/PL18EV:
 [[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
