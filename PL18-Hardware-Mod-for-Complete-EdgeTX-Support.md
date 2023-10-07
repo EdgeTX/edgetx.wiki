@@ -39,7 +39,16 @@ https://github.com/EdgeTX/edgetx/tree/fs_pl18-fatfs-spi-flash
 The following link provides instructions to flash EdgeTX to PL18/PL18EV:
 [[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
 
-Have fun!
+### Step 4: (Optional) Install an internal Multi-Protocol Module (MPM)
+
+I have opensourced the design of an internal MPM for Flysky PL18, you may visit my repository for more details:
+
+https://github.com/richardclli/DIY-PL18-InternalMPM
+
+![PL18 Internal MPM](https://github.com/richardclli/DIY-PL18-InternalMPM/blob/main/images/ModuleInstall.jpg)
+
+Have Fun!!!
+
 
 
 
