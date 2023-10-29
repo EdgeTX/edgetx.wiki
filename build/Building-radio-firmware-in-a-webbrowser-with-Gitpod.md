@@ -21,10 +21,10 @@ After some waiting (it can take a minute or so to load), you should be greeted w
 The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Gitpod window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
 
 ```
-cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DBLUETOOTH=YES -DPPM_UNIT=US -DCMAKE_BUILD_TYPE=Release ../
+cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DBLUETOOTH=YES -DCMAKE_BUILD_TYPE=Release ../
 ```
 
-we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), enable Bluetooth support (BLUETOOTH=YES), set servo output unit as microseconds (PPM_UNIT=US) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
+we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), enable Bluetooth support (BLUETOOTH=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
 (If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
 
 Next, issue:
@@ -44,10 +44,10 @@ This time it can take a minute or so until the firmware binary is successfully b
 It's a good idea to rename the binary, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the terminal:
 ```
 cd arm-none-eabi
-mv firmware.bin edgetx_main_tx16s_ppmus-mode2-bt_release.bin
+mv firmware.bin edgetx_main_tx16s_mode2_bt_release.bin
 ```
 
-In the left explorer tree open the **build** folder and then open **arm-none-eabi** folder. Right click at _edgetx_main_tx16s_ppmus-mode2-bt_release.bin_ and select Download.
+In the left explorer tree open the **build** folder and then open **arm-none-eabi** folder. Right click at _edgetx_main_tx16s_mode2_bt_release.bin_ and select Download.
 
 Put the downloaded firmware binary into your radio SD card \FIRMWARE subfolder, and flash it to your radio either using EdgeTX bootloader, [EdgeTX Buddy](https://buddy.edgetx.org/), [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) or [[STM32CubeProgrammer|Unbrick-your-radio]].
 
