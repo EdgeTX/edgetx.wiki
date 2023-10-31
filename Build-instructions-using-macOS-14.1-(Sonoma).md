@@ -27,7 +27,7 @@ brew install qt@5
 
 Once Qt has been installed properly, you should set a couple environment variables (please modify according to the real installation paths):
 ```
-export QTDIR=/opt/homebrew/opt/qt@5
+export QTDIR=$(brew --prefix)/opt/qt@5
 export QT_PLUGIN_PATH=$QTDIR/plugins
 ```
 
@@ -73,7 +73,7 @@ cd build
 cmake -DPCB=X10 -DPCBREV=TX16S \
    -DCMAKE_PREFIX_PATH=$QTDIR \
    -DGCC_ARM_PATH=/Applications/ArmGNUToolchain/13.2.Rel1/arm-none-eabi/bin/ \
-   -DPYTHON_EXECUTABLE=/opt/homebrew/bin/python3 ..
+   -DPYTHON_EXECUTABLE=$(brew --prefix)/bin/python3 ..
 ```
 
 Please note that the variables `CMAKE_PREFIX_PATH`, `GCC_ARM_PATH` and `PYTHON_EXECUTABLE` must be specified additionally to what is described in the other compilation HowTos:
