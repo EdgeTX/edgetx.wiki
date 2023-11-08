@@ -95,13 +95,13 @@ cd build
 
 cmake -DPCB=X10 -DPCBREV=TX16S \
    -DCMAKE_PREFIX_PATH=$QTDIR \
-   -DGCC_ARM_PATH=/Applications/ARM/bin/ \
-   -DPYTHON_EXECUTABLE=/usr/local/bin/python3 ..
+   -DARM_TOOLCHAIN_DIR=/Applications/ARM/bin/ \
+   -DPYTHON_EXECUTABLE=$(brew --prefix)/bin/python3 ..
 ```
 
-Please note that the variables `CMAKE_PREFIX_PATH`, `GCC_ARM_PATH` and `PYTHON_EXECUTABLE` must be specified additionally to what is described in the other compilation HowTos:
+Please note that the variables `CMAKE_PREFIX_PATH`, `ARM_TOOLCHAIN_DIR` and `PYTHON_EXECUTABLE` must be specified additionally to what is described in the other compilation HowTos:
 - `CMAKE_PREFIX_PATH`: this must point to your Qt installation path.
-- `GCC_ARM_PATH`: this must point to where ARM GCC has been installed (and MUST contain `/` at the end).
+- `ARM_TOOLCHAIN_DIR`: this must point to where ARM GCC has been installed (and MUST contain `/` at the end).
 - `PYTHON_EXECUTABLE`: this allows overriding Python installed as part of MacOS.
 
 - Then build as usual (`-j4` to use 4 CPU cores):
