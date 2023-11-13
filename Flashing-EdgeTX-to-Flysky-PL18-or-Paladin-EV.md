@@ -42,9 +42,9 @@ The latest code for PL18 / Paladin EV can be presently found in the `fs_pl18-fat
 
 **This step is crucial, if you ever wish to return/restore back to Flysky factory firmware on your PL18 or Paladin EV.**
 
-* Make sure your PL18 / Paladin EV is powered down. Take a microUSB cable. Attach it on the radio side only for now. Put the radio flat on the table. Next, press and hold the upper hidden button (DFU) down while you attach the other end of the USB cable into the computer with STM32CubeProgrammer installed. This connects PL18 / Paladin EV to your computer in DFU mode.
-* You should have heard the typical sound from your computer, when you attach an USB device. Start STM32CubeProgrammer.
-* The STM32F429BIT6 in the PL18 should have been detected on the right side of the STM32CubeProgrammer screen under USB configuration as a USB with a number, typically USB1. Open the drop-down menu next to Port to see if you see USB1 listed there and can select it. Click the green Connect button on top right.
+* Make sure your PL18 / Paladin EV is powered down. Grab and attach a microUSB cable on the radio side only for now. Put the radio flat on the table. Next, press and hold the upper hidden button (DFU) down, while you attach the other end of the USB cable into the computer, where you previously installed the STM32CubeProgrammer software. This connects your PL18 / Paladin EV to your computer in DFU mode.
+* You should have heard the typical sound from your computer, when you attach an USB device. Start STM32CubeProgrammer software.
+* The STM32F429BIT6 in the PL18/PL18EV should have been detected on the right side of the STM32CubeProgrammer screen under USB configuration as a USB with a number, typically USB1. Open the drop-down menu next to Port to see if you see USB1 listed there and can select it. Click the green `Connect` button on top right.
 
 <img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/stm32cb_connect.png">
 
