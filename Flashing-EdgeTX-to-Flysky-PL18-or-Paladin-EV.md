@@ -89,7 +89,7 @@ If your radio is already connected successfully in DFU mode to STM32CubeProgramm
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/edgetx_bootloader_pl18.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/edgetx_bootloader_pl18.jpg" width="500"></a>
 
-* If EdgeTX bootloader started successfully, select erase internal flash (second option from the top). You navigate up/down with TR8 and select Exit/Enter with TR4 (note that the picture below needs an update as it is showing wrongly TR3 for up/down!).
+* If EdgeTX bootloader started successfully, select erase internal flash (second option from the top). You navigate up/down with TR6 and select Exit/Enter with TR4 (note that the picture below needs an update as it is showing wrongly TR3 for up/down!).
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/pl18_bootloader_keys.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/pl18_bootloader_keys.jpg" width="500"></a>
 
