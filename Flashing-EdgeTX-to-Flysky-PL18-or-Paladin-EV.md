@@ -48,7 +48,7 @@ The latest code for PL18 / Paladin EV can be presently found in the `fs_pl18-fat
 
 <img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/stm32cb_connect.png">
 
-* You might be greeted with some seemingly random content, do not get alarmed - this is all perfectly fine and just showing some of the first bytes of memory that are currently saved on the microcontroller. Most importantly, the lower right corner should now list right to the field CPU: _Cortex-M4_.
+* You might be greeted with some seemingly random content, do not get alarmed - this is all perfectly fine and just showing some of the first bytes of memory that are currently saved on the microcontroller. Most importantly, check that the lower right corner now lists _Cortex-M4_ to the right of the field CPU.
 
 <img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/stm32cb_chipinfo.png">
 
