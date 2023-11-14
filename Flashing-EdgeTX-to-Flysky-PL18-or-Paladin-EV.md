@@ -32,11 +32,28 @@ Presently, no pre-compiled firmware binaries are yet available for PL18 / Paladi
 
 The latest code for PL18 / Paladin EV can be presently found in the `fs_pl18-fatfs-spi-flash` branch.
 
-* Open with your browser: [https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18-fatfs-spi-flash](https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18-fatfs-spi-flash)
-* Run in GitPod terminal either: `cmake -Wno-dev -DPCB=PL18 -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../` for PL18 or `cmake -Wno-dev -DPCB=PL18 -DPCBREV=PL18EV -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../` for Paladin EV. Feel free to add custom build parameters, if you so like.
-* `make arm-none-eabi-configure`
-* ```make -C arm-none-eabi -j`nproc` firmware``` and wait for the firmware to build.
-* Download the `\build\arm-none-eabi\firmware.bin` to your computer. Best to rename it, in order to later also be able to identify the target, e.g. to `ETX_PL18.bin` or `ETX_PL18EV.bin`
+Open with your browser: [https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18-fatfs-spi-flash](https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18-fatfs-spi-flash)
+
+Run in GitPod terminal, depending if you have PL18 or PL18EV either:
+```
+cmake -Wno-dev -DPCB=PL18 -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../
+```
+for PL18 or for Paladin EV:
+```
+cmake -Wno-dev -DPCB=PL18 -DPCBREV=PL18EV -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../
+```
+Feel free to add custom build parameters, if you so like.
+Run:
+```
+make arm-none-eabi-configure
+```
+Then run:
+```
+make -C arm-none-eabi -j`nproc` firmware
+```
+and wait for the firmware to build.
+
+Download the `\build\arm-none-eabi\firmware.bin` to your computer. Best to rename it, in order to later also be able to identify the target, e.g. to `ETX_PL18.bin` or `ETX_PL18EV.bin`
 
 ## Backing up Flysky Bootloader
 
