@@ -12,10 +12,6 @@ In case you do not wish to build from the main development branch, replace the l
 
 https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.9
 
-**Update:** Due to updated GitPod requirepement of the build image to be derived of their base image, use for now following alternative link for building firmware binaries:
-
-https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.9-gitpod-workspace
-
 After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
 
 The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Gitpod window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
