@@ -43,11 +43,12 @@ for PL18 or for Paladin EV:
 cmake -Wno-dev -DPCB=PL18 -DPCBREV=PL18EV -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../
 ```
 Feel free to add custom build parameters, if you so like.
-Run:
+
+Next run:
 ```
 make arm-none-eabi-configure
 ```
-Then run:
+Then execute:
 ```
 make -C arm-none-eabi -j`nproc` firmware
 ```
