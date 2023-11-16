@@ -126,7 +126,8 @@ Step 3: Wiring, you need to make a wire to connect the gimbal to the main PCB us
 Step 4: Put everything back together, and done!
 ![Weixin Image_20230826110301](https://github.com/EdgeTX/edgetx/assets/18414861/5f907d1c-ea46-4144-8414-c14353092305)
 
-
-
+### Frsky X9D+ 2019
+The mod for X9D+ 2019 is contributed by a user in China, he open-sourced what he did in the following link
+https://github.com/HIT-bangbang/Flysky-Hall-Sticks-Mod-for-X9D2019
  
 
