@@ -39,7 +39,12 @@ https://github.com/EdgeTX/edgetx/tree/fs_pl18-fatfs-spi-flash
 The following link provides instructions to flash EdgeTX to PL18/PL18EV:
 [[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
 
-### Step 4: (Optional) Install an internal Multi-Protocol Module (MPM)
+### Step 4: (PL18EV Only) Reroute stick ends
+Since we have used one of the stick ends buttons for DAC audio output, the original stick ends output need to be rerouted to the RX of UART7.
+![Reroute stick end buttons](https://github.com/EdgeTX/edgetx/assets/18414861/591c2c8e-9a5d-4fa4-9d14-2070635d90bf)
+
+
+### Step 5: (Optional PL18 Only) Install an internal Multi-Protocol Module (MPM)
 
 I have opensourced the design of an internal MPM for Flysky PL18, you may visit my repository for more details:
 
