@@ -30,9 +30,7 @@ As a second step, wire up the DAC output to the sound amplifier input via a capa
 
 ### Step 3: Flash EdgeTX
 
-(Updated 2023-10-07) The latest development branch of PL18 can be found in the following link:
-- Based on 2.9 branch:
-https://github.com/EdgeTX/edgetx/tree/fs_pl18-2.9
+(Updated 2023-11-16) The latest development branch of PL18 can be found in the following link:
 - based on main branch (targeting to merge to main for 2.10 release):
 https://github.com/EdgeTX/edgetx/tree/fs_pl18-fatfs-spi-flash
 
