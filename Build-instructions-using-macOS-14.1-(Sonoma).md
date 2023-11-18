@@ -47,6 +47,11 @@ Please note that this installation takes care of allowing the binaries to be run
 brew install sdl fox cmake
 ```
 
+If you plan to run the standalone simulator for debuging
+```
+brew install --cask quartz
+```
+
 - Install Python dependencies:
 ```
 pip3 install Pillow clang lz4 jinja2
