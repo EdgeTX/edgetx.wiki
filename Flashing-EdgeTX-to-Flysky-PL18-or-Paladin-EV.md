@@ -1,7 +1,6 @@
 This page lists the recommended steps to install EdgeTX onto Flysky PL18 or Paladin EV radios.
 
 - [Preparatory steps](#preparatory-steps)
-- [Building firmware for PL18 or Paladin EV](#building-firmware-for-pl18-or-paladin-ev)
 - [Backing up Flysky Bootloader](#backing-up-flysky-bootloader)
 - [Flashing EdgeTX bootloader and firmware](#flashing-edgetx-bootloader-and-firmware)
 - [Preparing internal SPI flash](#preparing-internal-spi-flash)
