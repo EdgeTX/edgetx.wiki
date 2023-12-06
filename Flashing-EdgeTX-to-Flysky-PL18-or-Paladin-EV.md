@@ -56,7 +56,7 @@ Due to PL18 and Paladin EV radio hardware differences, when compared to other Ed
 
 ## Flashing EdgeTX bootloader and firmware
 
-If your radio is already connected successfully in DFU mode to your computer, you can skip the first three steps below.
+If your radio is already connected successfully in DFU mode to your computer, you can skip the first two steps below.
 
 * Make sure your PL18 / Paladin EV is powered down, before you continue. Take a microUSB cable. Attach it on the radio side only for now. Put the radio flat on the table. Next, press and hold the upper hidden button (DFU) down while you attach the other end of the USB cable into the computer with STM32CubeProgrammer installed. This connects your radio in DFU mode to the computer.
 * You should have heard the typical sound from your computer, when you attach an USB device.
