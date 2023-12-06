@@ -13,9 +13,9 @@ This page lists the recommended steps to install EdgeTX onto Flysky PL18 or Pala
 
 Please keep in mind that at present day, EdgeTX support for Flysky PL18 and Paladin EV radios is still in development - the upcoming v2.10 is scheduled to provide the first release. Use EdgeTX on PL18 or Paladin EV for testing purposes only at the moment. A lot of EdgeTX functionality is already successfully implemented for PL18 / Paladin EV, but not all.
 
-Due to PL18 and Paladin EV radio hardware differences, when compared to other EdgeTX supported radios, full EdgeTX experience, as known from other supported color screen radios, will not be possible with PL18 and Paladin EV, at least not without some hardware modifications. Factory PL18 and Paladin EV do not have a real-time-clock, an arbitrary sound output and an expandable storage, latter due to lack of a microSD card slot. PL18 and Paladin EV come with internal 8 MB SPI flash chip, where from factory, part of Flysky PL18 or Paladin EV firmware is stored. EdgeTX uses this memory chip as a microSD card substitute. Due to limited size of 8 MB, full EdgeTX SD card contents does not although fit into the internal memory. As arbitrary sound output is not possible anyhow, you can skip copying the chunky \SOUNDS SD card subfolder.
+Due to PL18 and Paladin EV radio hardware differences, when compared to other EdgeTX supported radios, full EdgeTX experience, as known from other supported color screen radios, will not be possible with PL18 and Paladin EV, at least not without some hardware modifications. Factory PL18 and Paladin EV do not have a real-time-clock, an arbitrary sound output and an expandable storage, latter due to lack of a microSD card slot. PL18 and Paladin EV come with internal 8 MB SPI flash chip, where from factory, part of Flysky PL18 or Paladin EV firmware is stored. EdgeTX uses this memory chip as a microSD card substitute. Due to limited size of 8 MB, full EdgeTX SD card contents does not although fit into the internal memory. As arbitrary sound output is not possible anyhow, you can skip copying the chunky `\SOUNDS` SD card subfolder.
 
-If you ever want to restore the original Flysky firmware to your PL18 or Paladin EV at a later date, it is crucial that you follow successfully the _Backing up Flysky Bootloader_ section. As only, if the Flysky bootloader is restored to the radio, you can use Flysky Assistant Windows software to fully restore also the SPI flash content via Flysky online servers.
+**If you ever want to restore the original Flysky firmware to your PL18 or Paladin EV at a later date, it is crucial that you follow successfully the _Backing up Flysky Bootloader_ section.** As only, if the Flysky bootloader is restored to the radio, you can use Flysky Assistant Windows software to fully restore also the SPI flash content via Flysky online servers.
 
 ## Preparatory steps
 
@@ -25,36 +25,6 @@ If you ever want to restore the original Flysky firmware to your PL18 or Paladin
 * Peel off the left rubber handle on your PL18 or Paladin EV. That should reveal two hidden buttons. The top button is the Device-Firmware-Upgrade (DFU) button, the bottom button is the ultimate master power-off button and will be required to be pressed to exit the DFU mode.
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/pl18_hidden_buttons.jpg" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/hw/flysky-pl18/pl18_hidden_buttons.jpg" width="500"></a>
-
-## Building firmware for PL18 or Paladin EV
-
-Presently, no pre-compiled firmware binaries are yet available for PL18 / Paladin EV and you need to build your own firmware. Thanks to EdgeTX GitPod support, this is relatively easy though. For more about building EdgeTX firmware with GitPod, see: [https://github.com/EdgeTX/edgetx/wiki/Building-radio-firmware-in-a-webbrowser-with-Gitpod](https://github.com/EdgeTX/edgetx/wiki/Building-radio-firmware-in-a-webbrowser-with-Gitpod)
-
-The latest code for PL18 / Paladin EV can be presently found in the `fs_pl18-fatfs-spi-flash` branch.
-
-Open with your browser: [https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18-fatfs-spi-flash](https://gitpod.io/#https://github.com/edgetx/edgetx/tree/fs_pl18-fatfs-spi-flash)
-
-Run in GitPod terminal, depending if you have PL18 or PL18EV either:
-```
-cmake -Wno-dev -DPCB=PL18 -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../
-```
-for PL18 or for Paladin EV:
-```
-cmake -Wno-dev -DPCB=PL18 -DPCBREV=PL18EV -DDEFAULT_MODE=2 -DCMAKE_BUILD_TYPE=Release ../
-```
-Feel free to add custom build parameters, if you so like.
-
-Next run:
-```
-make arm-none-eabi-configure
-```
-Then execute:
-```
-make -C arm-none-eabi -j`nproc` firmware
-```
-and wait for the firmware to build.
-
-Download the `\build\arm-none-eabi\firmware.bin` to your computer. Best to rename it, in order to later also be able to identify the target, e.g. to `ETX_PL18.bin` or `ETX_PL18EV.bin`
 
 ## Backing up Flysky Bootloader
 
@@ -87,17 +57,13 @@ Download the `\build\arm-none-eabi\firmware.bin` to your computer. Best to renam
 
 ## Flashing EdgeTX bootloader and firmware
 
-If your radio is already connected successfully in DFU mode to STM32CubeProgrammer, you can skip the first three steps below.
+If your radio is already connected successfully in DFU mode to your computer, you can skip the first three steps below.
 
 * Make sure your PL18 / Paladin EV is powered down, before you continue. Take a microUSB cable. Attach it on the radio side only for now. Put the radio flat on the table. Next, press and hold the upper hidden button (DFU) down while you attach the other end of the USB cable into the computer with STM32CubeProgrammer installed. This connects your radio in DFU mode to the computer.
-* You should have heard the typical sound from your computer, when you attach an USB device. Start STM32CubeProgrammer.
-* The STM32F429BIT6 in the PL18 should have been detected on the right side of the STM32CubeProgrammer screen under USB configuration as a USB with a number, typically USB1. Open the drop-down menu next to Port to see if you see USB1 listed there and can select it. Click the green Connect button on top right. Most importantly, check that the lower right corner lists to the right of field CPU: _Cortex-M4_.
-* Open the left menu fully, by clicking the button with the three white horizontal bars on top left. After clicking it, the menu should open and the 3 bars become vertical bars. Click `Erasing & programming` (a green icon, with a down arrow and a flat rectangular shaped device under it).
-* Click the blue `Browse` button behind `File path` field and navigate to the previously GitPod built PL18 / Paladin EV binary. Leave `Verify programming` selected and make sure `Run after programming` is not selected.
-* Click the blue button `Start Programm...` in the middle of the STM32CubeProgrammer. First you should see some messages about erasing sectors and the green progress bar will go back and forth between left and right. This should be followed by a _Download in Progress_ notification with green progress bar at the bottom of the STM32CubeProgrammer growing from left to right. **This process takes typically ca. 2 minutes to complete.**
-* When flashing has completed, you should be greeted with `File download complete` pop-up. **Continue to wait!** Briefly thereafter you should see further pop-up: `Download verified successfully`. In case you are only seeing the latter pop-up, then it is likely that the latter is just covering the `File download complete` pop-up, that is underneath it. Click `OK` on both pop-ups to dismiss them.
-* Click the green `Disconnect` button on top right of STM32CubeProgrammer.
-* Eject the radio from your operating system, similarly as you would safely disconnect an USB stick.
+* You should have heard the typical sound from your computer, when you attach an USB device.
+* Open [EdgeTX Buddy](https://buddy.edgetx.org/) with a Chromium-based webbrowser.
+* Unfold `Filter` and check to list the pre-releases. Select `nigthly` as Firmware version and pick either `Flysky PL18` or `Flysky PL18EV` according to your radio.
+* Press `Flash over USB` and wait for the flashing to end. **This process takes typically ca. 2 minutes to complete.**
 * Disconnect the USB cable from the radio.
 * Press briefly the bottom hidden button (this resets the power circuitry inside the radio and powers it down).
 
