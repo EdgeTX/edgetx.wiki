@@ -40,9 +40,7 @@ Since we have used one of the stick ends buttons for DAC audio output, the origi
 
 ### Step 5: (Optional PL18 Only) Install an internal Multi-Protocol Module (MPM)
 
-I have opensourced the design of an internal MPM for Flysky PL18, you may visit my repository for more details:
-
-https://github.com/richardclli/DIY-PL18-InternalMPM
+There exists an open sourced design of an internal 4-in-1 Multi-Protocol-Module (MPM) for Flysky PL18, please see for more details: https://github.com/richardclli/DIY-PL18-InternalMPM
 
 ![PL18 Internal MPM](https://github.com/richardclli/DIY-PL18-InternalMPM/blob/main/images/ModuleInstall.jpg)
 
