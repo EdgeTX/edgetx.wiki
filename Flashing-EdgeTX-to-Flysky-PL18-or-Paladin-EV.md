@@ -86,7 +86,7 @@ If your radio is already connected successfully in DFU mode to your computer, yo
 
 The following external RF-modules have been successfully tested:
 
-1. External ExpressLRS (ELRS) modules in micro-JR bay form factor using the Flysky FJR2 adapter
-2. External MPM in micro-JR bay form factor using the Flysky FJR2 adapter
-3. Flysky FRM303 RF-module
+1. External [ExpressLRS](https://www.expresslrs.org/) (ELRS) modules in micro-JR bay form factor using the [Flysky FJR2 adapter](https://www.flysky-cn.com/b1700-specifications)
+2. [External MPM in micro-JR bay form factor](https://www.multi-module.org/basics/module-hardware#external-modules) using the [Flysky FJR2 adapter](https://www.flysky-cn.com/b1700-specifications)
+3. [Flysky FRM303 RF-module](https://www.flysky-cn.com/frm303description)
 4. Do-It-Yourself (DIY) 4-in-1 Multi-Protocol-Module (MPM) in FRM301 form factor. More information about this open source module can be found under: https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/tree/master/STM32%20PCB/Flysky%20PL18
