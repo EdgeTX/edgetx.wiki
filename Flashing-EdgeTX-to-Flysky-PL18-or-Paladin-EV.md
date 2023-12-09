@@ -83,11 +83,10 @@ If your radio is already connected successfully in DFU mode to your computer, yo
 * Reboot the radio. You should be greeted with EdgeTX. Run the analogs calibration - be sure to calibrate the sticks, but also the pots and side sliders. PL18 and Paladin EV are touch-screen radios - for navigation around the user interface, please use the touch screen.
 
 # External RF module support
-The [lastest PL18 branch](https://github.com/EdgeTX/edgetx/tree/fs_pl18-rebase-main) supports the following external modules:
 
-1. DIY-MPM module in FRM301 form factor. More information about this opensourced module, can be found under: https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/tree/master/STM32%20PCB/Flysky%20PL18
-2. Flysky FRM303
-3. External MPM in micro-JR bay form factor using Flysky FJR2 adapter
-3. External Express LRS (ELRS) modules in micro-JR bay form factor using Flysky FJR2 adapter
+The following external RF-modules have been successfully tested:
 
-And more to come...
+1. External ExpressLRS (ELRS) modules in micro-JR bay form factor using the Flysky FJR2 adapter
+2. External MPM in micro-JR bay form factor using the Flysky FJR2 adapter
+3. Flysky FRM303 RF-module
+4. Do-It-Yourself (DIY) 4-in-1 Multi-Protocol-Module (MPM) in FRM301 form factor. More information about this open source module can be found under: https://github.com/pascallanger/DIY-Multiprotocol-TX-Module/tree/master/STM32%20PCB/Flysky%20PL18
