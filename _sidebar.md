@@ -10,7 +10,7 @@
 \- [[Ubuntu in a WSL2 under Win10|Setting up Ubuntu 20.04 in a Windows Subsystem for Linux]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
-\- [[MacOS 14.1|Build-instructions-using-macOS-14.1-(Sonoma)]]
+\- [[MacOS 14.1|Build-instructions-using-macOS-14.1-(Sonoma)]]  
 
 [[Compilation options|Compilation-options]]
 
