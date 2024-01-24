@@ -116,8 +116,7 @@ total 392616
 ## Notes on possible error while trying to run build-companion.sh
 
 If you encounter this error:
-
-`
+```
 CPack: - Install project: EdgeTX []
 CMake Error at /opt/homebrew/Cellar/cmake/3.27.7/share/cmake/Modules/BundleUtilities.cmake:458 (message):
   otool -l failed: 1
@@ -136,7 +135,7 @@ Call Stack (most recent call first):
 
 CPack Error: Error when generating package: companion
 make: *** [package] Error 1
-`
+```
 
 It can be fixed by entering the following command at terminal:
 
