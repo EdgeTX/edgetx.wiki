@@ -112,3 +112,32 @@ total 392616
 -rwxr-xr-x  1 etx  staff  60327272 Jan  5 12:34 libedgetx-x10express-simulator.dylib
 -rwxr-xr-x  1 etx  staff  21732144 Jan  7 11:48 simulator
 ```
+
+## Notes on possible error while trying to run build-companion.sh
+
+If you encounter this error:
+
+`
+CPack: - Install project: EdgeTX []
+CMake Error at /opt/homebrew/Cellar/cmake/3.27.7/share/cmake/Modules/BundleUtilities.cmake:458 (message):
+  otool -l failed: 1
+
+  error:
+  /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/otool-classic:
+  can't open file: @rpath/libsharpyuv.0.dylib (No such file or directory)
+
+Call Stack (most recent call first):
+  /opt/homebrew/Cellar/cmake/3.27.7/share/cmake/Modules/BundleUtilities.cmake:527 (get_item_rpaths)
+  /opt/homebrew/Cellar/cmake/3.27.7/share/cmake/Modules/BundleUtilities.cmake:614 (set_bundle_key_values)
+  /opt/homebrew/Cellar/cmake/3.27.7/share/cmake/Modules/BundleUtilities.cmake:933 (get_bundle_keys)
+  /Users/jean-christophedreyfus/Documents/edgetx/build/native/companion/src/cmake_install.cmake:180 (fixup_bundle)
+  /Users/jean-christophedreyfus/Documents/edgetx/build/native/cmake_install.cmake:43 (include)
+
+
+CPack Error: Error when generating package: companion
+make: *** [package] Error 1
+`
+
+It can be fixed by entering the following command at terminal:
+
+`install_name_tool -change "@rpath/libsharpyuv.0.dylib" "$(brew --prefix)/lib/libsharpyuv.0.dylib" "$(brew --prefix)/lib/libwebp.7.dylib" && codesign --force -s - "$(brew --prefix)/lib/libwebp.7.dylib"`
