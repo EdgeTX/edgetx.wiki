@@ -1,4 +1,4 @@
-The info in this page is obsolete and does not work anymore with present EdgeTX versions.
+### **The info in this page is obsolete and does not work anymore with present EdgeTX versions.**
 
 This page discusses how to setup and use [Qt Creator](https://wiki.qt.io/QtCreatorWhitepaper) graphical integrated development environment (IDE) to explore and also debug EdgeTX source code.
 
