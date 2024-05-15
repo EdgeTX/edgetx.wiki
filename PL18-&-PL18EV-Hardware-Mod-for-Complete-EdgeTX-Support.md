@@ -6,6 +6,10 @@ With some hardware modifications, it is possible to run a full featured EdgeTX f
 
 Below you can find step-by-step tips of how to modify your PL18/PL18EV to overcome the above mentioned problems. Be aware that warranty will be most certainly lost when following the modification steps listed here.
 
+Craig at WTF RC Cars has created a nice video, visually explaining the hardware modification steps (click on the picture below to open the video):
+
+[![Video of the steps](https://i.ytimg.com/vi/r_UN9fZ-rDw/hqdefault.jpg)](https://www.youtube.com/watch?v=r_UN9fZ-rDw "Edge TX PL18 hardware mods RTC battery. Sound and memory upgrade.")
+
 ### Step 1: Install RTC battery and upgrade the flash chip
 
 Open up your radio and take out the MCU main PCB that is located right under the LCD display. The MCU PCB is shown here:
