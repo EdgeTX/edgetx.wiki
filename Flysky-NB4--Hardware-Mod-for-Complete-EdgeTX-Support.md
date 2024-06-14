@@ -23,6 +23,6 @@ The RED SQUARE denotes the location of the RTC clocking circuit, you need to sol
 
 ![RTC Battery Schematic](https://github.com/EdgeTX/edgetx/assets/18414861/33363d9e-4c77-45ec-ba77-4a56fb3ddafa)
 
-
+I am still working a way to have usable TX modules with NB4+, stay tune and wait for my update.
 
 
