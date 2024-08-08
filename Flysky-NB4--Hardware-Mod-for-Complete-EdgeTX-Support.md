@@ -28,7 +28,7 @@ The RED SQUARE denotes the location of the RTC clocking circuit, you need to sol
 The following link provides instructions to flash EdgeTX to PL18/PL18EV:
 [[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
 
-Flashing NB4+ need the same procedure, only differences are the location of DFU and hard power off buttons:
+Flashing NB4+ uses the same procedure, only differences are the location of DFU and hard power off buttons:
 
 ![dfu](https://github.com/user-attachments/assets/675c7877-ecf7-4015-b642-c5c2ff8b6c5c)
 
