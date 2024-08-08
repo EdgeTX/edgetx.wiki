@@ -23,6 +23,19 @@ The RED SQUARE denotes the location of the RTC clocking circuit, you need to sol
 
 ![RTC Battery Schematic](https://github.com/EdgeTX/edgetx/assets/18414861/33363d9e-4c77-45ec-ba77-4a56fb3ddafa)
 
+### Step 2: Flash EdgeTX
+
+The following link provides instructions to flash EdgeTX to PL18/PL18EV:
+[[Flashing EdgeTX to Flysky PL18 or Paladin-EV|Flashing-EdgeTX-to-Flysky-PL18-or-Paladin-EV]]
+
+Flashing NB4+ need the same procedure, only differences are the location of DFU and hard power off buttons:
+
+![dfu](https://github.com/user-attachments/assets/675c7877-ecf7-4015-b642-c5c2ff8b6c5c)
+
+![hard-power-off](https://github.com/user-attachments/assets/ee5157b3-d38d-4321-a556-a9f2e4f7da8b)
+
+
+
 I am still working a way to have usable TX modules with NB4+, stay tune and wait for my update.
 
 
