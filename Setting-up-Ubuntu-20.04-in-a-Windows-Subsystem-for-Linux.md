@@ -103,6 +103,6 @@ Make sure you know where you are in UBUNTU:
 * The X-windows terminal starts in `/mnt/c/Windows/System32`. To switch quickly to your home directory type `cd /HOME`
 
 ## Conclusion
-You can thus set up companion on UBUNTU to use your windows directories for the SDcard and the OTX files, working seamless together with windows from an UBUNTU X-window. The same goes for the simulator.
+You can thus set up companion on UBUNTU to use your windows directories for the SDcard and the ETX files, working seamless together with windows from an UBUNTU X-window. The same goes for the simulator.
 
 In essence, from a functional perspective, Companion24 and the full Simulator24 will be exact the same as if they where compiled and run under windows directly.
