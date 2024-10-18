@@ -191,7 +191,22 @@ You can also use [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to
 
 ### Building Windows programs
 
-#### Step 1 - Building EdgeTX Companion binary
+#### Step 1 - Building radio simulator library
+
+The CMake line above determines for which radio the library is being built. As we specified TX16S (`-DPCB=X10 -DPCBREV=TX16S` above), the next command will build TX16S dynamic-link-library (DLL):
+
+To build radio simulator library, issue in the same terminal as opened previously:
+```
+make -C native -j`nproc` libsimulator
+```
+
+<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" width="500"></a>
+
+If you want to build simulator libraries for other radio targets, just re-run the CMake line, `make native-configure` and `make -C native libsimulator` command from this section.
+
+#### Step 2 - Building EdgeTX Companion binary
+
+From EdgeTX 2.10 onwards, Companion only incorporates radio hardware definitions for radio simulator libraries built in Step 1.
 
 To build Companion binary, issue in the same terminal as opened previously:
 ```
@@ -201,26 +216,17 @@ This can take a while to build.
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" width="500"></a>
 
-#### Step 2 - Building full simulator binary
+#### Step 3 - Building full Simulator binary
 
-To build simulator binary, issue in the same terminal as opened previously:
+From EdgeTX 2.10 onwards, Simulator only incorporates radio hardware definitions for radio simulator libraries built in Step 1.
+
+To build Simulator binary, issue in the same terminal as opened previously:
 ```
 make -C native -j`nproc` simulator
 ```
 If you just built Companion in a previous step, then this will be quite quick process, otherwise it might make some time.
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_full_simulator.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_full_simulator.png" width="500"></a>
-
-#### Step 3 - Building radio simulator library
-
-The CMake line above determines for which radio the library is being built. As we specified TX16S (`-DPCB=X10 -DPCBREV=TX16S` above), the next command will build TX16S dynamic-link-library (DLL):
-```
-make -C native -j`nproc` libsimulator
-```
-
-<a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_simulibTX16S.png" width="500"></a>
-
-If you want to build simulator libraries for other radio targets, just re-run the CMake line, `make native-configure` and `make -C native libsimulator` command from this section.
 
 #### Step 4 - Creating an installer
 
