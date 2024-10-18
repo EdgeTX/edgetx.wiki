@@ -89,19 +89,26 @@ You can use [OpenTX Companion](https://www.open-tx.org/downloads.html) or [STM32
 
 ## Building Companion, Simulator and radio simulator libraries
 
+To build radio simulator library, issue in the same terminal as opened previously:
+```
+make -j`nproc` libsimulator
+```
+
+From EdgeTX 2.10 onwards, Companion and Simulator only incorporate hardware definitions for radio simulated libraries compiled before they are compiled.
+
+In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
+
 To build Companion binary, issue in the same terminal as opened previously:
 ```
 make -j`nproc` companion
 ```
 To launch Companion, change into `native` directory and issue: `./companion<ver>`
-where `<ver>` is EdgeTX version string in format of two digits. For example, for EdgeTX 2.8 use 28, thus `companion28`, for 2.9 `companion29` and so on.
+where `<ver>` is EdgeTX version string in format of two digits. For example, for EdgeTX 2.9 use 29, thus `companion29, for 2.10 `companion210` and so on.
 
 To build EdgeTX simulator binary and simulator target for TX16S, issue:
 ```
-make -j`nproc` libsimulator && make -j`nproc` simulator
+make -j`nproc` simulator
 ```
-
-In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
 
 Before you run the simulator, copy the SD card content according to your radio target from [https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest](https://github.com/EdgeTX/edgetx-sdcard/releases/tag/latest) to your system and extract it e.g. to `~/edgetx/simu_sdcard/horus`
 
