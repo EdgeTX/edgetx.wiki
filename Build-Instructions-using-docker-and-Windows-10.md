@@ -32,9 +32,9 @@ cd build-output
 cmake -DPCB=X10 -DPCBREV=TX16S -DCMAKE_BUILD_TYPE=Release ../
 make configure
 make -C arm-none-eabi -j$(nproc) firmware
-make -C native -j$(nproc) companion28
-make -C native -j$(nproc) simulator28
 make -C native -j$(nproc) libsimulator
+make -C native -j$(nproc) companion210
+make -C native -j$(nproc) simulator210
 ```
 - find the results in folder build-output of your local build repository folder
 
@@ -72,7 +72,7 @@ TX16S:
 docker run --name="ETXDocker" -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev bash
 export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
 cd src
-./native/companion28
+./native/companion210
 ```
 
 ## Running Simulator
@@ -86,7 +86,7 @@ cd src
 docker run --name="ETXDocker" -it --rm --mount src="$(pwd)",target="/src",type=bind ghcr.io/edgetx/edgetx-dev bash
 export DISPLAY=IP_OF_YOUR_WINDOWS_MACHINE:0.0
 cd src
-./native/simulator28
+./native/simulator210
 ```
 
 # Needful things
