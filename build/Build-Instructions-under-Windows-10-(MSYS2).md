@@ -9,9 +9,9 @@ The document here is meant to help you develop or test changes to EdgeTX on your
 - [Building firmware and binaries manually](#building-firmware-and-binaries-manually)
   * [Building firmware for the radio](#building-firmware-for-the-radio)
   * [Building Windows programs](#building-windows-programs)
-    + [Step 1 - Building EdgeTX Companion binary](#step-1---building-edgetx-companion-binary)
-    + [Step 2 - Building full simulator binary](#step-2---building-full-simulator-binary)
-    + [Step 3 - Building radio simulator library](#step-3---building-radio-simulator-library)
+    + [Step 1 - Building radio simulator library](#step-1---building-radio-simulator-library)
+    + [Step 2 - Building EdgeTX Companion binary](#step-2---building-edgetx-companion-binary)
+    + [Step 3 - Building full simulator binary](#step-3---building-full-simulator-binary)
     + [Step 4 - Creating an installer](#step-4---creating-an-installer)
     + [Step 5 - Enjoy the end result](#step-5---enjoy-the-end-result)
 
