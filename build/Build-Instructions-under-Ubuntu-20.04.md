@@ -94,18 +94,18 @@ To build radio simulator library, issue in the same terminal as opened previousl
 make -j`nproc` libsimulator
 ```
 
-From EdgeTX 2.10 onwards, Companion and Simulator only incorporate hardware definitions for radio simulated libraries compiled before they are compiled.
+From EdgeTX 2.10 onwards, Companion and Simulator only incorporate hardware definitions for radio simulated libraries built before they themselves are built.
 
 In order to build for other radio target, you need to re-run the `cmake` line above, with other `PCB` and `PCBREV` tags.
 
-To build Companion binary, issue in the same terminal as opened previously:
+After building all required radio simulator libraries, build the EdgeTX Companion binary, issue in the same terminal as opened previously:
 ```
 make -j`nproc` companion
 ```
 To launch Companion, change into `native` directory and issue: `./companion<ver>`
 where `<ver>` is EdgeTX version string in format of two digits. For example, for EdgeTX 2.9 use 29, thus `companion29, for 2.10 `companion210` and so on.
 
-To build EdgeTX simulator binary and simulator target for TX16S, issue:
+To build EdgeTX Simulator binary, issue:
 ```
 make -j`nproc` simulator
 ```
