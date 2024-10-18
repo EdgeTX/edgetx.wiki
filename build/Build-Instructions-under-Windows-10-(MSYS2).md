@@ -11,7 +11,7 @@ The document here is meant to help you develop or test changes to EdgeTX on your
   * [Building Windows programs](#building-windows-programs)
     + [Step 1 - Building radio simulator library](#step-1---building-radio-simulator-library)
     + [Step 2 - Building EdgeTX Companion binary](#step-2---building-edgetx-companion-binary)
-    + [Step 3 - Building full simulator binary](#step-3---building-full-simulator-binary)
+    + [Step 3 - Building EdgeTX Simulator binary](#step-3---building-edgetx-simulator-binary)
     + [Step 4 - Creating an installer](#step-4---creating-an-installer)
     + [Step 5 - Enjoy the end result](#step-5---enjoy-the-end-result)
 
@@ -216,7 +216,7 @@ This can take a while to build.
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/win10_msys2/build_companion.png" width="500"></a>
 
-#### Step 3 - Building full Simulator binary
+#### Step 3 - Building EdgeTX Simulator binary
 
 From EdgeTX 2.10 onwards, Simulator only incorporates radio hardware definitions for radio simulator libraries built in Step 1.
 
