@@ -1,7 +1,7 @@
 The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
 
 - [Setting up the build environment for EdgeTX](#setting-up-the-build-environment-for-edgetx)
-  * [Download and install Visual C++ Redistributable](#download-and-install-visual-c---redistributable)
+  * [Download and install Visual C++ Redistributable](#download-and-install-visual-c-redistributable)
   * [Download and install the MSYS2](#download-and-install-the-msys2)
     + [First stage of MSYS2 configuration](#first-stage-of-msys2-configuration)
     + [Second stage of MSYS2 configuration](#second-stage-of-msys2-configuration)
