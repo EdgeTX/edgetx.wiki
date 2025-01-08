@@ -25,10 +25,15 @@ In a traditional 6POS , all the switch belong to the same group. If you want 2 g
 [[media/fs_fig1.png]]
 
 ## Startup Position
-You can defined in what state each switches (for switch not in group), or each group will be when the model is loaded
+For switch not in group, you can defined in what state each switches will be when the model is loaded
 
 '↑' switch is inactive
 
 '↓" switch is active
 
 '=' switch is set to the same state is was when the model was last used (it keeps old state)
+
+For groups
+'=' all switches in group are set to the same state is was when the model was last used (it keeps old state)
+'SWx' SWx is set to on, the others in groups are set to off
+'OFF' all switches are set to off at start (NOT available when group is set to 'always on')
