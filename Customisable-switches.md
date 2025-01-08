@@ -25,7 +25,7 @@ In a traditional 6POS , all the switch belong to the same group. If you want 2 g
 [[media/fs_fig1.png]]
 
 ## Startup Position
-You can defined in what state each switches will be when the model is loaded
+You can defined in what state each switches (for switch not in group), or each group will be when the model is loaded
 
 '↑' switch is inactive
 
