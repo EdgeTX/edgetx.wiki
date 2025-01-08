@@ -34,6 +34,9 @@ For switch not in group, you can defined in what state each switches will be whe
 '=' switch is set to the same state is was when the model was last used (it keeps old state)
 
 For groups
+
 '=' all switches in group are set to the same state is was when the model was last used (it keeps old state)
+
 'SWx' SWx is set to on, the others in groups are set to off
+
 'OFF' all switches are set to off at start (NOT available when group is set to 'always on')
