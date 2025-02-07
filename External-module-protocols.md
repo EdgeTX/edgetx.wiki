@@ -1,4 +1,4 @@
- PPM
+# PPM
 
 [[media/PPM.png]]
 
