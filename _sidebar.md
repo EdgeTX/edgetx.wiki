@@ -35,7 +35,7 @@ Implementation notes:
 \- [[YAML Parser/Generator|YAML-Parser-Generator]]  
 \- [[Mixer synchronisation|Mixer-synchronisation]]  
 
-Customisable switches:  
+\- [[External-module-protocols]]
 \- [[Customisable switches]]  
 
 Deprecated:  
