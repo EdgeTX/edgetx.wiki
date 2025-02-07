@@ -26,5 +26,6 @@
 [[media/MULTI.png]]
 
 # Crossfire
-400000 (or reduced depending on radio capabilities) - Inverted 
+
+400000 bauds (or reduced depending on radio capabilities) - Inverted 
 [[media/XFIRE.png]]
