@@ -36,7 +36,7 @@ Implementation notes:
 \- [[Mixer synchronisation|Mixer-synchronisation]]  
 
 Various
-\- [[External-module-protocols]]
+\- [[External-module-protocols]]  
 \- [[Customisable switches]]  
 
 Deprecated:  
