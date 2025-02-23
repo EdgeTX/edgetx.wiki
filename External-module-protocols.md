@@ -22,7 +22,7 @@
 
 # Multimodule
 
-100000 bauds - Even parity
+100000 bauds - Even parity - 2 stops bit
 [[media/MULTI.png]]
 
 # Crossfire
