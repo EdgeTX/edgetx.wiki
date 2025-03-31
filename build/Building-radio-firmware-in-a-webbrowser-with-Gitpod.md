@@ -8,9 +8,9 @@ To start building EdgeTX firmware for your radio, open the following link with t
 
 https://gitpod.io/#https://github.com/edgetx/edgetx/tree/main
 
-In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building from 2.9 branch:
+In case you do not wish to build from the main development branch, replace the last part of the URL with the branch/tag you wish to use. Here an example for building from 2.10 branch:
 
-https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.9
+https://gitpod.io/#https://github.com/edgetx/edgetx/tree/2.10
 
 After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
 
