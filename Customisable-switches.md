@@ -22,7 +22,7 @@ A traditional 6POS is basically a group of 6 switches that work together, where 
 
 In a traditional 6POS , all the switches belong to the same group. If you want 2 groups of 3 switches, assign 3 switches to group 1, and 3 to group 2
 
-[[media/fs_fig1.png]]
+<img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/fs_fig1.png" width="480">
 
 ## Startup Position
 For switch not in group, you can defined in what state each switches will be when the model is loaded
