@@ -5,12 +5,12 @@
 
 [[Building and debugging EdgeTX|Building-and-debugging-EdgeTX]]  
 \- [[In a webbrowser with Gitpod|Building-radio-firmware-in-a-webbrowser-with-Gitpod]]  
-\- [[Windows 10 (MSYS2)|Build-Instructions-under-Windows-10-(MSYS2)]]  
+\- [[Windows 10/11 64-bit (Visual Studio)|Build-Instructions-under-Windows]]  
+\- [[Windows 10 MSYS2 (deprecated)|Build-Instructions-under-Windows-10-(MSYS2)]]  
 \- [[Docker with Windows 10|Build-Instructions-using-docker-and-Windows-10]]  
 \- [[Ubuntu in a WSL2 under Win10|Setting up Ubuntu 20.04 in a Windows Subsystem for Linux]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
-\- [[Qt Creator IDE|Building and debugging with Qt Creator]]  
 \- [[In Circuit Debugging radio firmware|In-Circuit-Debugging-with-Qt-Creator]]  
 
 [[Compilation options|Compilation-options]]
@@ -26,6 +26,3 @@ DMA mappings of radios:
 
 Interrupt usage of radios:  
 \- [[RadioMaster TX16S|IRQ-usage-of-TX16S]]  
-
-Deprecated:  
-\- [[Windows 10 (Visual C++)|Build-Instructions-under-Windows-10-(Visual-C++)]]  

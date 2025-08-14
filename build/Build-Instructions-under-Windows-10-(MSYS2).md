@@ -1,3 +1,9 @@
+**Update:** building EdgeTX firmware and Companion with MSYS2 is deprecated as of August 14th, 2025 for EdgeTX v3 branch (the backend modifications are in [PR#6476](https://github.com/EdgeTX/edgetx/pull/6476))! The new method uses Visual Studio - see https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Windows how to build EdgeTX v3+ firmware and EdgeTX v3+ Companion under Windows.
+
+***
+
+Deprecated build instructions using MSYS2:
+
 The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
 
 - [Setting up the build environment for EdgeTX](#setting-up-the-build-environment-for-edgetx)

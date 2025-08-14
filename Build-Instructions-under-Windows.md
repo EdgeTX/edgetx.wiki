@@ -1,0 +1,217 @@
+Note: The instructions on this page apply only for building V3.0.0-dev and later versions of EdgeTX.
+
+## Table of Contents
+
+* [Toolchain setup](#Toolchain-setup)
+  1. [Visual Studio](#Visual-Studio)
+  2. [ARM GNU Toolchain](#ARM-GNU-Toolchain)
+  3. [7-zip](#7-zip)
+  4. [Folders for libraries of the project](#Folders-for-libraries-of-the-project)
+  5. [Build script](#Build-script)
+  6. [NSIS Windows installer creator](#NSIS-Windows-installer-creator)
+  7. [Python package manager uv](#Python-package-manager-uv)
+  8. [Python virtual environment](#Python-virtual-environment)
+  9. [Qt development framework](#Qt-development-framework)
+* [Building](#Building)
+  1. [Fetch the EdgeTX project](#Fetch-the-EdgeTX-project)
+  2. [Target specific build script](#Target-specific-build-script)
+
+***
+
+## Toolchain setup
+
+### Visual Studio
+
+Download and start Visual Studio 2022 Community installer: https://visualstudio.microsoft.com/downloads/
+
+To start the installer in English to more easily follow the selection below, open a command prompt and add `--locale en-US` to the installer executable when starting it. Under `Individual components` tab, minimally select the following components:
+```
+  Under Code tools: 
+    Git for Windows
+  Under Compilers, build tools and runtimes:
+    C++ Clang Compiler for Windows (19.1.5)
+    C++ CMake tools for Windows
+    MSVC v143 - VS 2022 C++ x64/x86 build tools (Latest) (is typically already selected by default)
+  Under SDKs, libraries, and frameworks: 
+    Windows 11 SDK (10.0.26100.4654)
+```
+
+<img width="475" src="https://github.com/user-attachments/assets/f259b126-e1cf-43c2-883b-834993428769" />
+
+In the a dialog asking if you want to continue without workloads, you can accept just to `Continue`. You can skip making an account and logging in, if asked by the installer.
+
+### ARM GNU Toolchain
+
+Download https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-mingw-w64-x86_64-arm-none-eabi.exe
+
+Install it to default location and select Add path to environment variable.
+
+<img width="480" src="https://github.com/user-attachments/assets/c5d6f6e2-fe70-4b91-8c23-f69b9ba6d45d" />
+
+### 7-zip
+
+Download and install [7-zip](https://www.7-zip.org/).
+
+### Folders for libraries of the project
+
+Create a folder to hold the development environment and the project, e.g. `C:\edgetx`.
+
+Create a subfolder `C:\edgetx\build-tools`.
+
+Download https://github.com/libsdl-org/SDL/releases/download/release-2.32.8/SDL2-devel-2.32.8-VC.zip and unpack it to `C:\edgetx\build-tools\SDL2`
+
+Download https://dfu-util.sourceforge.net/releases/dfu-util-0.11-binaries.tar.xz and unpack it to `C:\edgetx\build-tools\dfu-util`.
+
+Download https://github.com/libusb/libusb/releases/download/v1.0.29/libusb-1.0.29.7z and unpack it to `C:\edgetx\build-tools\libusb`.
+
+Copy all 4 files from `C:\edgetx\build-tools\libusb\VS2022\MS64\dll` to `C:\edgetx\build-tools\dfu-util\`
+	
+### Build script
+
+Create `C:\edgetx\edgetx_build.cmd` with following contents:
+
+```
+@echo off
+
+time /t
+
+set CC=clang.exe
+set CXX=clang++.exe
+
+set NSIS_EXE=c:\Program Files (x86)\NSIS\makensis.exe
+set SDL2=%EDGETX_BUILD_TOOLS%\SDL2\cmake
+set DFU_UTIL_ROOT=%EDGETX_BUILD_TOOLS%\dfu-util\win64
+set LIBUSB1_ROOT=%EDGETX_BUILD_TOOLS%\dfu-util
+set QT_DIR=%EDGETX_BUILD_TOOLS%\Qt\6.9.0\msvc2022_64
+set PATHS="-DSDL2_DIR=%SDL2%;-DDFU_UTIL_ROOT_DIR=%DFU_UTIL_ROOT%;-DLIBUSB1_ROOT_DIR=%LIBUSB1_ROOT%"
+set CMAKE_PREFIX_PATH="-DCMAKE_PREFIX_PATH=%QT_DIR%"
+set LANGUAGE="-DTRANSLATIONS=%BUILD_LANGUAGE%"
+
+echo ********************************************
+echo Building radio: %BUILD_RADIO%
+echo Language:       %BUILD_LANGUAGE%
+echo Debug build:    %BUILD_DEBUG%
+echo Firmware:       %BUILD_FW%
+echo Companion:      %BUILD_CPN%
+echo ********************************************
+
+REM
+REM prepare build
+REM
+cd %EDGETX_REPO%
+
+if %BUILD_DEBUG%=="yes" (
+  set BUILD_TYPE="-DDEBUG=YES;-DCMAKE_BUILD_TYPE=Debug"
+) else (
+  set BUILD_TYPE="-DCMAKE_BUILD_TYPE=Release"
+)
+
+cd %EDGETX_MAIN_DIR%
+set BUILD_FOLDER="build-output-%BUILD_RADIO%"
+mkdir %BUILD_FOLDER%
+cd %BUILD_FOLDER%
+call "c:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\VsDevCmd.bat" -startdir=none -arch=x64 -host_arch=x64
+call "%EDGETX_BUILD_TOOLS%\.venv\Scripts\activate.bat"
+
+REM
+REM start build
+REM
+cmake -G Ninja %BUILD_OPTIONS% %PATHS% %CMAKE_PREFIX_PATH% %LANGUAGE% %BUILD_TYPE% %EDGETX_REPO%
+
+if %BUILD_FW%=="yes" (
+  ninja arm-none-eabi-configure
+  ninja -C arm-none-eabi firmware
+)
+
+if %BUILD_CPN%=="yes" (
+  ninja native-configure
+  ninja -C native libsimulator
+  ninja -C native simulator
+  ninja -C native companion
+  ninja -C native install
+
+  %QT_DIR%\bin\windeployqt --libdir native\_install\bin --plugindir native\_install\plugins --no-compiler-runtime --no-translations --release native
+
+  robocopy %QT_DIR%\bin\ native\_install\bin qt.conf
+
+  "%NSIS_EXE%" native/companion/companion.nsi
+)
+
+REM
+REM done
+REM
+:EOF
+call "%EDGETX_BUILD_TOOLS%\.venv\Scripts\deactivate.bat"
+time /t
+pause
+```
+
+### NSIS Windows installer creator
+
+Install the NSIS compiler from https://nsis.sourceforge.io/Download
+
+<img width="480" src="https://github.com/user-attachments/assets/bb8bf3ac-10a1-4bee-b65e-7f914acb79c0" />
+
+### Python package manager uv
+
+Open a command prompt and navigate to `C:\edgetx\build-tools`.
+
+Install Python package manager uv according to the installation instructions at: https://docs.astral.sh/uv/getting-started/installation/#__tabbed_1_2
+
+### Python virtual environment
+
+Continue on the command prompt at `C:\edgetx\build-tools`:
+```
+uv venv
+uv pip install clang lz4 jinja2 pillow pyelftools aqtinstall
+```
+
+### Qt development framework
+
+Continue on the command prompt at `C:\edgetx\build-tools` to install Qt 6.9.0 into the Python virtual environment:
+```
+mkdir Qt
+cd Qt
+call "C:\edgetx\build-tools\.venv\Scripts\activate.bat"
+aqt install-qt windows desktop 6.9.0 win64_msvc2022_64 -m qtmultimedia qtserialport
+call "C:\edgetx\build-tools\.venv\Scripts\deactivate.bat"
+```
+Reboot your computer.
+
+
+## Building
+
+### Fetch the EdgeTX project
+
+Open command prompt at `C:\edgetx` and clone the EdgeTX repo:
+```
+git clone --recursive -b <branch> https://github.com/EdgeTX/edgetx.git
+```
+where <branch> is the branch or tag you wish to use, e.g. `main` for the main development brach, or use a tag, if you wish to download a release version, such as `v3.0.1`. This will fetch the project into `C:\edgetx\edgetx`.
+
+### Target specific build script
+
+Create a radio specific build script, e.g. here for example for RadioMaster TX16s (create it e.g. as `C:\edgetx\build_tx16s.cmd`):
+
+```
+@echo off
+
+set EDGETX_MAIN_DIR=C:\edgetx
+set EDGETX_REPO=C:\edgetx\edgetx
+set EDGETX_BUILD_TOOLS=C:\edgetx\build-tools
+
+set BUILD_RADIO="TX16s"
+set BUILD_OPTIONS="-DPCB=X10;-DPCBREV=TX16S"
+set BUILD_LANGUAGE="EN"
+set BUILD_DEBUG="no"
+set BUILD_FW="yes"
+set BUILD_CPN="yes"
+
+call "%EDGETX_MAIN_DIR%\edgetx_build.cmd"
+```
+and start it.
+
+After the build finishes, you can find the binaries under `C:\edgetx\build-output-<BUILD_RADIO>` (firmware binary under subfolder `arm-none-eabi` and Companion installer under subfolder `native\companion`).
+Note! Be sure to wipe the `C:\edgetx\build-output-<BUILD_RADIO>` content every time you change the build options.
+
+See https://github.com/EdgeTX/edgetx/blob/main/tools/build-common.sh for BUILD_OPTIONS to use for various EdgeTX supported radios. Note that whereas the shell script at GitHub has spaces as delimeters between the keys, then in the Windows batch file, you neet to use semicolon as a delimeter.
