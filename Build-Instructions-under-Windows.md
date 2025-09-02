@@ -93,6 +93,7 @@ echo Language:       %BUILD_LANGUAGE%
 echo Debug build:    %BUILD_DEBUG%
 echo Firmware:       %BUILD_FW%
 echo Companion:      %BUILD_CPN%
+echo Installer:      %BUILD_INSTALLER%
 echo ********************************************
 
 REM
@@ -128,13 +129,13 @@ if %BUILD_CPN%=="yes" (
   ninja -C native libsimulator
   ninja -C native simulator
   ninja -C native companion
-  ninja -C native install
 
-  %QT_DIR%\bin\windeployqt --libdir native\_install\bin --plugindir native\_install\plugins --no-compiler-runtime --no-translations --release native
-
-  robocopy %QT_DIR%\bin\ native\_install\bin qt.conf
-
-  "%NSIS_EXE%" native/companion/companion.nsi
+  if %BUILD_INSTALLER%=="yes" (	
+    ninja -C native install
+    %QT_DIR%\bin\windeployqt --libdir native\_install\bin --plugindir native\_install\plugins --no-compiler-runtime --no-translations --release native
+    robocopy %QT_DIR%\bin\ native\_install\bin qt.conf
+    "%NSIS_EXE%" native/companion/companion.nsi
+  )
 )
 
 REM
@@ -206,6 +207,7 @@ set BUILD_LANGUAGE="EN"
 set BUILD_DEBUG="no"
 set BUILD_FW="yes"
 set BUILD_CPN="yes"
+set BUILD_INSTALLER="yes"
 
 call "%EDGETX_MAIN_DIR%\edgetx_build.cmd"
 ```
