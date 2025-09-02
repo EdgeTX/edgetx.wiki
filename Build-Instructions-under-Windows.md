@@ -136,6 +136,10 @@ if %BUILD_CPN%=="yes" (
     robocopy %QT_DIR%\bin\ native\_install\bin qt.conf
     "%NSIS_EXE%" native/companion/companion.nsi
   )
+
+  REM The following is in order to be able to run companion and simulator binaries directly in build output folder
+  %QT_DIR%\bin\windeployqt --libdir native --plugindir native\plugins --no-compiler-runtime --no-translations --release native
+  copy %EDGETX_BUILD_TOOLS%\SDL2\lib\x64\SDL2.dll %EDGETX_MAIN_DIR%\%BUILD_FOLDER%\native\
 )
 
 REM
