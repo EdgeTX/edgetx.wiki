@@ -124,28 +124,34 @@ if %BUILD_FW%=="yes" (
   ninja -C arm-none-eabi firmware
 )
 
-if %BUILD_CPN%=="yes" (
-  ninja native-configure
-  ninja -C native libsimulator
-  ninja -C native simulator
-  ninja -C native companion
+REM If building installer is requested, need to build Companion
+if %BUILD_INSTALLER%=="yes" GOTO build_cpn
+if %BUILD_CPN%=="yes" GOTO build_cpn
 
-  if %BUILD_INSTALLER%=="yes" (	
-    ninja -C native install
-    %QT_DIR%\bin\windeployqt --libdir native\_install\bin --plugindir native\_install\plugins --no-compiler-runtime --no-translations --release native
-    robocopy %QT_DIR%\bin\ native\_install\bin qt.conf
-    "%NSIS_EXE%" native/companion/companion.nsi
-  )
+REM else
+GOTO exit_script
 
-  REM The following is in order to be able to run companion and simulator binaries directly in build output folder
-  %QT_DIR%\bin\windeployqt --libdir native --plugindir native\plugins --no-compiler-runtime --no-translations --release native
-  copy %EDGETX_BUILD_TOOLS%\SDL2\lib\x64\SDL2.dll %EDGETX_MAIN_DIR%\%BUILD_FOLDER%\native\
+:build_cpn
+ninja native-configure
+ninja -C native libsimulator
+ninja -C native simulator
+ninja -C native companion
+
+if %BUILD_INSTALLER%=="yes" (	
+  ninja -C native install
+  %QT_DIR%\bin\windeployqt --libdir native\_install\bin --plugindir native\_install\plugins --no-compiler-runtime --no-translations --release native
+  robocopy %QT_DIR%\bin\ native\_install\bin qt.conf
+  "%NSIS_EXE%" native/companion/companion.nsi
 )
+  
+REM The following is in order to be able to run companion and simulator binaries directly in build output folder
+%QT_DIR%\bin\windeployqt --libdir native --plugindir native\plugins --no-compiler-runtime --no-translations --release native
+copy %EDGETX_BUILD_TOOLS%\SDL2\lib\x64\SDL2.dll %EDGETX_MAIN_DIR%\%BUILD_FOLDER%\native\
 
 REM
 REM done
 REM
-:EOF
+:exit_script
 call "%EDGETX_BUILD_TOOLS%\.venv\Scripts\deactivate.bat"
 time /t
 pause
@@ -217,7 +223,7 @@ call "%EDGETX_MAIN_DIR%\edgetx_build.cmd"
 ```
 and start it.
 
-After the build finishes, you can find the binaries under `C:\edgetx\build-output-<BUILD_RADIO>` (firmware binary under subfolder `arm-none-eabi` and Companion installer under subfolder `native\companion`).
+After the build finishes, you can find the binaries under `C:\edgetx\build-output-<BUILD_RADIO>` (firmware binary under subfolder `arm-none-eabi`, Companion and Simulator binaries together with simulator library under folder `native` and Companion installer under subfolder `native\companion`).
 Note! Be sure to wipe the `C:\edgetx\build-output-<BUILD_RADIO>` content every time you change the build options.
 
 See https://github.com/EdgeTX/edgetx/blob/main/tools/build-common.sh for BUILD_OPTIONS to use for various EdgeTX supported radios. Note that whereas the shell script at GitHub has spaces as delimeters between the keys, then in the Windows batch file, you neet to use semicolon as a delimeter.
