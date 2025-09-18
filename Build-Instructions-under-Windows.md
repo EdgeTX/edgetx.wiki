@@ -5,13 +5,12 @@ Note: The instructions on this page apply only for building V3.0.0-dev and later
 * [Toolchain setup](#Toolchain-setup)
   1. [Visual Studio](#Visual-Studio)
   2. [ARM GNU Toolchain](#ARM-GNU-Toolchain)
-  3. [7-zip](#7-zip)
-  4. [Folders for libraries of the project](#Folders-for-libraries-of-the-project)
-  5. [Build script](#Build-script)
-  6. [NSIS Windows installer creator](#NSIS-Windows-installer-creator)
-  7. [Python package manager uv](#Python-package-manager-uv)
-  8. [Python virtual environment](#Python-virtual-environment)
-  9. [Qt development framework](#Qt-development-framework)
+  3. [Folders for libraries of the project](#Folders-for-libraries-of-the-project)
+  4. [Build script](#Build-script)
+  5. [NSIS Windows installer creator](#NSIS-Windows-installer-creator)
+  6. [Python package manager uv](#Python-package-manager-uv)
+  7. [Python virtual environment](#Python-virtual-environment)
+  8. [Qt development framework](#Qt-development-framework)
 * [Building](#Building)
   1. [Fetch the EdgeTX project](#Fetch-the-EdgeTX-project)
   2. [Target specific build script](#Target-specific-build-script)
@@ -48,10 +47,6 @@ Install it to default location and select Add path to environment variable.
 
 <img width="480" src="https://github.com/user-attachments/assets/c5d6f6e2-fe70-4b91-8c23-f69b9ba6d45d" />
 
-### 7-zip
-
-Download and install [7-zip](https://www.7-zip.org/).
-
 ### Folders for libraries of the project
 
 Create a folder to hold the development environment and the project, e.g. `C:\edgetx`.
@@ -59,12 +54,6 @@ Create a folder to hold the development environment and the project, e.g. `C:\ed
 Create a subfolder `C:\edgetx\build-tools`.
 
 Download https://github.com/libsdl-org/SDL/releases/download/release-2.32.8/SDL2-devel-2.32.8-VC.zip and unpack it to `C:\edgetx\build-tools\SDL2`
-
-Download https://dfu-util.sourceforge.net/releases/dfu-util-0.11-binaries.tar.xz and unpack it to `C:\edgetx\build-tools\dfu-util`.
-
-Download https://github.com/libusb/libusb/releases/download/v1.0.29/libusb-1.0.29.7z and unpack it to `C:\edgetx\build-tools\libusb`.
-
-Copy all 4 files from `C:\edgetx\build-tools\libusb\VS2022\MS64\dll` to `C:\edgetx\build-tools\dfu-util\`
 	
 ### Build script
 
@@ -80,10 +69,8 @@ set CXX=clang++.exe
 
 set NSIS_EXE=c:\Program Files (x86)\NSIS\makensis.exe
 set SDL2=%EDGETX_BUILD_TOOLS%\SDL2\cmake
-set DFU_UTIL_ROOT=%EDGETX_BUILD_TOOLS%\dfu-util\win64
-set LIBUSB1_ROOT=%EDGETX_BUILD_TOOLS%\dfu-util
 set QT_DIR=%EDGETX_BUILD_TOOLS%\Qt\6.9.0\msvc2022_64
-set PATHS="-DSDL2_DIR=%SDL2%;-DDFU_UTIL_ROOT_DIR=%DFU_UTIL_ROOT%;-DLIBUSB1_ROOT_DIR=%LIBUSB1_ROOT%"
+set PATHS="-DSDL2_DIR=%SDL2%"
 set CMAKE_PREFIX_PATH="-DCMAKE_PREFIX_PATH=%QT_DIR%"
 set LANGUAGE="-DTRANSLATIONS=%BUILD_LANGUAGE%"
 
