@@ -112,8 +112,8 @@ if %BUILD_FW%=="yes" (
 )
 
 REM If building installer is requested, need to build Companion
-if %BUILD_INSTALLER%=="yes" GOTO build_cpn
-if %BUILD_CPN%=="yes" GOTO build_cpn
+if "%BUILD_INSTALLER%"=="yes" GOTO build_cpn
+if "%BUILD_CPN%"=="yes" GOTO build_cpn
 
 REM else
 GOTO exit_script
