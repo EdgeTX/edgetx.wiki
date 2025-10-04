@@ -3,15 +3,15 @@
 [[Getting started with Git]]  
 \- [[Workflow for GitHub noobs]]  
 
-[[Building and debugging EdgeTX|Building-and-debugging-EdgeTX]]  
+**Building and debugging EdgeTX**:  
 \- [[In a webbrowser with Gitpod|Building-radio-firmware-in-a-webbrowser-with-Gitpod]]  
 \- [[Windows|Windows]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS|MacOS]]  
 
-[[Compilation options|Compilation-options]]
+[[Compilation options (incomplete)|Compilation-options]]
 
-Modifications:  
+**Modifications**:  
 \- [[Flysky Hall Sticks Mod|Flysky-Hall-Sticks-Mod]]  
 \- [[Flysky FRM303 Mod for TX16S|Flysky-FRM303-Mod-for-TX16S]]  
 \- [[Flysky PL18 & PL18EV Hardware Mod for Complete EdgeTX Support|Flysky-PL18-&-PL18EV-Hardware-Mod-for-Complete-EdgeTX-Support]]  
@@ -21,17 +21,17 @@ Modifications:
 
 [[How to unbrick your radio with STM32CubeProgrammer|Unbrick-your-radio]]  
 
-DMA mappings of radios:  
+**DMA mappings of radios**:  
 \- [[RadioMaster TX16S|DMA-mapping-of-TX16S]]  
 \- [[FlySky NV14|DMA-mapping-of-NV14]]  
 
-Interrupt usage of radios:  
+**Interrupt usage of radios**:  
 \- [[RadioMaster TX16S|IRQ-usage-of-TX16S]]  
 
-Implementation notes:  
+**Implementation notes**:  
 \- [[YAML Parser/Generator|YAML-Parser-Generator]]  
 \- [[Mixer synchronisation|Mixer-synchronisation]]  
 
-Various  
+**Various**:  
 \- [[External-module-protocols]]  
 \- [[Customisable switches]]  
