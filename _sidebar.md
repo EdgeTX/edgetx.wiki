@@ -5,10 +5,7 @@
 
 [[Building and debugging EdgeTX|Building-and-debugging-EdgeTX]]  
 \- [[In a webbrowser with Gitpod|Building-radio-firmware-in-a-webbrowser-with-Gitpod]]  
-\- [[Windows 10/11 64-bit (Visual Studio)|Build-Instructions-under-Windows]]  
-\- [[Windows 10 MSYS2 (deprecated)|Build-Instructions-under-Windows-10-(MSYS2)]]  
-\- [[Docker with Windows 10|Build-Instructions-using-docker-and-Windows-10]]  
-\- [[Ubuntu in a WSL2 under Win10|Setting up Ubuntu 20.04 in a Windows Subsystem for Linux]]  
+\- [[Windows|https://github.com/EdgeTX/edgetx/wiki/Windows]]
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
 \- [[MacOS 14.1|Build-instructions-using-macOS-14.1-(Sonoma)]]  
