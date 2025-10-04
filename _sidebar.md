@@ -5,7 +5,7 @@
 
 [[Building and debugging EdgeTX|Building-and-debugging-EdgeTX]]  
 \- [[In a webbrowser with Gitpod|Building-radio-firmware-in-a-webbrowser-with-Gitpod]]  
-\- [[Windows|https://github.com/EdgeTX/edgetx/wiki/Windows]]
+\- [[Windows|https://github.com/EdgeTX/edgetx/wiki/Windows]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
 \- [[MacOS 14.1|Build-instructions-using-macOS-14.1-(Sonoma)]]  
