@@ -50,7 +50,7 @@ brew install --cask quartz
 ```
 
 - Install Python dependencies:
-TODO: use [UV](https://docs.astral.sh/uv/getting-started/installation/) and venv for this due to Python managed environment changes
+TODO: use [uv](https://docs.astral.sh/uv/getting-started/installation/) and venv for this due to Python managed environment changes
 
 ```
 pip3 install Pillow clang lz4 jinja2
@@ -80,19 +80,20 @@ cmake -DPCB=X10 -DPCBREV=TX16S \
    -DPYTHON_EXECUTABLE=$(brew --prefix)/bin/python3 ..
 ```
 
-Please note that the variables `CMAKE_PREFIX_PATH`, `ARM_TOOLCHAIN_DIR` and `PYTHON_EXECUTABLE` must be specified additionally to what is described in the other compilation HowTos:
-- `CMAKE_PREFIX_PATH`: this must point to your Qt installation path.
-- `ARM_TOOLCHAIN_DIR`: this must point to where ARM GCC has been installed (and MUST contain `/` at the end).
-- `PYTHON_EXECUTABLE`: this allows overriding Python installed as part of MacOS.
+> [!NOTE] 
+> Please note that the variables `CMAKE_PREFIX_PATH`, `ARM_TOOLCHAIN_DIR` and `PYTHON_EXECUTABLE` must be specified additionally to what is described in the other compilation HowTos:
+> - `CMAKE_PREFIX_PATH`: this must point to your Qt installation path.
+> - `ARM_TOOLCHAIN_DIR`: this must point to where ARM GCC has been installed (and MUST contain `/` at the end).
+> - `PYTHON_EXECUTABLE`: this allows overriding Python installed as part of MacOS.
 
-- Then build as usual (`-j4` to use 4 CPU cores):
+Then build as usual (`-j4` to use 4 CPU cores):
 ```
 make -j4 firmware
 ```
 
 ## Notes on compiling simulator plug-ins
 
-When compiling simulator plug-ins (using `make libsimulator` with the target properly configured), the product of this compilation will be a `.dylib` stored in your build directory. If you want the Companion or Simulator Apps to be able to use it, you will need to copy it manually into the respective directories. Here is how it show look like with a couple plug-ins copied:
+When compiling simulator plug-ins (using `make libsimulator` with the target properly configured), the product of this compilation will be a `.dylib` stored in your build directory. If you want the Companion or Simulator apps to be able to use it, you will need to copy it manually into the respective directories. Here is how it should look with a couple of plug-ins copied:
 
 ```
 % ls -l companion.app/Contents/MacOS/         
