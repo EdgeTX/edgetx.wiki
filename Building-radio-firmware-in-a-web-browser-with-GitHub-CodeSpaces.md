@@ -1,0 +1,49 @@
+An easy option to build EdgeTX radio firmwares without having to set up a local build environment on your own computer, is provided by GitHub CodeSpaces. The only requirement is that you have an account at [GitHub](https://github.com/).
+
+To start building EdgeTX firmware for your radio, open the following link with the web browser of your choice:
+
+https://codespaces.new/EdgeTX/edgetx
+
+and you should be greeted with a screen similar to the following. If you don't want to build from the main development branch (i.e. you want to build a from a stable release), you can change to a different branch, i.e. 2.11. If you want builds to run faster, you can also change the machine type to one with more CPUs and RAM, but please note this will reduce the amount of free time you have for using GitHub Codespaces (120 hrs per month for 2 CPU machine). 
+
+<img width="838" height="597" alt="image" src="https://github.com/user-attachments/assets/9c9bb1b6-3345-4754-8c11-79c1c3d661ed" />
+
+--- TODO: Rewrite below this line ---
+
+
+After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
+
+The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Gitpod window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
+
+```
+cmake -Wno-dev -DPCB=X10 -DPCBREV=TX16S -DDEFAULT_MODE=2 -DBLUETOOTH=YES -DCMAKE_BUILD_TYPE=Release ../
+```
+
+we instruct the CMake system to create makefiles for building for the RadioMaster TX16S (PCB=X10, PCBREV=TX16S), mode 2 default stick (DEFAULT_MODE=2), enable Bluetooth support (BLUETOOTH=YES) and selected the type as a Release build without debug symbols included (CMAKE_BUILD_TYPE=Release).  
+(If you are curious about the options available, enter the following command in terminal to list all options: `cmake -LAH ../` )
+
+Next, issue:
+```
+make arm-none-eabi-configure
+```
+
+Only a few seconds later, you should be greeted with "-- Generating done" message.
+
+If so, enter again in terminal the following line to start the compilation and linking step and press Enter:
+```
+make -C arm-none-eabi -j`nproc` firmware
+```
+
+This time it can take a minute or so until the firmware binary is successfully built. If you see "[100%] Built target firmware" then all went smoothly and you have just made yourself a custom EdgeTX firmware.
+
+It's a good idea to rename the binary, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the terminal:
+```
+cd arm-none-eabi
+mv firmware.bin edgetx_main_tx16s_mode2_bt_release.bin
+```
+
+In the left explorer tree open the **build** folder and then open **arm-none-eabi** folder. Right click at _edgetx_main_tx16s_mode2_bt_release.bin_ and select Download.
+
+Put the downloaded firmware binary into your radio SD card \FIRMWARE subfolder, and flash it to your radio either using EdgeTX bootloader, [EdgeTX Buddy](https://buddy.edgetx.org/), [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) or [[STM32CubeProgrammer|Unbrick-your-radio]].
+
+Use [EdgeTX Buddy](https://buddy.edgetx.org/) or [EdgeTX Flasher](https://github.com/EdgeTX/flasher/releases) to fill your SD card appropriately for your radio.
