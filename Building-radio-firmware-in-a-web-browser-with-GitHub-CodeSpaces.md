@@ -1,5 +1,3 @@
-TODO: Replace make lines with cmake lines, so things like parallel processing are configured correctly.
-
 An easy option to build EdgeTX radio firmwares without having to set up a local build environment on your own computer, is provided by GitHub CodeSpaces. The only requirement is that you have an account at [GitHub](https://github.com/).
 
 To start building EdgeTX firmware for your radio, open the following link with the web browser of your choice:
