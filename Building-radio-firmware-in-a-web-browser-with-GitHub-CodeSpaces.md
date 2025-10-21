@@ -6,9 +6,19 @@ https://codespaces.new/EdgeTX/edgetx
 
 and you should be greeted with a screen similar to the following. If you don't want to build from the main development branch (i.e. you want to build a from a stable release), you can change to a different branch, i.e. 2.11. If you want builds to run faster, you can also change the machine type to one with more CPUs and RAM, but please note this will reduce the amount of free time you have for using GitHub Codespaces (120 hrs per month for 2 CPU machine). 
 
-<img width="838" height="597" alt="image" src="https://github.com/user-attachments/assets/9c9bb1b6-3345-4754-8c11-79c1c3d661ed" />
+<img width="820" height="590" alt="image" src="https://github.com/user-attachments/assets/d1954cbe-e1cc-4180-a362-ae3a4acf2d77" />
 
-After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree preloaded from GitHub. It should also have initialised all the submodules needed to build the firmware for you. If for some reason this hasn't happened, run `git submodule update --init --recursive` at the terminal. 
+After a brief wait, you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree preloaded from GitHub. It may still take a few minutes to load the first time, as it prepares the build environment. You should see something similar to this at the bottom right while this is underway:
+
+<img width="477" height="86" alt="image" src="https://github.com/user-attachments/assets/1f33760d-8bb6-4536-8e2b-399192ec5c53" />
+
+
+It should also have initialised all the submodules needed to build the firmware for you. If for some reason this hasn't happened, run `git submodule update --init --recursive` at the terminal. 
+
+Firstly, change to (and create if it does not exist) a build directory:
+```
+mkdir -p build && cd build
+```
 
 The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Visual Studio Code window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
 
@@ -33,7 +43,7 @@ If so, enter again in terminal the following line to start the compilation and l
 cmake --build arm-none-eabi --target firmware
 ```
 
-This time it can take a minute or so until the firmware binary is successfully built. If you see "[100%] Built target firmware" then all went smoothly and you have just made yourself a custom EdgeTX firmware.
+This time it can take a minute or so until the firmware binary is successfully built. If you see "[100%] Built target firmware" then all went smoothly and you have just made yourself a custom EdgeTX firmware. 
 
 It's a good idea to rename the binary, so that it is easier later to see the target radio and which options were baked into it. For this, issue in the terminal:
 ```
