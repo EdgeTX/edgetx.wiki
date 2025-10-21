@@ -10,7 +10,7 @@ and you should be greeted with a screen similar to the following. If you don't w
 
 <img width="838" height="597" alt="image" src="https://github.com/user-attachments/assets/9c9bb1b6-3345-4754-8c11-79c1c3d661ed" />
 
-After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree pre-loaded from GitHub.
+After some waiting (it can take a minute or so to load), you should be greeted with a Visual Studio Code like development environment in a browser with EdgeTX source code tree preloaded from GitHub. It should also have initialised all the submodules needed to build the firmware for you. If for some reason this hasn't happened, run `git submodule update --init --recursive` at the terminal. 
 
 The next step is to tell the development system for which radio and with which configuration option you would like the firmware to be built. You do this by entering a _cmake_ command in the terminal section of the Visual Studio Code window (bottom right pane; feel free to close all the popups if they come on top). Here for example:
 
@@ -23,14 +23,16 @@ we instruct the CMake system to create makefiles for building for the RadioMaste
 
 Next, issue:
 ```
-make arm-none-eabi-configure
+cmake --build . --target arm-none-eabi-configure --parallel 2
 ```
+
+Note: the `--parallel 2` in the command above instructs the cmake build system as to how many tasks to execute in parallel. Typically, you would set this to the number of CPU cores your machine has. So if you are using a higher CPU core count GitHub machine type, you can increase this to suite, and get a faster build. 
 
 Only a few seconds later, you should be greeted with "-- Generating done" message.
 
 If so, enter again in terminal the following line to start the compilation and linking step and press Enter:
 ```
-make -C arm-none-eabi -j`nproc` firmware
+cmake --build arm-none-eabi --target firmware
 ```
 
 This time it can take a minute or so until the firmware binary is successfully built. If you see "[100%] Built target firmware" then all went smoothly and you have just made yourself a custom EdgeTX firmware.
