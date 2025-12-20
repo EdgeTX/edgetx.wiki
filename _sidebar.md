@@ -4,7 +4,7 @@
 \- [[Workflow for GitHub noobs]]  
 
 **Building and debugging EdgeTX**:  
-\- [[In a webbrowser with Gitpod|Building-radio-firmware-in-a-webbrowser-with-Gitpod]]  
+\- [[In a webbrowser|Building-radio-firmware-in-a-web-browser-with-GitHub-CodeSpaces]]  
 \- [[Windows|Windows]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
 \- [[MacOS|MacOS]]  
