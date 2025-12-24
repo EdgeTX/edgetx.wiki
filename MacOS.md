@@ -1,3 +1,3 @@
-- [[MacOS 15 (Sequoia) - EdgeTX 2.12 / main|Build-instructions-using-macOS-15-(Sequoia)]]
-- [[MacOS 14.1 (Sonoma) - EdgeTX 2.11 or earlier|Build-instructions-using-macOS-14.1-(Sonoma)]] 
-- [[MacOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
+- [[macOS 15 (Sequoia) and macOS 26 (Tahoe) - EdgeTX 2.12 / main|Build-instructions-using-macOS-15-(Sequoia)-and-macOS-26-(Tahoe)]]
+- [[macOS 14.1 (Sonoma) - EdgeTX 2.11 or earlier|Build-instructions-using-macOS-14.1-(Sonoma)]] 
+- [[macOS 10.15|Build-instructions-using-macOS-10.15-(Catalina)]]  
