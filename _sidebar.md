@@ -7,7 +7,7 @@
 \- [[In a webbrowser|Building-radio-firmware-in-a-web-browser-with-GitHub-CodeSpaces]]  
 \- [[Windows|Windows]]  
 \- [[Ubuntu 20.04|Build Instructions under Ubuntu 20.04]]  
-\- [[MacOS|MacOS]]  
+\- [[macOS|MacOS]]  
 
 [[Compilation options (incomplete)|Compilation-options]]
 
