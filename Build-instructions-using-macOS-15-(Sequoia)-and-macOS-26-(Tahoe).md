@@ -1,4 +1,4 @@
-### Install [Homebrew](https://brew.sh/):
+# Install [Homebrew](https://brew.sh/)
 
 - Run command in `Terminal`:
 ```
@@ -7,7 +7,7 @@
 > [!TIP]
 > Installing Brew via the command above will automatically install the [Xcode Command Line Tools](https://mac.install.guide/commandlinetools/). If for some reason you need to do this manually, run `xcode-select —install` via the Terminal app.
 
-### Install Qt 6:
+# Install Qt 6
 > [!NOTE]
 > If you only intend on building the firmware, and not `simu`, `companion` or `simulator`, this is not necessary, and you can skip to the next step.
 
@@ -23,7 +23,7 @@ export QT_PLUGIN_PATH=$QTDIR/plugins
 
 Please note that `QT_PLUGIN_PATH` is required to be able to run Companion from your build directory without having to build a `DMG` package first.
 
-### Install ARM toolchain
+# Install ARM toolchain
 
 Download and install the ARM GCC toolchain [from here](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) (installs in `/Applications/ArmGNUToolchain/`):
 
@@ -32,7 +32,7 @@ Download and install the ARM GCC toolchain [from here](https://developer.arm.com
 
 Please note that this installation takes care of allowing the downloaded binaries to be run and prevents them being quarantined.  If you choose to install the `tar.xz` archive to another location, you will have to take care of that yourself (see https://disable-gatekeeper.github.io/ for more details).
 
-### Install various dependencies
+# Install various dependencies
 
 - With `brew` in a `Terminal`:
 ```
@@ -45,7 +45,7 @@ brew install --cask quartz
 ```
 
 
-### Compile EdgeTX
+# Download EdgeTX code
 
 - Checkout code
 ```
@@ -57,7 +57,8 @@ git clone --recursive https://github.com/EdgeTX/edgetx.git
 cd edgetx
 ```
 
-- Install Python dependencies - since Python 3.11 enabled the "externally managed" flag, it is recommended that you use a virtual environment. [uv](https://docs.astral.sh/uv/getting-started/installation/) is one of the easiest tools to do and manage this, and can be installed with brew. It is recommended you create the virtual environment now rather than earlier in the process, as doing it now will create it in the edgetx directory. 
+# Install Python dependencies
+Since Python 3.11 enabled the "externally managed" flag, it is recommended that you use a virtual environment. [uv](https://docs.astral.sh/uv/getting-started/installation/) is one of the easiest tools to do and manage this, and can be installed with brew. It is recommended you create the virtual environment now rather than earlier in the process, as doing it now will create it in the edgetx directory. 
 
 - Install UV:
 ```
@@ -79,6 +80,7 @@ source .venv/bin/activate
 uv pip install Pillow clang lz4 jinja2
 ```
 
+# Compile EdgeTX
 - Create and enter build directory :
 ```
 mkdir -p build && cd build
@@ -105,6 +107,8 @@ Build the firmware!
 ```
 cmake --build . --target firmware
 ```
+
+# Troubleshooting
 
 ## Notes on compiling simulator plug-ins
 
