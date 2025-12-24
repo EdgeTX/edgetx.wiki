@@ -7,20 +7,15 @@
 > [!TIP]
 > Installing Brew via the command above will automatically install the [Xcode Command Line Tools](https://mac.install.guide/commandlinetools/). If for some reason you need to do this manually, run `xcode-select —install` via the Terminal app.
 
-
-### Install newer Python version:
-
-- Run command in `Terminal`:
-```
-brew install python
-```
-
 ### Install Qt 6:
+> [!NOTE]
+> If you only intend on building the firmware, and not `simu`, `companion` or `simulator`, this is not necessary, and you can skip to the next step.
+
 ```
 brew install qt@6
 ```
 
-Once Qt has been installed properly, you should set a couple environment variables (please modify according to the real installation paths):
+Once Qt has been installed, you should set a couple environment variables (please modify according to the real installation paths):
 ```
 export QTDIR=$(brew --prefix)/opt/qt@6
 export QT_PLUGIN_PATH=$QTDIR/plugins
@@ -30,12 +25,12 @@ Please note that `QT_PLUGIN_PATH` is required to be able to run Companion from y
 
 ### Install ARM toolchain
 
-Download and install ARM GCC from here (installs in `/Applications/ARM/`):
+Download and install the ARM GCC toolchain [from here](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads) (installs in `/Applications/ArmGNUToolchain/`):
 
-- If you are running Intel Mac: https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-darwin-x86_64-arm-none-eabi.pkg
-- If you are running Mac Silicon (i.e. M1-M4): https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi.pkg
+- For Intel Mac: https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-darwin-x86_64-arm-none-eabi.pkg
+- If Mac Silicon (i.e. M1-M5): https://developer.arm.com/-/media/Files/downloads/gnu/14.2.rel1/binrel/arm-gnu-toolchain-14.2.rel1-darwin-arm64-arm-none-eabi.pkg
 
-Please note that this installation takes care of allowing the downloaded binaries to be run and prevents them being quarantined.  If you choose to install the `bz2` archive to another location, you will have to take care of that yourself (see https://disable-gatekeeper.github.io/ for more details).
+Please note that this installation takes care of allowing the downloaded binaries to be run and prevents them being quarantined.  If you choose to install the `tar.xz` archive to another location, you will have to take care of that yourself (see https://disable-gatekeeper.github.io/ for more details).
 
 ### Install various dependencies
 
@@ -49,12 +44,6 @@ If you plan to run the standalone simulator for debugging:
 brew install --cask quartz
 ```
 
-- Install Python dependencies:
-TODO: use [uv](https://docs.astral.sh/uv/getting-started/installation/) and venv for this due to Python managed environment changes
-
-```
-pip3 install Pillow clang lz4 jinja2
-```
 
 ### Compile EdgeTX
 
@@ -68,32 +57,58 @@ git clone --recursive https://github.com/EdgeTX/edgetx.git
 cd edgetx
 ```
 
-- Create build directory and configure build using `cmake`:
+- Install Python dependencies - since Python 3.11 enabled the "externally managed" flag, it is recommended that you use a virtual environment. [uv](https://docs.astral.sh/uv/getting-started/installation/) is one of the easiest tools to do and manage this, and can be installed with brew. It is recommended you create the virtual environment now rather than earlier in the process, as doing it now will create it in the edgetx directory. 
+
+- Install UV:
 ```
-mkdir -p build
+brew install uv
+```
 
-cd build
+- Create the virtual environment (and use specific version of python for this environment):
+```
+uv venv --python 3.14
+```
 
+- Activate the virtual environment (you will need to run this whenever you want to compile in the future from a new terminal session):
+```
+source .venv/bin/activate
+```
+
+- Install the packages:
+```
+uv pip install Pillow clang lz4 jinja2
+```
+
+- Create and enter build directory :
+```
+mkdir -p build && cd build
+```
+
+Configure build flags using `cmake` (in this case, for RadioMaster TX16S, [see here](https://github.com/EdgeTX/edgetx/blob/main/tools/build-common.sh) for other possible handset specific flags). 
+```
 cmake -DPCB=X10 -DPCBREV=TX16S \
    -DCMAKE_PREFIX_PATH=$QTDIR \
-   -DARM_TOOLCHAIN_DIR=/Applications/ArmGNUToolchain/14.2.Rel1/arm-none-eabi/bin/ \
-   -DPYTHON_EXECUTABLE=$(brew --prefix)/bin/python3 ..
+   -DARM_TOOLCHAIN_DIR=/Applications/ArmGNUToolchain/14.2.Rel1/arm-none-eabi/bin/ ..
 ```
 
 > [!NOTE] 
-> Please note that the variables `CMAKE_PREFIX_PATH`, `ARM_TOOLCHAIN_DIR` and `PYTHON_EXECUTABLE` must be specified additionally to what is described in the other compilation HowTos:
+> Please note that the variables `CMAKE_PREFIX_PATH`, `ARM_TOOLCHAIN_DIR` must be specified additionally to what is described in the other compilation HowTos:
 > - `CMAKE_PREFIX_PATH`: this must point to your Qt installation path.
 > - `ARM_TOOLCHAIN_DIR`: this must point to where ARM GCC has been installed (and MUST contain `/` at the end).
-> - `PYTHON_EXECUTABLE`: this allows overriding Python installed as part of MacOS.
 
-Then build as usual (`-j4` to use 4 CPU cores):
+Configure the compiler for firmware building (parallel limits the number of CPU cores used - you can increase this if your machine can handle more):
 ```
-make -j4 firmware
+cmake --build . --target arm-none-eabi-configure --parallel 4
+```
+
+Build the firmware! 
+```
+cmake --build . --target firmware
 ```
 
 ## Notes on compiling simulator plug-ins
 
-When compiling simulator plug-ins (using `make libsimulator` with the target properly configured), the product of this compilation will be a `.dylib` stored in your build directory. If you want the Companion or Simulator apps to be able to use it, you will need to copy it manually into the respective directories. Here is how it should look with a couple of plug-ins copied:
+When compiling simulator plug-ins (using `cmake --build . --target libsimulator` with the target properly configured), the product of this compilation will be a `.dylib` stored in your build directory. If you want the Companion or Simulator apps to be able to use it, you will need to copy it manually into the respective directories. Here is how it should look with a couple of plug-ins copied:
 
 ```
 % ls -l companion.app/Contents/MacOS/         
