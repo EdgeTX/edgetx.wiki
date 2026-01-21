@@ -42,7 +42,7 @@ cmake --build . --target arm-none-eabi-configure --parallel 2
 ```
 
 > [!NOTE]
-> The `--parallel 2` in the command above instructs the cmake build system as to how many tasks to execute in parallel. Typically, you would set this to the number of CPU cores your machine has. So if you are using a higher CPU core count GitHub machine type, you can increase this to suite, and get a faster build. 
+> The `--parallel 2` in the command above instructs the cmake build system as to how many tasks to execute in parallel. Typically, you would set this to the number of CPU cores your machine has. So if you are using a higher CPU core count GitHub machine type, you can increase this to suit, and get a faster build. 
 
 Only a few seconds later, you should be greeted with "-- Generating done" message.
 
