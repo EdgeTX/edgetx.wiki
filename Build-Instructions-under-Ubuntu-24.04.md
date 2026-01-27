@@ -1,28 +1,28 @@
 The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
 
-- [Setting up the build environment for EdgeTX](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#setting-up-the-build-environment-for-edgetx)
-- [Building EdgeTX firmware for the radio](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#building-edgetx-firmware-for-the-radio)
-- [Building Companion, Simulator and radio simulator libraries](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#building-companion-simulator-and-radio-simulator-libraries)
+- [Setting up the build environment for EdgeTX](Build-Instructions-under-Ubuntu-24.04#setting-up-the-build-environment-for-edgetx)
+- [Building EdgeTX firmware for the radio](Build-Instructions-under-Ubuntu-24.04#building-edgetx-firmware-for-the-radio)
+- [Building Companion, Simulator and radio simulator libraries](Build-Instructions-under-Ubuntu-24.04#building-companion-simulator-and-radio-simulator-libraries)
 
 ## Setting up the build environment for EdgeTX
 
-You can setup Ubuntu 20.04 on bare-metal, inside a virtual machine environment, or using WSL2 under Windows 10. For WSL2 installation, please see a dedicated page about it: [[Setting up Ubuntu 20.04 in a Windows Subsystem for Linux|https://github.com/EdgeTX/edgetx/wiki/Setting-up-Ubuntu-20.04-in-a-Windows-Subsystem-for-Linux]].
+You can setup Ubuntu 24.04 on bare-metal, inside a virtual machine environment, or using WSL2 under Windows 10. For WSL2 installation, please see a dedicated page about it: [[Setting up Ubuntu 20.04 in a Windows Subsystem for Linux|https://github.com/EdgeTX/edgetx/wiki/Setting-up-Ubuntu-20.04-in-a-Windows-Subsystem-for-Linux]].
 
-* Download [Ubuntu 20.04](https://ubuntu.com/download/desktop) and install it (using Minimal installation type is sufficient. Allow _Download updates while installing Ubuntu_. 3rd party software is not required, unless you need this for graphics or WiFi adapter on your PC).
+* Download [Ubuntu 24.04](https://ubuntu.com/download/desktop) and install it (using Minimal installation type is sufficient. Allow _Download updates while installing Ubuntu_. 3rd party software is not required, unless you need this for graphics or WiFi adapter on your PC).
 * When the installer has finished and the obligatory reboot is done, log in. Install updates using Software Updater (click _Activities_ in top left corner, type in _Software Updater_ and press _Enter_). **Restart** the PC and log in again after reboot.
 * To make setting up the build environment as easy as possible, we created a shell script that includes all the necessary commands. In the next steps, we download it, make it executable and run it. Active Internet connection is required for the script to be able to download the required packages for installation. Start, by opening a terminal window (click _Activities_ in the top left corner, type _terminal_ and press _Enter_). Enter the following 3 lines, each line at a time and enter your password (with sudo rights) if asked:
 ```
-wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_ubuntu20.04.sh
+wget https://raw.githubusercontent.com/EdgeTX/edgetx/main/tools/setup_buildenv_ubuntu24.04.sh
 ```
 ```
-chmod a+x setup_buildenv_ubuntu20.04.sh
+chmod a+x setup_buildenv_ubuntu24.04.sh
 ```
 ```
-./setup_buildenv_ubuntu20.04.sh
+./setup_buildenv_ubuntu24.04.sh
 ```
 * If all went smoothly, you should not have seen any errors.
 
-If you are interested to see what the script does or which functions it calls, you can open it in a text editor and have look at it - it's pretty self-explanatory (_gedit_ for example in Ubuntu is a text editor with syntax highlighting). You can alternatively start the script with _--pause_ argument to stop the script execution after each step to better inspect the output. To achieve this, issue `./setup_buildenv_ubuntu20.04.sh --pause` as the last command in the above list instead.
+If you are interested to see what the script does or which functions it calls, you can open it in a text editor and have look at it - it's pretty self-explanatory (_gedit_ for example in Ubuntu is a text editor with syntax highlighting). You can alternatively start the script with _--pause_ argument to stop the script execution after each step to better inspect the output. To achieve this, issue `./setup_buildenv_ubuntu24.04.sh --pause` as the last command in the above list instead.
 
 It's best to reboot the PC before continuing to next steps. This concludes the build setup preparations.
 
@@ -117,3 +117,4 @@ Also, you should create a radio profile first with `./companion<ver>`, before yo
 To launch the simulator, change into `native` directory and issue: `./simulator<ver>`. In the dialog that pops up, select _SD Path_ as data source and under _SD Image Path:_ browse to `~/edgetx/simu_sdcard/horus`
 
 <a href="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" target="_blank" title="Click for larger version"><img src="https://raw.githubusercontent.com/wiki/EdgeTX/edgetx/media/build/linux/EdgeTX_simulator_Linux.png" width="500"></a>
+f
