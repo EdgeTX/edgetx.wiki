@@ -6,7 +6,7 @@
 **Building and debugging EdgeTX**:  
 \- [[In a webbrowser|Building-radio-firmware-in-a-web-browser-with-GitHub-CodeSpaces]]  
 \- [[Windows|Windows]]  
-\- [[Ubuntu|Ubuntu]]  
+\- [[Linux|Linux]]  
 \- [[macOS|MacOS]]  
 
 [[Compilation options (incomplete)|Compilation-options]]
