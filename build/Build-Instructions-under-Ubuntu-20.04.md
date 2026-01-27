@@ -1,8 +1,8 @@
 The document here is meant to help you develop or test changes to EdgeTX on your PC, not to build flight/radio safe version of binaries.
 
-- [Setting up the build environment for EdgeTX](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#setting-up-the-build-environment-for-edgetx)
-- [Building EdgeTX firmware for the radio](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#building-edgetx-firmware-for-the-radio)
-- [Building Companion, Simulator and radio simulator libraries](https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#building-companion-simulator-and-radio-simulator-libraries)
+- [Setting up the build environment for EdgeTX](Build-Instructions-under-Ubuntu-20.04#setting-up-the-build-environment-for-edgetx)
+- [Building EdgeTX firmware for the radio](Build-Instructions-under-Ubuntu-20.04#building-edgetx-firmware-for-the-radio)
+- [Building Companion, Simulator and radio simulator libraries](Build-Instructions-under-Ubuntu-20.04#building-companion-simulator-and-radio-simulator-libraries)
 
 ## Setting up the build environment for EdgeTX
 
