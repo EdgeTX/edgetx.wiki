@@ -161,7 +161,7 @@ Install Python package manager uv according to the installation instructions at:
 Continue on the command prompt at `C:\edgetx\build-tools`:
 ```
 uv venv
-uv pip install clang lz4 jinja2 pillow pyelftools aqtinstall
+uv pip install clang lz4 jinja2 pillow pyelftools aqtinstall pydantic
 ```
 
 ### Qt development framework
