@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 # Instructions for installing FlySky digital hall gimbals in EdgeTX radios
 
 - [Mechanical mounting](#mechanical-mounting)

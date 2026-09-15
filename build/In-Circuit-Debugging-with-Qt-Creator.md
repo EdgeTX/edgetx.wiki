@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 This page discusses how to use [Qt Creator IDE](https://github.com/EdgeTX/edgetx/wiki/Building-and-debugging-with-Qt-Creator) to perform in-circuit-debugging of firmware running on radio microcontroller. With in-circuit-debugging (ICD), we can add breakpoints, step through code and inspect variable values, all for code running on physical radio. This is an advanced topic, requiring additional hardware debugger and also modifications to your radio, likely voiding warranty.
 
 - [Preparing your radio for in-circuit debugging](#preparing-your-radio-for-in-circuit-debugging)

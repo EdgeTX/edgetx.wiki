@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 ### **The info in this page is obsolete and does not work anymore with present EdgeTX versions.**
 
 This page discusses how to setup and use [Qt Creator](https://wiki.qt.io/QtCreatorWhitepaper) graphical integrated development environment (IDE) to explore and also debug EdgeTX source code.

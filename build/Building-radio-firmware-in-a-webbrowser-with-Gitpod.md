@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 A very easy option to build EdgeTX radio firmwares without having to setup a local build environment, is provided by Gitpod. Only requirement is that you have an account at [GitHub](https://github.com/).
 
 John at RCVideoReviews has created a nice video, visually explaining the steps of this Wiki-page:

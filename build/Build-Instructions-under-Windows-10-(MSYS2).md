@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 **Update:** building EdgeTX firmware and Companion with MSYS2 is deprecated as of August 14th, 2025 for EdgeTX v3 branch (the backend modifications are in [PR#6476](https://github.com/EdgeTX/edgetx/pull/6476))! The new method uses Visual Studio - see https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Windows how to build EdgeTX v3+ firmware and EdgeTX v3+ Companion under Windows.
 
 ***

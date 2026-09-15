@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 [Git](https://git-scm.com/) is a widely used version control system and a backbone for EdgeTX development. GitHub is an online service hosting Git repositories. It adds to Git further collaboration features, such as issue tracking, discussions, Wikis and more.
 
 Git supersedes earlier popular free version control systems, such as [CVS](http://cvs.nongnu.org/) and [Subversion](https://subversion.apache.org/). Git is known for it's performace, flexibility, wide acceptance and good code quality. But also for being complicated and harder to learn than many competitive products. To learn Git, you can find a brilliantly written and freely available book about Git: [Pro Git Book by Scott Chacon and Ben Straub](https://git-scm.com/book/en/v2)

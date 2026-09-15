@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 | IRQn | IRQ handler acronym                                                | Used for              | Priority | Prio Addr  | Description                                 | Address    |
 | ---- | ------------------------------------------------------------------ | --------------------- | -------- | ---------- | ------------------------------------------- | ---------- |
 |    0 | WWDG_IRQHandler                                                    | -                     | -        | 0xE000E400 | Window WatchDog                             | 0x00000040 |

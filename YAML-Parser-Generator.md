@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This wiki is no longer maintained. Current EdgeTX developer/mods documentation has moved to **[edgetx.org/edgetx/latest](https://edgetx.org/edgetx/latest/)**. This page is kept for historical reference and may be outdated.
+
 The YAML storage used in EdgeTX since version `2.6` relies on the radio side on a parser
 generator that creates a structure in flash memory to be used by the parser to
 determine a precise mapping `attribute -> [bit address, bit length]`.
